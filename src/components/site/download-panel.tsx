@@ -114,7 +114,7 @@ export function DownloadPanel() {
           </p>
           <div className="mt-8 flex justify-center">
             <Button asChild size="lg" variant="ring">
-              <a href="/api/download" download>
+              <a href="/api/download">
                 <ArrowDownToLine className="size-5" aria-hidden />
                 Download the .dmg
               </a>

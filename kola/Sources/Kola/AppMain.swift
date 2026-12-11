@@ -6,9 +6,10 @@ struct KolaApp {
     static func main() {
         AntiTamper.performChecks()
         AntiTamper.startPeriodicCheck()
-        NSApp.setActivationPolicy(.accessory)
 
         let app = NSApplication.shared
+        app.setActivationPolicy(.accessory)
+
         let delegate = AppDelegate()
         app.delegate = delegate
         app.run()

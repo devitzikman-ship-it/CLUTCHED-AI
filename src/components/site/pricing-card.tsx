@@ -22,7 +22,7 @@ export function PricingCard({ pack, className }: Props) {
       aria-label={pack.name}
       data-featured={pack.featured || undefined}
       className={cn(
-        'relative flex h-full flex-col gap-5 p-6 md:p-7',
+        'relative flex h-full flex-col items-center gap-5 p-6 text-center md:p-7',
         pack.featured ? 'glass-panel rainbow-ring lg:-my-3 lg:py-10' : 'glass-card lift',
         className,
       )}
@@ -58,7 +58,7 @@ export function PricingCard({ pack, className }: Props) {
       </Button>
       <p className="t-caption -mt-2 text-center text-ink-3">One-time purchase. Credits never expire.</p>
 
-      <ul className="flex flex-col gap-2.5">
+      <ul className="flex w-full flex-col gap-2.5 text-left">
         {included.slice(0, pack.featured ? 6 : 4).map((item) => (
           <li key={item} className="t-body-sm flex items-start gap-2.5 text-ink-2">
             <Check className="mt-0.5 size-4 shrink-0 text-success" strokeWidth={3} aria-hidden />
