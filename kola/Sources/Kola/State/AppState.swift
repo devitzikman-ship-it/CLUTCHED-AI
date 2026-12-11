@@ -44,11 +44,13 @@ struct ChatBubble: Identifiable, Sendable {
     let role: ChatRole
     var content: String
     let timestamp: Date
+    var imageBase64: String?
 
-    init(role: ChatRole, content: String) {
+    init(role: ChatRole, content: String, imageBase64: String? = nil) {
         self.id = UUID()
         self.role = role
         self.content = content
         self.timestamp = Date()
+        self.imageBase64 = imageBase64
     }
 }

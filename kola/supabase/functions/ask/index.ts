@@ -11,7 +11,7 @@ const TIER_CONFIG: Record<string, { model: string; maxTokens: number; credits: n
 };
 
 const SYSTEM =
-  "You are a concise exam study assistant. Answer directly, accurately, and briefly. Plain text only. No markdown, no code fences, no pleasantries.";
+  "You are a concise exam study assistant. Answer directly, accurately, and briefly. No code fences, no pleasantries. When there is a clear answer or correct option, wrap it in **bold** like **answer here**. Keep responses short.";
 
 const MAX_BODY_BYTES = 5 * 1024 * 1024; // 5 MB (screenshots are base64-encoded images)
 

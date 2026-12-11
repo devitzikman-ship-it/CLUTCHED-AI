@@ -83,20 +83,78 @@ struct MessageBubble: View {
 
     @ViewBuilder
     private var contentView: some View {
-        let segments = parseSegments(bubble.content)
         VStack(alignment: .leading, spacing: 6) {
+            if let imageBase64 = bubble.imageBase64, isUser {
+                screenshotThumbnail(imageBase64)
+            }
+
+            let segments = parseSegments(bubble.content)
             ForEach(Array(segments.enumerated()), id: \.offset) { _, segment in
                 switch segment {
                 case .text(let value):
-                    Text(value)
-                        .font(.system(size: 13.5, design: .rounded))
-                        .foregroundStyle(.white.opacity(isUser ? 1 : 0.9))
-                        .textSelection(.enabled)
+                    if isUser {
+                        Text(value)
+                            .font(.system(size: 13.5, design: .rounded))
+                            .foregroundStyle(.white)
+                            .textSelection(.enabled)
+                    } else {
+                        formattedAIText(value)
+                            .textSelection(.enabled)
+                    }
                 case .code(let value):
                     CodeBlockView(code: value)
                 }
             }
         }
+    }
+
+    @ViewBuilder
+    private func screenshotThumbnail(_ base64: String) -> some View {
+        if let data = Data(base64Encoded: base64),
+           let nsImage = NSImage(data: data) {
+            HStack(spacing: 6) {
+                Image(nsImage: nsImage)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: 120, height: 72)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .stroke(Color.white.opacity(0.15), lineWidth: 0.5)
+                    )
+
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "camera.viewfinder")
+                            .font(.system(size: 10, weight: .semibold))
+                        Text("Screenshot sent")
+                            .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    }
+                    .foregroundStyle(.white.opacity(0.5))
+                }
+            }
+        }
+    }
+
+    private func formattedAIText(_ text: String) -> some View {
+        let attributed = parseInlineBold(text)
+        return Text(attributed)
+            .font(.system(size: 13.5, design: .rounded))
+            .foregroundStyle(.white.opacity(0.9))
+    }
+
+    private func parseInlineBold(_ text: String) -> AttributedString {
+        var result = AttributedString()
+        let parts = text.components(separatedBy: "**")
+        for (index, part) in parts.enumerated() {
+            var attr = AttributedString(part)
+            if index % 2 == 1 {
+                attr.font = .system(size: 14, weight: .bold, design: .rounded)
+                attr.foregroundColor = .white
+            }
+            result.append(attr)
+        }
+        return result
     }
 
     private enum Segment {

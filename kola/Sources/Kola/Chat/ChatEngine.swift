@@ -14,7 +14,7 @@ final class ChatEngine {
             ? nil
             : Array(state.messages.suffix(10)).toChatMessages()
 
-        let userBubble = ChatBubble(role: .user, content: message)
+        let userBubble = ChatBubble(role: .user, content: message, imageBase64: imageBase64)
         state.messages.append(userBubble)
 
         state.isStreaming = true
