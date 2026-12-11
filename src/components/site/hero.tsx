@@ -36,7 +36,7 @@ export function Hero() {
         </h1>
 
         <p className="t-lead rise-in mt-4 max-w-[46ch] text-ink-2 md:mt-5" style={{ animationDelay: '140ms' }}>
-          An invisible overlay that floats above LockDown Browser. Ask anything. Get instant answers. Completely undetectable.
+          An invisible overlay that floats above LockDown Browser. Ask anything. Get instant answers. No trace left behind.
         </p>
 
         <div className="rise-in mt-8 w-full max-w-[720px] md:mt-9" style={{ animationDelay: '220ms' }}>

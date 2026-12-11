@@ -14,7 +14,7 @@ function OverlayVisual() {
         <div className="h-16 w-28 rounded-md border border-ink/20 bg-ink/10 flex items-center justify-center">
           <span className="t-caption text-ink-3">Exam</span>
         </div>
-        <div className="absolute -top-1 -right-2 h-10 w-20 rounded-lg border border-accent/40 bg-accent/10 backdrop-blur-sm flex items-center justify-center shadow-lg">
+        <div className="glass-chip absolute -top-1 -right-2 h-10 w-20 rounded-lg flex items-center justify-center">
           <span className="text-[10px] font-medium text-accent">Clutch</span>
         </div>
       </div>
@@ -90,7 +90,7 @@ const FEATURES: readonly { title: string; text: string; visual: ReactNode }[] = 
   { title: 'Invisible overlay', text: 'Floats above any app. Proctors see nothing.', visual: <OverlayVisual /> },
   { title: 'Works with LockDown Browser', text: 'Sits right on top. Stays there the whole exam.', visual: <LockdownVisual /> },
   { title: 'Instant AI answers', text: 'GPT and Claude under the hood. Type a question, get the answer.', visual: <AnswerVisual /> },
-  { title: 'Undetectable', text: 'Screen-capture excluded. Process hidden. Nothing to find.', visual: <StealthVisual /> },
+  { title: 'Invisible to proctors', text: 'Screen-capture excluded. Process hidden. Nothing to find.', visual: <StealthVisual /> },
   { title: 'One hotkey', text: '⌥⌘K and it appears. Press again, it’s gone.', visual: <HotkeyVisual /> },
   { title: 'Pay per question', text: 'Credits, not subscriptions. Fast mode 1 credit. Smart mode 3.', visual: <CreditVisual /> },
 ]

@@ -2,7 +2,7 @@ export const site = {
   name: 'Clutched AI',
   tagline: 'AI that takes the exam with you.',
   description:
-    'Clutched AI is an invisible Mac overlay powered by GPT and Claude. It floats above LockDown Browser, gives you instant answers, and is completely undetectable.',
+    'Clutched AI is an invisible Mac overlay powered by GPT and Claude. It floats above LockDown Browser and gives you instant answers. No trace left behind.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://clutched-ai.vercel.app',
   email: 'support@clutched.ai',
   version: '1.4.0',
@@ -14,7 +14,7 @@ export const nav = {
   product: [
     { href: '/#features', label: 'Invisible overlay', hint: 'Floats above any app' },
     { href: '/#features', label: 'Instant answers', hint: 'GPT & Claude under the hood' },
-    { href: '/#features', label: 'Undetectable', hint: 'Screen-capture proof' },
+    { href: '/#features', label: 'Invisible', hint: 'Screen-capture proof' },
     { href: '/#features', label: 'One hotkey', hint: 'Appears and disappears instantly' },
   ],
   resources: [

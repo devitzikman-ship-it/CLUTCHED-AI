@@ -39,6 +39,6 @@ export const faq: readonly FaqItem[] = [
   {
     id: 'modes',
     q: 'What is the difference between Fast and Smart?',
-    a: 'Fast mode uses a lighter AI model. It is quicker and costs 1 credit. Smart mode uses a more powerful model for deeper, more detailed answers and costs 3 credits. Switch between them mid-exam.',
+    a: 'Fast mode is quicker and costs 1 credit. Smart mode gives deeper, more detailed answers and costs 3 credits. Switch between them mid-exam.',
   },
 ]
