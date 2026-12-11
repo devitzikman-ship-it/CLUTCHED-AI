@@ -42,6 +42,7 @@ final class ProxyProvider {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        request.setValue(KolaConfig.supabaseAnonKey, forHTTPHeaderField: "apikey")
 
         var body: [String: Any] = [
             "question": question,
@@ -67,6 +68,7 @@ final class ProxyProvider {
                         }
                         var retry = request
                         retry.setValue("Bearer \(newToken)", forHTTPHeaderField: "Authorization")
+                        retry.setValue(KolaConfig.supabaseAnonKey, forHTTPHeaderField: "apikey")
                         (bytes, response) = try await SecureSession.bytes(for: retry)
                     }
 

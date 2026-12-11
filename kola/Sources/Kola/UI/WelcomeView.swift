@@ -11,7 +11,7 @@ struct WelcomeView: View {
     @State private var dismissed = false
 
     private var greeting: String {
-        let name = extractFirstName(from: state.userEmail)
+        let name = AuthManager.shared.firstName ?? "there"
         let hour = Calendar.current.component(.hour, from: Date())
         let timeGreeting: String
         switch hour {
@@ -21,10 +21,7 @@ struct WelcomeView: View {
         case 17..<22: timeGreeting = "Good evening"
         default: timeGreeting = "Late night grind"
         }
-        if let name {
-            return "\(timeGreeting), \(name)."
-        }
-        return "Welcome back."
+        return "\(timeGreeting), \(name)."
     }
 
     var body: some View {
@@ -88,18 +85,4 @@ struct WelcomeView: View {
         }
     }
 
-    private func extractFirstName(from email: String?) -> String? {
-        guard let email, !email.isEmpty else { return nil }
-        let local = email.components(separatedBy: "@").first ?? email
-        let cleaned = local
-            .replacingOccurrences(of: ".", with: " ")
-            .replacingOccurrences(of: "_", with: " ")
-            .replacingOccurrences(of: "-", with: " ")
-            .components(separatedBy: .whitespaces)
-            .first ?? local
-
-        guard cleaned.count >= 2, cleaned.count <= 20 else { return nil }
-        guard cleaned.allSatisfy({ $0.isLetter }) else { return nil }
-        return cleaned.prefix(1).uppercased() + cleaned.dropFirst().lowercased()
-    }
 }

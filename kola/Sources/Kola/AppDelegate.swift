@@ -126,8 +126,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - Mode Transitions
 
     private func arm() {
-        overlay?.orderOut(nil)
-
         hotkey = GlobalHotkey(
             keyCode: HotkeySettings.shared.keyCode,
             modifiers: HotkeySettings.shared.modifiers
@@ -170,7 +168,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func welcomeDidFinish() {
         animatePanelSize(CGSize(width: 240, height: 44))
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+            self?.positionTopRight()
+        }
         arm()
+    }
+
+    private func positionTopRight() {
+        guard let overlay else { return }
+        guard let screen = NSScreen.main else { return }
+        let visibleFrame = screen.visibleFrame
+        let padding: CGFloat = 20
+        let size = overlay.frame.size
+
+        let x = visibleFrame.maxX - size.width - padding
+        let y = visibleFrame.maxY - size.height - padding
+
+        let newFrame = NSRect(origin: NSPoint(x: x, y: y), size: size)
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = 0.3
+            context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            overlay.animator().setFrame(newFrame, display: true)
+        }
     }
 
     // MARK: - Overlay Toggle

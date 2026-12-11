@@ -4,6 +4,7 @@ import SwiftUI
 struct AuthView: View {
     let state: AppState
 
+    @State private var firstName = ""
     @State private var email = ""
     @State private var password = ""
     @State private var isSignUp = false
@@ -14,7 +15,7 @@ struct AuthView: View {
     @State private var showContent = false
     @FocusState private var focusedField: Field?
 
-    private enum Field: Hashable { case email, password }
+    private enum Field: Hashable { case firstName, email, password }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -79,6 +80,14 @@ struct AuthView: View {
     private var formContent: some View {
         VStack(spacing: 16) {
             VStack(spacing: 12) {
+                if isSignUp {
+                    TextField("First name", text: $firstName)
+                        .glassInput(focused: focusedField == .firstName)
+                        .textContentType(.givenName)
+                        .focused($focusedField, equals: .firstName)
+                        .onSubmit { focusedField = .email }
+                }
+
                 TextField("Email address", text: $email)
                     .glassInput(focused: focusedField == .email)
                     .textContentType(.emailAddress)
@@ -160,8 +169,9 @@ struct AuthView: View {
             withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
                 isSignUp.toggle()
                 errorText = nil
+                firstName = ""
                 password = ""
-                focusedField = .email
+                focusedField = isSignUp ? .firstName : .email
             }
         } label: {
             Group {
@@ -250,7 +260,7 @@ struct AuthView: View {
         Task {
             do {
                 if isSignUp {
-                    try await AuthManager.shared.signUp(email: email, password: password)
+                    try await AuthManager.shared.signUp(email: email, password: password, firstName: firstName)
                 } else {
                     try await AuthManager.shared.login(email: email, password: password)
                 }

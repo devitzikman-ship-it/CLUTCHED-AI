@@ -8,12 +8,12 @@ final class HotkeySettings {
     private let keyCodeKey = "sys.hotkey.keyCode"
     private let modifiersKey = "sys.hotkey.modifiers"
 
-    // Default: ⌥⌘K
-    // kVK_ANSI_K = 0x28, cmdKey | optionKey = 0x0100 | 0x0800
+    // Default: ⌃Space (Ctrl+Space)
+    // kVK_Space = 0x31, controlKey = 0x1000
     var keyCode: UInt32 {
         get {
             let stored = UserDefaults.standard.integer(forKey: keyCodeKey)
-            return stored != 0 ? UInt32(stored) : UInt32(kVK_ANSI_K)
+            return stored != 0 ? UInt32(stored) : UInt32(kVK_Space)
         }
         set { UserDefaults.standard.set(Int(newValue), forKey: keyCodeKey) }
     }
@@ -21,7 +21,7 @@ final class HotkeySettings {
     var modifiers: UInt32 {
         get {
             let stored = UserDefaults.standard.integer(forKey: modifiersKey)
-            return stored != 0 ? UInt32(stored) : UInt32(cmdKey | optionKey)
+            return stored != 0 ? UInt32(stored) : UInt32(controlKey)
         }
         set { UserDefaults.standard.set(Int(newValue), forKey: modifiersKey) }
     }
@@ -57,6 +57,7 @@ final class HotkeySettings {
             UInt32(kVK_ANSI_3): "3", UInt32(kVK_ANSI_4): "4", UInt32(kVK_ANSI_5): "5",
             UInt32(kVK_ANSI_6): "6", UInt32(kVK_ANSI_7): "7", UInt32(kVK_ANSI_8): "8",
             UInt32(kVK_ANSI_9): "9",
+            UInt32(kVK_Space): "Space",
         ]
         return map[code] ?? "0x\(String(code, radix: 16))"
     }

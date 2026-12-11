@@ -36,10 +36,12 @@ final class AuthManager {
     private let refreshTokenAccount = "supabase.refresh_token"
     private let emailKey = "sys.user_email"
     private let userIdKey = "sys.user_id"
+    private let firstNameKey = "sys.user_first_name"
 
     private(set) var accessToken: String?
     private(set) var userEmail: String?
     private(set) var userId: String?
+    private(set) var firstName: String?
 
     var isLoggedIn: Bool { accessToken != nil }
 
@@ -47,6 +49,7 @@ final class AuthManager {
         accessToken = KeychainStore.load(account: accessTokenAccount)
         userEmail = UserDefaults.standard.string(forKey: emailKey)
         userId = UserDefaults.standard.string(forKey: userIdKey)
+        firstName = UserDefaults.standard.string(forKey: firstNameKey)
     }
 
     // MARK: - Email + Password Login
@@ -80,7 +83,7 @@ final class AuthManager {
 
     // MARK: - Email + Password Sign Up
 
-    func signUp(email: String, password: String) async throws {
+    func signUp(email: String, password: String, firstName: String? = nil) async throws {
         guard let url = URL(string: "\(KolaConfig.supabaseURL)/auth/v1/signup") else {
             throw AuthError.networkError
         }
@@ -89,7 +92,12 @@ final class AuthManager {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue(KolaConfig.supabaseAnonKey, forHTTPHeaderField: "apikey")
 
-        let body: [String: String] = ["email": email, "password": password]
+        var body: [String: Any] = ["email": email, "password": password]
+        if let name = firstName, !name.isEmpty {
+            body["data"] = ["first_name": name]
+            UserDefaults.standard.set(name, forKey: firstNameKey)
+            self.firstName = name
+        }
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
         let (data, response) = try await URLSession.shared.data(for: request)
@@ -195,9 +203,11 @@ final class AuthManager {
         KeychainStore.delete(account: refreshTokenAccount)
         UserDefaults.standard.removeObject(forKey: emailKey)
         UserDefaults.standard.removeObject(forKey: userIdKey)
+        UserDefaults.standard.removeObject(forKey: firstNameKey)
         accessToken = nil
         userEmail = nil
         userId = nil
+        firstName = nil
     }
 
     // MARK: - Private
