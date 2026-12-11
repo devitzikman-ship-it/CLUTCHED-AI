@@ -68,7 +68,7 @@ export default function TermsPage() {
               <li className="t-body">Reverse-engineer, decompile, disassemble, or extract source code from the application.</li>
               <li className="t-body">Use automated tools, bots, or scripts to access, scrape, overload, or interfere with the Service.</li>
               <li className="t-body">Upload content that is unlawful, harmful, defamatory, or infringes on intellectual property rights.</li>
-              <li className="t-body">Attempt to bypass, disable, or circumvent any security features, rate limits, or access controls.</li>
+              <li className="t-body">Attempt to defeat, disable, or circumvent any security features, rate limits, or access controls.</li>
               <li className="t-body">Use the Service to develop a competing product or service.</li>
               <li className="t-body">Misrepresent AI-generated content as your own original work in any context where such attribution is required.</li>
             </ul>
