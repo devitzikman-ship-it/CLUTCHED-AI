@@ -22,7 +22,7 @@ export function PricingCard({ pack, className }: Props) {
       aria-label={pack.name}
       data-featured={pack.featured || undefined}
       className={cn(
-        'relative flex h-full flex-col items-center gap-5 p-6 text-center md:p-7',
+        'relative flex h-full flex-col items-center gap-6 p-7 text-center md:p-8',
         pack.featured ? 'glass-panel rainbow-ring lg:-my-3 lg:py-10' : 'glass-card lift',
         className,
       )}
@@ -34,7 +34,7 @@ export function PricingCard({ pack, className }: Props) {
       ) : null}
 
       <div>
-        <h3 className="t-title text-ink">{pack.name}</h3>
+        <h3 className="font-display text-[1.375rem] font-extrabold tracking-tight text-ink">{pack.name}</h3>
         <p className="t-body-sm mt-1 text-ink-2">{pack.blurb}</p>
       </div>
 
@@ -46,8 +46,8 @@ export function PricingCard({ pack, className }: Props) {
           </s>
         </p>
         <p className="t-numeral tabular mt-1 text-ink">{money(pack.price)}</p>
-        <p className="t-body-sm text-ink-2">{pack.credits} credits</p>
-        <div className="mt-3 flex min-h-6 flex-wrap items-center gap-2">
+        <p className="t-body-sm mt-1 text-ink-2">{pack.credits} credits</p>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
           <Badge tone={pack.featured ? 'accent' : 'success'}>{saving}% off</Badge>
           <span className="t-caption text-ink-3">~{smart} smart questions</span>
         </div>
@@ -56,7 +56,7 @@ export function PricingCard({ pack, className }: Props) {
       <Button size="lg" variant={pack.featured ? 'solid' : 'glass'} className="w-full" onClick={() => startCheckout(pack.id)}>
         Get {pack.credits} credits
       </Button>
-      <p className="t-caption -mt-2 text-center text-ink-3">One-time purchase. Credits never expire.</p>
+      <p className="t-caption -mt-3 text-ink-3">One-time purchase. Credits never expire.</p>
 
       <ul className="flex w-full flex-col gap-2.5 text-left">
         {included.slice(0, pack.featured ? 6 : 4).map((item) => (

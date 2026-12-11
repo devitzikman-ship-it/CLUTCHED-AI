@@ -3,6 +3,7 @@
 import { packs } from '@/lib/plans'
 import { PricingCard } from '@/components/site/pricing-card'
 import { Reveal } from '@/components/site/reveal'
+import { LogoMark } from '@/components/site/logo'
 
 export function PricingGrid() {
   return (
@@ -17,7 +18,8 @@ export function PricingGrid() {
         ))}
       </ul>
 
-      <div className="mt-10 flex flex-col items-center gap-2 text-center">
+      <div className="mt-10 flex flex-col items-center gap-3 text-center">
+        <LogoMark className="size-8 opacity-60" />
         <p className="t-title text-ink">Credits never expire. Buy more anytime.</p>
         <p className="t-body-sm text-ink-2">
           Fast mode uses 1 credit per question. Smart mode uses 3.
