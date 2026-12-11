@@ -163,9 +163,7 @@ export function AuthCard({ onDone }: { onDone: (user: AuthUser) => void }) {
           </Button>
         </div>
 
-        {auth.kind === 'mock' ? (
-          <p className="t-caption text-center text-ink-3">Demo mode. Any 6 digits work. 000000 fails.</p>
-        ) : null}
+        {null}
       </div>
     )
   }

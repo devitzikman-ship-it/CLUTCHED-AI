@@ -78,10 +78,10 @@ export function DownloadPanel() {
       window.location.assign('/api/download')
     } else {
       openAuth({
-        title: 'Sign up to download',
-        description: 'Create your free account to get Clutched AI.',
+        title: 'Create your account',
+        description: 'Sign up to pick a plan and start using Clutched AI.',
         onSuccess: () => {
-          window.location.assign('/api/download')
+          window.location.assign('/pricing')
         },
       })
     }
