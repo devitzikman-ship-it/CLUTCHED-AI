@@ -116,9 +116,18 @@ Deno.serve(async (req) => {
   if (Array.isArray(history)) {
     for (const m of history.slice(-4)) {
       if (!m || typeof m.role !== "string" || !VALID_ROLES.has(m.role)) continue;
-      messages.push({ role: m.role, content: String(m.content).slice(0, 2000) });
+      const content = String(m.content ?? "").slice(0, 2000).trim();
+      if (!content) continue; // skip empty messages (e.g. placeholder assistant bubbles)
+      messages.push({ role: m.role, content });
     }
   }
+
+  // Ensure messages alternate roles; drop any trailing entry that would
+  // create a duplicate of the final "user" role we append below.
+  while (messages.length > 0 && messages[messages.length - 1].role === "user") {
+    messages.pop();
+  }
+
   messages.push({ role: "user", content: String(question).slice(0, 3000) });
 
   // --- Call Anthropic API with streaming ---

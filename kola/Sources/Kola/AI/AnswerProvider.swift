@@ -1,6 +1,6 @@
 import Foundation
 
-enum ProviderError: Error, Sendable {
+enum ProviderError: Error, LocalizedError, Sendable {
     case unauthorized
     case rateLimited(retryAfter: TimeInterval?)
     case overloaded
@@ -30,6 +30,8 @@ enum ProviderError: Error, Sendable {
             return "No API key configured. Open Settings."
         }
     }
+
+    var errorDescription: String? { userMessage }
 }
 
 protocol AnswerProvider: Sendable {

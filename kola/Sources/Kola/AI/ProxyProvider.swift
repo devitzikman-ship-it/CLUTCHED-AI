@@ -1,6 +1,6 @@
 import Foundation
 
-enum ProxyError: Error, Sendable {
+enum ProxyError: Error, LocalizedError, Sendable {
     case insufficientCredits(have: Int, need: Int)
     case notAuthenticated
 
@@ -12,6 +12,8 @@ enum ProxyError: Error, Sendable {
             return "Not signed in."
         }
     }
+
+    var errorDescription: String? { userMessage }
 }
 
 @MainActor
