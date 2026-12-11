@@ -51,8 +51,8 @@ export function PricingStrip() {
         <SectionHead
           id="pricing-title"
           eyebrow="Pricing"
-          title="Buy credits. Ask anything."
-          lead="The bigger the pack, the less you pay per question."
+          title="Subscribe. Ask anything."
+          lead="Pick a plan that fits your semester. Cancel anytime."
         />
 
         <Reveal className="mx-auto mt-12 max-w-[1000px]">
@@ -88,7 +88,7 @@ export function PricingStrip() {
               </div>
             </div>
           </div>
-          <p className="t-body-sm mt-5 text-center text-ink-2">One-time purchase. Credits never expire.</p>
+          <p className="t-body-sm mt-5 text-center text-ink-2">Cancel anytime. Credits roll over each month.</p>
         </Reveal>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Eye, EyeOff, MessageSquare, Option, Shield, Zap } from 'lucide-react'
+import { Eye, EyeOff, MessageSquare, Shield, Zap } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { Reveal } from '@/components/site/reveal'
 import { SectionHead } from '@/components/site/section-head'
@@ -61,26 +61,21 @@ function HotkeyVisual() {
   const cap = 't-title grid h-14 min-w-14 place-items-center rounded-card border border-glass-border bg-glass-fill-strong px-4 text-ink shadow-[var(--shadow-md)]'
   return (
     <div className={cn(well, 'grid-flow-col justify-center gap-3')}>
-      <span className={cap} aria-hidden>
-        <Option className="size-6" />
-      </span>
-      <span className={cap} aria-hidden>⌘</span>
-      <span className={cap} aria-hidden>K</span>
+      <span className={cap} aria-hidden>⇧</span>
+      <span className={cap} aria-hidden>Space</span>
     </div>
   )
 }
 
-function CreditVisual() {
+function SubscriptionVisual() {
   return (
     <div className={cn(well, 'content-center justify-items-center gap-2')}>
       <div className="flex items-baseline gap-1">
-        <span className="t-numeral text-ink">47</span>
-        <span className="t-caption text-ink-3">credits</span>
+        <span className="t-numeral text-ink">$9.99</span>
+        <span className="t-caption text-ink-3">/mo</span>
       </div>
       <div className="flex gap-3 text-ink-3">
-        <span className="t-caption">Fast · 1cr</span>
-        <span className="t-caption text-divider">|</span>
-        <span className="t-caption">Smart · 3cr</span>
+        <span className="t-caption">Unlimited questions</span>
       </div>
     </div>
   )
@@ -89,10 +84,10 @@ function CreditVisual() {
 const FEATURES: readonly { title: string; text: string; visual: ReactNode }[] = [
   { title: 'Invisible overlay', text: 'Floats above any app. Proctors see nothing.', visual: <OverlayVisual /> },
   { title: 'Works with LockDown Browser', text: 'Sits right on top. Stays there the whole exam.', visual: <LockdownVisual /> },
-  { title: 'Instant AI answers', text: 'GPT and Claude under the hood. Type a question, get the answer.', visual: <AnswerVisual /> },
+  { title: 'Instant AI answers', text: 'GPT, Gemini, and Claude under the hood. Type a question, get the answer.', visual: <AnswerVisual /> },
   { title: 'Invisible to proctors', text: 'Screen-capture excluded. Process hidden. Nothing to find.', visual: <StealthVisual /> },
-  { title: 'One hotkey', text: '⌥⌘K and it appears. Press again, it’s gone.', visual: <HotkeyVisual /> },
-  { title: 'Pay per question', text: 'Credits, not subscriptions. Fast mode 1 credit. Smart mode 3.', visual: <CreditVisual /> },
+  { title: 'One hotkey', text: '⇧Space and it appears. Press again, it’s gone.', visual: <HotkeyVisual /> },
+  { title: 'Simple subscription', text: 'Monthly plans that fit any budget. Cancel anytime.', visual: <SubscriptionVisual /> },
 ]
 
 /** Six card glass tiles with one mini visual each. Home only. */

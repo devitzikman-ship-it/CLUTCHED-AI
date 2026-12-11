@@ -48,7 +48,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 do { try await AuthManager.shared.refreshSession() } catch {}
                 await state.refreshCredits()
                 state.panelMode = .welcome
-                applyPanelSize(CGSize(width: 300, height: 200))
+                applyPanelSize(CGSize(width: 360, height: 280))
                 overlay?.orderFrontRegardless()
             }
         } else {
@@ -162,7 +162,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task {
             await state.refreshCredits()
             state.panelMode = .welcome
-            animatePanelSize(CGSize(width: 300, height: 200))
+            animatePanelSize(CGSize(width: 360, height: 280))
         }
     }
 
@@ -178,7 +178,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let overlay else { return }
         guard let screen = NSScreen.main else { return }
         let visibleFrame = screen.visibleFrame
-        let padding: CGFloat = 20
+        let padding: CGFloat = 48
         let size = overlay.frame.size
 
         let x = visibleFrame.maxX - size.width - padding

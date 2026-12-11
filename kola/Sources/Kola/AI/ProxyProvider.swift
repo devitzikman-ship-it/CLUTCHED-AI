@@ -23,7 +23,8 @@ final class ProxyProvider {
     func stream(
         question: String,
         tier: ModelTier,
-        history: [ChatMessage]? = nil
+        history: [ChatMessage]? = nil,
+        imageBase64: String? = nil
     ) async throws -> AsyncThrowingStream<String, Error> {
         guard let token = AuthManager.shared.accessToken else {
             throw ProxyError.notAuthenticated
@@ -53,6 +54,10 @@ final class ProxyProvider {
 
         if let history, !history.isEmpty {
             body["history"] = history.map { ["role": $0.role.rawValue, "content": $0.content] }
+        }
+
+        if let imageBase64 {
+            body["image"] = imageBase64
         }
 
         request.httpBody = try JSONSerialization.data(withJSONObject: body)

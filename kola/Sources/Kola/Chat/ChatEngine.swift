@@ -9,9 +9,7 @@ final class ChatEngine {
 
     private init() {}
 
-    func send(message: String) async {
-        // Capture history BEFORE appending the new user/assistant bubbles,
-        // so we don't send the current question twice or an empty assistant message.
+    func send(message: String, imageBase64: String? = nil) async {
         let history = state.messages.isEmpty
             ? nil
             : Array(state.messages.suffix(10)).toChatMessages()
@@ -33,7 +31,8 @@ final class ChatEngine {
                 let stream = try await ProxyProvider.shared.stream(
                     question: message,
                     tier: tier,
-                    history: history
+                    history: history,
+                    imageBase64: imageBase64
                 )
                 for try await chunk in stream {
                     guard !Task.isCancelled else { break }

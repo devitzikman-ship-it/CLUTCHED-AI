@@ -13,7 +13,7 @@ const TIER_CONFIG: Record<string, { model: string; maxTokens: number; credits: n
 const SYSTEM =
   "You are a concise exam study assistant. Answer directly, accurately, and briefly. Plain text only. No markdown, no code fences, no pleasantries.";
 
-const MAX_BODY_BYTES = 50 * 1024; // 50 KB
+const MAX_BODY_BYTES = 5 * 1024 * 1024; // 5 MB (screenshots are base64-encoded images)
 
 // --- Per-instance rate limiter (max 10 req/min per user) ---
 const RATE_LIMIT = 10;
@@ -89,15 +89,18 @@ Deno.serve(async (req) => {
     return json({ error: "Request body too large" }, 413);
   }
 
-  let parsed: { question?: unknown; tier?: unknown; history?: unknown };
+  let parsed: { question?: unknown; tier?: unknown; history?: unknown; image?: unknown };
   try {
     parsed = JSON.parse(bodyText);
   } catch {
     return json({ error: "Invalid JSON" }, 400);
   }
 
-  const { question, tier, history } = parsed;
-  const cfg = TIER_CONFIG[tier as string];
+  const { question, tier, history, image } = parsed;
+  const hasImage = typeof image === "string" && image.length > 100;
+  // Force smart tier when image is attached (vision requires a capable model)
+  const effectiveTier = hasImage ? "smart" : (tier as string);
+  const cfg = TIER_CONFIG[effectiveTier];
   if (!cfg) return json({ error: "Invalid tier" }, 400);
 
   // --- Atomic credit deduction ---
@@ -128,7 +131,29 @@ Deno.serve(async (req) => {
     messages.pop();
   }
 
-  messages.push({ role: "user", content: String(question).slice(0, 3000) });
+  // Build the final user message — with image if provided
+  const imageBase64 = typeof image === "string" && image.length > 100 ? image : null;
+  if (imageBase64) {
+    messages.push({
+      role: "user",
+      content: [
+        {
+          type: "image",
+          source: {
+            type: "base64",
+            media_type: "image/jpeg",
+            data: imageBase64,
+          },
+        },
+        {
+          type: "text",
+          text: String(question).slice(0, 3000),
+        },
+      ] as unknown as string,
+    });
+  } else {
+    messages.push({ role: "user", content: String(question).slice(0, 3000) });
+  }
 
   // --- Call Anthropic API with streaming ---
   const aiRes = await fetch("https://api.anthropic.com/v1/messages", {

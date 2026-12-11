@@ -100,8 +100,9 @@ struct ChatView: View {
             Circle()
                 .fill(Color.successGreen)
                 .frame(width: 5, height: 5)
-            ClaudeLogo(size: 14)
             OpenAILogo(size: 14)
+            GeminiLogo(size: 14)
+            ClaudeLogo(size: 14)
         }
     }
 
@@ -349,10 +350,19 @@ struct ChatView: View {
                 state.errorMessage = "Could not capture screen."
                 return
             }
-            let text = "[Screenshot captured] Analyze this screen and help me with what you see."
+            let bitmap = NSBitmapImageRep(cgImage: cgImage)
+            guard let jpegData = bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.6]) else {
+                state.errorMessage = "Could not encode screenshot."
+                return
+            }
+            let base64 = jpegData.base64EncodedString()
+            let prompt = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
+            let text = prompt.isEmpty
+                ? "Look at this screenshot and help me with what you see. Answer any visible questions."
+                : prompt
             inputText = ""
             state.errorMessage = nil
-            await ChatEngine.shared.send(message: text)
+            await ChatEngine.shared.send(message: text, imageBase64: base64)
         }
     }
 }

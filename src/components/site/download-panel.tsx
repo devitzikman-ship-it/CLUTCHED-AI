@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Skeleton } from '@/components/ui/skeleton'
 import { StateView } from '@/components/ui/state-view'
+import { useAuth } from '@/components/site/auth-provider'
 
 type Platform = 'detecting' | 'mac' | 'other'
 
@@ -66,12 +67,25 @@ function EmailMe() {
 /** OS detection, the .dmg button, and every state around it. */
 export function DownloadPanel() {
   const [platform, setPlatform] = useState<Platform>('detecting')
-  const [unavailable, setUnavailable] = useState(false)
+  const { status, openAuth } = useAuth()
 
   useEffect(() => {
     setPlatform(detect())
-    setUnavailable(new URLSearchParams(window.location.search).get('status') === 'unavailable')
   }, [])
+
+  const handleDownload = () => {
+    if (status === 'signedIn') {
+      window.location.assign('/api/download')
+    } else {
+      openAuth({
+        title: 'Sign up to download',
+        description: 'Create your free account to get Clutched AI.',
+        onSuccess: () => {
+          window.location.assign('/api/download')
+        },
+      })
+    }
+  }
 
   return (
     <div className="glass-panel mx-auto flex min-h-[34rem] max-w-[44rem] flex-col justify-center p-6 text-center md:p-10">
@@ -91,20 +105,6 @@ export function DownloadPanel() {
           />
           <EmailMe />
         </>
-      ) : unavailable ? (
-        <StateView
-          as="h2"
-          state="error"
-          title="The installer is not ready"
-          description="We could not start your download. Try again in a minute."
-          action={
-            <Button asChild variant="glass">
-              <Link href="/download" onClick={() => setUnavailable(false)}>
-                Try again
-              </Link>
-            </Button>
-          }
-        />
       ) : (
         <>
           <p className="t-micro text-ink-3">Detected: your Mac</p>
@@ -113,14 +113,12 @@ export function DownloadPanel() {
             Version {site.version} · {site.dmgSize} · macOS {site.minMacOS} or newer
           </p>
           <div className="mt-8 flex justify-center">
-            <Button asChild size="lg" variant="ring">
-              <a href="/api/download">
-                <ArrowDownToLine className="size-5" aria-hidden />
-                Download the .dmg
-              </a>
+            <Button size="lg" variant="ring" onClick={handleDownload}>
+              <ArrowDownToLine className="size-5" aria-hidden />
+              Download the .dmg
             </Button>
           </div>
-          <p className="t-caption mt-4 text-ink-3">Works on Apple silicon and Intel.</p>
+          <p className="t-caption mt-4 text-ink-3">Works on Apple silicon and Intel. Free to download.</p>
         </>
       )}
     </div>
