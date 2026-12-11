@@ -282,8 +282,13 @@ struct ChatView: View {
         HStack {
             Spacer()
             HStack(spacing: 3) {
-                hotkeyChip("\u{2318}")
+                hotkeyChip("\u{21E7}")
                 hotkeyChip("Space")
+                Text("or")
+                    .font(.system(size: 10, weight: .medium, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.12))
+                    .padding(.horizontal, 1)
+                hotkeyChip("\u{2193}")
                 Text("to hide")
                     .font(.system(size: 10, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(0.15))

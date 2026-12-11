@@ -19,7 +19,7 @@ final class HotkeySettings {
     var modifiers: UInt32 {
         get {
             let stored = UserDefaults.standard.integer(forKey: modifiersKey)
-            return stored != 0 ? UInt32(stored) : UInt32(cmdKey)
+            return stored != 0 ? UInt32(stored) : UInt32(shiftKey)
         }
         set { UserDefaults.standard.set(Int(newValue), forKey: modifiersKey) }
     }
