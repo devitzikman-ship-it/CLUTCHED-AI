@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+design/reference/.tmp
+
+.vercel
+.env*
+desktop/.secrets
+desktop/node_modules
+desktop/dist
+desktop/dist-electron
+desktop/release

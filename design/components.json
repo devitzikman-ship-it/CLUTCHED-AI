@@ -1,0 +1,365 @@
+{
+  "rule": "One canonical implementation per component. If it is in this list, import it. Do not write a second one. Add a row here before adding a component. `pnpm check:design` verifies every file and export exists.",
+  "components": [
+    {
+      "name": "Glass", "group": "Surface",
+      "web": { "file": "src/components/ui/glass.tsx", "export": "Glass" },
+      "swift": { "file": "design/DesignComponents.swift", "symbol": "GlassSurface" },
+      "variants": ["chip", "field", "card", "panel", "overlay", "bar"],
+      "states": [],
+      "spec": "Material + fill, 1px border, 1px inner highlight, shadow stack. All values from tokens.material.",
+      "rule": "Only place glass is built on the web is the glass-* utilities in tokens.css, applied through this component."
+    },
+    {
+      "name": "Button", "group": "Control",
+      "web": { "file": "src/components/ui/button.tsx", "export": "Button" },
+      "swift": { "file": "design/DesignComponents.swift", "symbol": "GlassButtonStyle" },
+      "variants": ["solid", "glass", "ring", "ghost"],
+      "states": ["rest", "hover", "focus", "press", "loading", "disabled"],
+      "spec": "Pill. 44px md, 56px lg. Press shrinks to 0.96 then springs back. Click fires the bubble burst.",
+      "rule": "Links that look like buttons use Button with asChild. The ring variant is the one rainbow ring on screen."
+    },
+    {
+      "name": "Chip", "group": "Control",
+      "web": { "file": "src/components/ui/chip.tsx", "export": "Chip" },
+      "swift": { "file": "design/DesignComponents.swift", "symbol": "PillChip" },
+      "variants": ["default", "selected"],
+      "states": ["rest", "hover", "focus", "press", "selected"],
+      "spec": "Glass chip, 44px tall, pill. Selected state fills with solid.",
+      "rule": "Suggestion pills, filters and segmented choices all use Chip."
+    },
+    {
+      "name": "Badge", "group": "Control",
+      "web": { "file": "src/components/ui/badge.tsx", "export": "Badge" },
+      "swift": { "file": "design/DesignComponents.swift", "symbol": "Badge" },
+      "variants": ["accent", "success", "solid", "glass"],
+      "states": [],
+      "spec": "Micro label in a pill, 24px tall.",
+      "rule": "Savings, status and plan tags only. Never a button."
+    },
+    {
+      "name": "Field", "group": "Control",
+      "web": { "file": "src/components/ui/field.tsx", "export": "Field" },
+      "swift": { "file": "design/DesignComponents.swift", "symbol": "GlassField" },
+      "variants": ["text", "tel", "email", "code"],
+      "states": ["rest", "focus", "error", "disabled"],
+      "spec": "Label above, glass field, 44px min, hint or error below with role alert.",
+      "rule": "Every input on the site is a Field. Labels are never placeholders."
+    },
+    {
+      "name": "Select", "group": "Control",
+      "web": { "file": "src/components/ui/select.tsx", "export": "Select" },
+      "swift": null,
+      "variants": [],
+      "states": ["rest", "open", "focus", "disabled"],
+      "spec": "Radix select, glass field trigger, overlay popover.",
+      "rule": "Country picker and any future dropdown."
+    },
+    {
+      "name": "Switch", "group": "Control",
+      "web": { "file": "src/components/ui/switch.tsx", "export": "Switch" },
+      "swift": null,
+      "variants": [],
+      "states": ["off", "on", "focus", "disabled"],
+      "spec": "Radix switch. Knob stretches on press, springs on release. 44px hit area.",
+      "rule": "Billing toggle and future settings."
+    },
+    {
+      "name": "Dialog", "group": "Overlay",
+      "web": { "file": "src/components/ui/dialog.tsx", "export": "Dialog" },
+      "swift": { "file": "design/DesignComponents.swift", "symbol": "AnyTransition.pop" },
+      "variants": ["center", "sheet"],
+      "states": ["closed", "open"],
+      "spec": "Overlay glass, centered, pops in from 0.92 on the pop spring. Backdrop blurs. Focus is trapped.",
+      "rule": "Auth, mobile menu and confirmations. Title is required."
+    },
+    {
+      "name": "Accordion", "group": "Overlay",
+      "web": { "file": "src/components/ui/accordion.tsx", "export": "Accordion" },
+      "swift": null,
+      "variants": [],
+      "states": ["closed", "open", "focus"],
+      "spec": "Radix accordion on card glass. Trigger is 64px tall. Chevron rotates on the soft curve.",
+      "rule": "FAQ and troubleshooting."
+    },
+    {
+      "name": "Skeleton", "group": "State",
+      "web": { "file": "src/components/ui/skeleton.tsx", "export": "Skeleton" },
+      "swift": null,
+      "variants": [],
+      "states": ["loading"],
+      "spec": "Shimmering glass block. Stops under reduced motion.",
+      "rule": "Every loading state uses Skeleton, never a bare spinner on a page."
+    },
+    {
+      "name": "StateView", "group": "State",
+      "web": { "file": "src/components/ui/state-view.tsx", "export": "StateView" },
+      "swift": null,
+      "variants": ["loading", "empty", "error", "success"],
+      "states": ["loading", "empty", "error", "success"],
+      "spec": "Centered icon bubble, title, one sentence, optional action. Error uses role alert. Success pops in.",
+      "rule": "All four states for every data surface go through StateView."
+    },
+    {
+      "name": "Logo", "group": "Brand",
+      "web": { "file": "src/components/site/logo.tsx", "export": "Logo" },
+      "swift": null,
+      "variants": ["full", "mark"],
+      "states": [],
+      "spec": "Glass speech bubble with an eye, a 3D render cut out on transparent (public/brand). Nunito 900 wordmark with a dark AI chip.",
+      "rule": "Never redraw the mark. Use Logo. Rebuild every size with pnpm brand from design/brand/logo-source.webp."
+    },
+    {
+      "name": "Sky", "group": "Brand",
+      "web": { "file": "src/components/site/sky.tsx", "export": "Sky" },
+      "swift": { "file": "design/DesignComponents.swift", "symbol": "HorizonBackground" },
+      "variants": ["hero", "page"],
+      "states": [],
+      "spec": "Horizon gradient, drifting four-color mesh at 12 percent, clouds. Dark scheme is near black.",
+      "rule": "Every glass surface sits on a Sky."
+    },
+    {
+      "name": "Cloud", "group": "Brand",
+      "web": { "file": "src/components/site/cloud.tsx", "export": "Cloud" },
+      "swift": null,
+      "variants": ["a", "b", "c", "d", "e"],
+      "states": [],
+      "spec": "Pre-rendered WebP. Slow horizontal drift, optional scroll parallax. Dimmed in dark scheme.",
+      "rule": "Generated by scripts/make-clouds.mjs. Do not hand-edit the images."
+    },
+    {
+      "name": "Reveal", "group": "Motion",
+      "web": { "file": "src/components/site/reveal.tsx", "export": "Reveal" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "12px rise and fade on scroll into view, by IntersectionObserver and CSS. Children stagger 60ms. No animation library.",
+      "rule": "Never wrap the page h1 or the hero. Those use rise-in."
+    },
+    {
+      "name": "Ambient", "group": "Motion",
+      "web": { "file": "src/components/site/ambient.tsx", "export": "Ambient" },
+      "swift": null,
+      "variants": [],
+      "states": ["paused", "running"],
+      "spec": "Starts the mesh, cloud drift, bob and ring spin once the page has loaded and the browser is idle.",
+      "rule": "Mounted once in the layout. Ambient loops never run during first paint."
+    },
+    {
+      "name": "Nav", "group": "Chrome",
+      "web": { "file": "src/components/site/nav.tsx", "export": "Nav" },
+      "swift": null,
+      "variants": [],
+      "states": ["top", "scrolled", "menu-open"],
+      "spec": "Transparent at top. After 8px of scroll a floating glass capsule pops in, inset from the edges. Product and Resources menus. Mobile sheet.",
+      "rule": "One nav for every page."
+    },
+    {
+      "name": "Footer", "group": "Chrome",
+      "web": { "file": "src/components/site/footer.tsx", "export": "Footer" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "Panel glass slab, link columns, oversized faded wordmark.",
+      "rule": "One footer for every page."
+    },
+    {
+      "name": "PageHero", "group": "Layout",
+      "web": { "file": "src/components/site/page-hero.tsx", "export": "PageHero" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "Centered eyebrow chip, h1, lead. Used by every inner page.",
+      "rule": "Inner pages do not invent their own header."
+    },
+    {
+      "name": "SectionHead", "group": "Layout",
+      "web": { "file": "src/components/site/section-head.tsx", "export": "SectionHead" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "Centered optional eyebrow badge, h2 of six words or fewer, optional lead. Reveals on scroll.",
+      "rule": "Every home and inner section header uses SectionHead."
+    },
+    {
+      "name": "Hero", "group": "Section",
+      "web": { "file": "src/components/site/hero.tsx", "export": "Hero" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "App icon, display headline, lead, prompt card, chips, dual CTA, drifting clouds.",
+      "rule": "Home only."
+    },
+    {
+      "name": "PromptCard", "group": "Section",
+      "web": { "file": "src/components/site/prompt-card.tsx", "export": "PromptCard" },
+      "swift": { "file": "design/DesignComponents.swift", "symbol": "PromptCard" },
+      "variants": [],
+      "states": ["rest", "typing", "filled", "submitting"],
+      "spec": "Panel glass, rotating placeholder, round send button, suggestion chips below.",
+      "rule": "Submit opens the signup dialog."
+    },
+    {
+      "name": "AppWindow", "group": "Section",
+      "web": { "file": "src/components/site/app-window.tsx", "export": "AppWindow" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "Mock macOS window in panel glass. Scroll parallax and pointer tilt.",
+      "rule": "Built in HTML so it stays sharp. No screenshots."
+    },
+    {
+      "name": "Steps", "group": "Section",
+      "web": { "file": "src/components/site/steps.tsx", "export": "Steps" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "Download, Open, Go. Three card glass tiles with numerals and mini visuals.",
+      "rule": "Home only."
+    },
+    {
+      "name": "FeatureGrid", "group": "Section",
+      "web": { "file": "src/components/site/feature-grid.tsx", "export": "FeatureGrid" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "Six card glass tiles, each with one mini visual and one sentence.",
+      "rule": "Home only."
+    },
+    {
+      "name": "PricingCard", "group": "Commerce",
+      "web": { "file": "src/components/site/pricing-card.tsx", "export": "PricingCard" },
+      "swift": null,
+      "variants": ["default", "featured"],
+      "states": ["rest", "hover", "selected"],
+      "spec": "Strikethrough anchor, price numeral, savings badge, CTA. Featured gets panel glass and the rainbow ring.",
+      "rule": "Month is featured. One featured card only."
+    },
+    {
+      "name": "PricingGrid", "group": "Commerce",
+      "web": { "file": "src/components/site/pricing-grid.tsx", "export": "PricingGrid" },
+      "swift": null,
+      "variants": [],
+      "states": ["monthly", "annual"],
+      "spec": "Billing switch plus four PricingCards. Monthly is default.",
+      "rule": "Pricing page only."
+    },
+    {
+      "name": "PricingStrip", "group": "Commerce",
+      "web": { "file": "src/components/site/pricing-strip.tsx", "export": "PricingStrip" },
+      "swift": null,
+      "variants": [],
+      "states": ["Day", "Week", "Month", "Semester"],
+      "spec": "Segmented plan picker on panel glass with a sliding highlight. Month preselected.",
+      "rule": "Home only. Reads plans from src/lib/plans.ts."
+    },
+    {
+      "name": "Faq", "group": "Section",
+      "web": { "file": "src/components/site/faq.tsx", "export": "Faq" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "Accordion of eight answers from src/lib/faq.ts.",
+      "rule": "Content lives in faq.ts."
+    },
+    {
+      "name": "Testimonials", "group": "Section",
+      "web": { "file": "src/components/site/testimonials.tsx", "export": "Testimonials" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "Three card glass quotes. Every card carries data-placeholder.",
+      "rule": "Invented until replaced with real quotes."
+    },
+    {
+      "name": "FinalCta", "group": "Section",
+      "web": { "file": "src/components/site/final-cta.tsx", "export": "FinalCta" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "Panel glass band with clouds, headline and the dual CTA.",
+      "rule": "Last section before the footer on Home."
+    },
+    {
+      "name": "AuthProvider", "group": "Auth",
+      "web": { "file": "src/components/site/auth-provider.tsx", "export": "AuthProvider" },
+      "swift": null,
+      "variants": [],
+      "states": ["loading", "signedOut", "signedIn"],
+      "spec": "Session context plus the auth dialog. Talks only to src/lib/auth.ts.",
+      "rule": "Nothing else imports the Supabase client."
+    },
+    {
+      "name": "AuthCard", "group": "Auth",
+      "web": { "file": "src/components/site/auth-card.tsx", "export": "AuthCard" },
+      "swift": null,
+      "variants": ["phone", "otp", "email", "success"],
+      "states": ["idle", "sending", "error", "success"],
+      "spec": "Phone first, OTP second, email link as the secondary path.",
+      "rule": "Used in the dialog and on the account page."
+    },
+    {
+      "name": "PhoneField", "group": "Auth",
+      "web": { "file": "src/components/site/phone-field.tsx", "export": "PhoneField" },
+      "swift": null,
+      "variants": [],
+      "states": ["rest", "focus", "error"],
+      "spec": "Country select plus formatted national number. Emits E.164.",
+      "rule": "Formatting lives in src/lib/countries.ts."
+    },
+    {
+      "name": "OtpInput", "group": "Auth",
+      "web": { "file": "src/components/site/otp-input.tsx", "export": "OtpInput" },
+      "swift": null,
+      "variants": [],
+      "states": ["rest", "filled", "error", "verifying", "success"],
+      "spec": "Six cells, auto-advance, backspace back, paste fills all, one-time-code autofill.",
+      "rule": "Calls onComplete once, when the sixth digit lands."
+    },
+    {
+      "name": "Countdown", "group": "Account",
+      "web": { "file": "src/components/site/countdown.tsx", "export": "Countdown" },
+      "swift": { "file": "design/DesignComponents.swift", "symbol": "CountdownTiles" },
+      "variants": [],
+      "states": ["running", "expired"],
+      "spec": "Days, hours, minutes, seconds in card glass tiles. Ticks every second.",
+      "rule": "Account page only."
+    },
+    {
+      "name": "AccountPanel", "group": "Account",
+      "web": { "file": "src/components/site/account-panel.tsx", "export": "AccountPanel" },
+      "swift": null,
+      "variants": [],
+      "states": ["loading", "signedOut", "noLicense", "activating", "active", "expired", "error"],
+      "spec": "License key entry, plan, live countdown, devices list with remove.",
+      "rule": "Account page only. Reads src/lib/license.ts."
+    },
+    {
+      "name": "ChangelogList", "group": "Content",
+      "web": { "file": "src/components/site/changelog-list.tsx", "export": "ChangelogList" },
+      "swift": null,
+      "variants": [],
+      "states": ["filtered", "empty"],
+      "spec": "Reverse-chronological versions, tag filter chips, search, empty state.",
+      "rule": "Content lives in src/lib/changelog.ts."
+    },
+    {
+      "name": "DownloadPanel", "group": "Content",
+      "web": { "file": "src/components/site/download-panel.tsx", "export": "DownloadPanel" },
+      "swift": null,
+      "variants": [],
+      "states": ["detecting", "mac", "other", "unavailable"],
+      "spec": "OS detection, dmg button, version and size, install steps, requirements.",
+      "rule": "Download page only."
+    },
+    {
+      "name": "ScreenshotPlaceholder", "group": "Content",
+      "web": { "file": "src/components/site/screenshot-placeholder.tsx", "export": "ScreenshotPlaceholder" },
+      "swift": null,
+      "variants": [],
+      "states": [],
+      "spec": "Card glass frame at 16:10 with a labeled placeholder. Marked data-screenshot-placeholder.",
+      "rule": "Swap for real captures in public/docs."
+    }
+  ]
+}

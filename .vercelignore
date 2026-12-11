@@ -1,0 +1,9 @@
+design/reference
+.next
+node_modules
+*.log
+.env*
+.vercel
+desktop
+.secrets
+design/brand
