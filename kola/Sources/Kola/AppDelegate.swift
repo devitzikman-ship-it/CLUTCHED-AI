@@ -36,17 +36,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             object: nil
         )
 
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(welcomeDidFinish),
+            name: .welcomeDidFinish,
+            object: nil
+        )
+
         if AuthManager.shared.isLoggedIn {
             Task {
                 do { try await AuthManager.shared.refreshSession() } catch {}
                 await state.refreshCredits()
-                state.panelMode = .compact
-                applyPanelSize(CGSize(width: 220, height: 44))
-                arm()
+                state.panelMode = .welcome
+                applyPanelSize(CGSize(width: 300, height: 200))
+                overlay?.orderFrontRegardless()
             }
         } else {
             state.panelMode = .auth
-            applyPanelSize(CGSize(width: 320, height: 400))
+            applyPanelSize(CGSize(width: 340, height: 440))
             overlay?.orderFrontRegardless()
         }
     }
@@ -152,10 +159,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func authDidSucceed() {
         Task {
             await state.refreshCredits()
-            state.panelMode = .compact
-            animatePanelSize(CGSize(width: 220, height: 44))
-            arm()
+            state.panelMode = .welcome
+            animatePanelSize(CGSize(width: 300, height: 200))
         }
+    }
+
+    @objc private func welcomeDidFinish() {
+        animatePanelSize(CGSize(width: 240, height: 44))
+        arm()
     }
 
     // MARK: - Overlay Toggle
@@ -221,7 +232,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ensureHostingController()
         disarm()
         state.panelMode = .compact
-        applyPanelSize(CGSize(width: 220, height: 44))
+        applyPanelSize(CGSize(width: 240, height: 44))
     }
 
     @objc private func menuSignOut() {
@@ -229,7 +240,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AuthManager.shared.logout()
         state.panelMode = .auth
         installHostingController()
-        applyPanelSize(CGSize(width: 320, height: 400))
+        applyPanelSize(CGSize(width: 340, height: 440))
         overlay?.orderFrontRegardless()
     }
 

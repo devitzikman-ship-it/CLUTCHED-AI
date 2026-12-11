@@ -12,13 +12,17 @@ struct CodeBlockView: View {
             ScrollView([.horizontal, .vertical]) {
                 Text(code)
                     .font(.system(size: 12, design: .monospaced))
-                    .foregroundStyle(Color.white.opacity(0.9))
+                    .foregroundStyle(Color.white.opacity(0.85))
                     .textSelection(.enabled)
-                    .padding(10)
+                    .padding(12)
             }
             .frame(maxHeight: 200)
-            .background(Color.black.opacity(0.3))
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .background(Color.black.opacity(0.25))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(Color.white.opacity(0.08), lineWidth: 0.5)
+            )
 
             if isHovering {
                 Button {
@@ -31,15 +35,19 @@ struct CodeBlockView: View {
                     }
                 } label: {
                     Image(systemName: copied ? "checkmark" : "doc.on.doc")
-                        .font(.system(size: 11))
-                        .foregroundStyle(.white.opacity(0.7))
-                        .padding(5)
-                        .background(Color.white.opacity(0.1))
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(.white.opacity(0.6))
+                        .frame(width: 24, height: 24)
+                        .background(Color.white.opacity(0.08))
+                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                .stroke(Color.white.opacity(0.1), lineWidth: 0.5)
+                        )
                 }
                 .buttonStyle(.plain)
-                .padding(6)
-                .transition(.opacity)
+                .padding(8)
+                .transition(.opacity.combined(with: .scale(scale: 0.9)))
             }
         }
         .onHover { hovering in

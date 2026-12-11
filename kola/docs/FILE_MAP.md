@@ -42,6 +42,7 @@
 | `Sources/Kola/UI/TypingIndicator.swift` | Pulsing dots indicator shown while waiting for AI response. |
 | `Sources/Kola/UI/CodeBlockView.swift` | Syntax-highlighted code display block. |
 | `Sources/Kola/UI/GlassButton.swift` | Reusable glass-material button component. |
+| `Sources/Kola/UI/WelcomeView.swift` | Typewriter welcome-back greeting screen with time-of-day awareness. |
 | `Sources/Kola/UI/ModeToggle.swift` | Fast/Smart segmented control for tier selection. |
 
 ## Legacy UI (AppKit)

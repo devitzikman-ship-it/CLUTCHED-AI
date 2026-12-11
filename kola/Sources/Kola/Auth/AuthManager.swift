@@ -25,6 +25,7 @@ enum AuthError: Error, Sendable {
 extension Notification.Name {
     static let authLoginDidSucceed = Notification.Name("authLoginDidSucceed")
     static let hotkeyDidChange = Notification.Name("hotkeyDidChange")
+    static let welcomeDidFinish = Notification.Name("welcomeDidFinish")
 }
 
 @MainActor

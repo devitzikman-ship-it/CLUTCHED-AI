@@ -3,6 +3,7 @@ import Observation
 
 enum PanelMode: Sendable {
     case auth
+    case welcome
     case compact
     case expanded
     case minimized

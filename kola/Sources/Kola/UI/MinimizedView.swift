@@ -6,23 +6,52 @@ struct MinimizedView: View {
 
     @State private var isHovered = false
     @State private var pulseScale: CGFloat = 1.0
+    @State private var rotation: Double = 0
 
     var body: some View {
         Button(action: onRestore) {
-            Circle()
-                .fill(Color.accentBlue.opacity(0.6))
-                .frame(width: 12, height: 12)
-                .scaleEffect(isHovered ? 1.33 : pulseScale)
-                .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isHovered)
+            ZStack {
+                Circle()
+                    .fill(
+                        AngularGradient(
+                            colors: [
+                                .accentBlue.opacity(0.6),
+                                .accentViolet.opacity(0.4),
+                                .accentFuchsia.opacity(0.3),
+                                .accentBlue.opacity(0.6),
+                            ],
+                            center: .center
+                        )
+                    )
+                    .frame(width: 14, height: 14)
+                    .blur(radius: isHovered ? 4 : 2)
+                    .rotationEffect(.degrees(rotation))
+
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [.accentBlue.opacity(0.8), .accentViolet.opacity(0.6)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 10, height: 10)
+                    .overlay(
+                        Circle().stroke(Color.white.opacity(0.3), lineWidth: 0.5)
+                    )
+            }
+            .scaleEffect(isHovered ? 1.4 : pulseScale)
+            .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isHovered)
         }
         .buttonStyle(.plain)
         .help("Clutched AI")
-        .onHover { hovering in
-            isHovered = hovering
-        }
+        .onHover { hovering in isHovered = hovering }
         .onAppear {
-            withAnimation(.easeInOut(duration: 2).repeatForever(autoreverses: true)) {
-                pulseScale = 1.1
+            withAnimation(.easeInOut(duration: 2.5).repeatForever(autoreverses: true)) {
+                pulseScale = 1.15
+            }
+            withAnimation(.linear(duration: 6).repeatForever(autoreverses: false)) {
+                rotation = 360
             }
         }
     }

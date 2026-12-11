@@ -7,13 +7,14 @@ struct ChatView: View {
     let onDot: () -> Void
 
     @State private var inputText = ""
+    @FocusState private var inputFocused: Bool
 
     var body: some View {
         VStack(spacing: 0) {
             topBar
-            Divider().opacity(0.2)
+            divider
             chatArea
-            Divider().opacity(0.2)
+            divider
             inputBar
             creditBar
         }
@@ -21,8 +22,24 @@ struct ChatView: View {
         .panelBackground()
     }
 
+    private var divider: some View {
+        Rectangle()
+            .fill(
+                LinearGradient(
+                    colors: [
+                        Color.white.opacity(0),
+                        Color.white.opacity(0.08),
+                        Color.white.opacity(0),
+                    ],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+            )
+            .frame(height: 0.5)
+    }
+
     private var topBar: some View {
-        HStack {
+        HStack(spacing: 12) {
             ModeToggle(selection: Binding(
                 get: { state.selectedTier },
                 set: { state.selectedTier = $0 }
@@ -31,28 +48,38 @@ struct ChatView: View {
             Spacer()
 
             Capsule()
-                .fill(Color.white.opacity(0.3))
-                .frame(width: 40, height: 4)
+                .fill(Color.white.opacity(0.15))
+                .frame(width: 36, height: 4)
 
             Spacer()
 
-            Button(action: onMinimize) {
-                Image(systemName: "chevron.down")
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(.secondary)
-            }
-            .buttonStyle(.plain)
+            HStack(spacing: 8) {
+                Button(action: onMinimize) {
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.35))
+                        .frame(width: 24, height: 24)
+                        .background(Color.white.opacity(0.06))
+                        .clipShape(Circle())
+                }
+                .buttonStyle(.plain)
 
-            Button(action: onDot) {
-                Image(systemName: "circle.fill")
-                    .font(.system(size: 6))
-                    .foregroundStyle(.secondary)
+                Button(action: onDot) {
+                    Circle()
+                        .fill(
+                            LinearGradient(
+                                colors: [.accentViolet.opacity(0.6), .accentBlue.opacity(0.4)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 8, height: 8)
+                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
-            .padding(.leading, 6)
         }
         .padding(.horizontal, 16)
-        .frame(height: 44)
+        .frame(height: 48)
     }
 
     private var chatArea: some View {
@@ -88,53 +115,101 @@ struct ChatView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 12) {
             Spacer()
-            Image(systemName: "sparkles")
-                .font(.system(size: 28))
-                .foregroundStyle(Color.accentBlue.opacity(0.4))
+
+            ZStack {
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [Color.accentViolet.opacity(0.15), Color.clear],
+                            center: .center,
+                            startRadius: 0,
+                            endRadius: 40
+                        )
+                    )
+                    .frame(width: 80, height: 80)
+
+                Image(systemName: "sparkles")
+                    .font(.system(size: 28, weight: .medium))
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: [.accentBlue.opacity(0.5), .accentViolet.opacity(0.4)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+            }
+
             Text("What do you need help with?")
-                .font(.system(size: 15))
-                .foregroundStyle(.secondary.opacity(0.6))
+                .font(.system(size: 14, weight: .medium, design: .rounded))
+                .foregroundStyle(.white.opacity(0.3))
+
             Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.top, 60)
+        .padding(.top, 40)
     }
 
     private var inputBar: some View {
         HStack(spacing: 10) {
-            TextField("Message...", text: $inputText, axis: .vertical)
+            TextField("Message\u{2026}", text: $inputText, axis: .vertical)
                 .textFieldStyle(.plain)
-                .font(.system(size: 13))
+                .font(.system(size: 13, design: .rounded))
                 .lineLimit(1...4)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(Color.white.opacity(0.06))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .focused($inputFocused)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .background(inputFocused ? Color.inputBgFocused : Color.inputBg)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .stroke(Color.glassStroke, lineWidth: 0.5)
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .stroke(
+                            inputFocused
+                                ? AnyShapeStyle(LinearGradient.brandAccent.opacity(0.4))
+                                : AnyShapeStyle(Color.glassStroke),
+                            lineWidth: inputFocused ? 1 : 0.5
+                        )
                 )
+                .animation(.easeOut(duration: 0.2), value: inputFocused)
 
             Button(action: sendMessage) {
-                Image(systemName: "arrow.up.circle.fill")
-                    .font(.system(size: 24))
-                    .foregroundStyle(canSend ? Color.accentBlue : Color.secondary.opacity(0.3))
+                ZStack {
+                    Circle()
+                        .fill(
+                            canSend
+                                ? AnyShapeStyle(LinearGradient.brandAccent)
+                                : AnyShapeStyle(Color.white.opacity(0.06))
+                        )
+                        .frame(width: 32, height: 32)
+
+                    Image(systemName: "arrow.up")
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(canSend ? .white : .white.opacity(0.2))
+                }
+                .shadow(
+                    color: canSend ? Color.accentViolet.opacity(0.3) : .clear,
+                    radius: 8, y: 2
+                )
             }
             .buttonStyle(.plain)
             .disabled(!canSend)
             .keyboardShortcut(.return, modifiers: .command)
+            .animation(.easeOut(duration: 0.2), value: canSend)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
     }
 
     private var creditBar: some View {
-        Text("\u{26A1} \(state.credits) credits")
-            .font(.system(size: 11))
-            .foregroundStyle(.secondary.opacity(0.5))
-            .padding(.bottom, 8)
+        HStack(spacing: 4) {
+            Image(systemName: "bolt.fill")
+                .font(.system(size: 9, weight: .bold))
+            Text("\(state.credits) credits")
+                .font(.system(size: 11, weight: .medium, design: .rounded))
+        }
+        .foregroundStyle(.white.opacity(0.25))
+        .padding(.bottom, 10)
     }
 
     private var canSend: Bool {

@@ -10,143 +10,292 @@ struct AuthView: View {
     @State private var isLoading = false
     @State private var errorText: String?
     @State private var magicLinkSent = false
+    @State private var shakeCount = 0
+    @State private var logoRotation: Double = 0
+    @State private var logoBreath: CGFloat = 1.0
+    @State private var showContent = false
+    @FocusState private var focusedField: Field?
+
+    private enum Field: Hashable { case email, password }
 
     var body: some View {
         VStack(spacing: 0) {
-            header
-            if magicLinkSent {
-                magicLinkConfirmation
-            } else {
-                formContent
+            logo.padding(.top, 36).staggerIn(0)
+            branding.padding(.top, 10).padding(.bottom, 28).staggerIn(1)
+
+            Group {
+                if magicLinkSent {
+                    magicLinkConfirmation
+                        .transition(.asymmetric(
+                            insertion: .move(edge: .trailing).combined(with: .opacity),
+                            removal: .move(edge: .leading).combined(with: .opacity)
+                        ))
+                } else {
+                    formContent
+                        .transition(.asymmetric(
+                            insertion: .move(edge: .leading).combined(with: .opacity),
+                            removal: .move(edge: .trailing).combined(with: .opacity)
+                        ))
+                }
+            }
+            .staggerIn(2)
+        }
+        .padding(.horizontal, 32)
+        .padding(.bottom, 36)
+        .frame(width: 340)
+        .panelBackground()
+        .shake(trigger: shakeCount)
+        .opacity(showContent ? 1 : 0)
+        .scaleEffect(showContent ? 1 : 0.92)
+        .onAppear {
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.82)) {
+                showContent = true
+            }
+            withAnimation(.linear(duration: 10).repeatForever(autoreverses: false)) {
+                logoRotation = 360
+            }
+            withAnimation(.easeInOut(duration: 3).repeatForever(autoreverses: true)) {
+                logoBreath = 1.06
             }
         }
-        .padding(28)
-        .frame(width: 320)
-        .panelBackground()
     }
 
-    private var header: some View {
-        VStack(spacing: 8) {
-            Image(systemName: "sparkles")
-                .font(.system(size: 36))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [.accentBlue, .accentPurple],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
+    // MARK: - Animated Logo
+
+    private var logo: some View {
+        ZStack {
+            Circle()
+                .fill(
+                    AngularGradient(
+                        colors: [
+                            .accentBlue, .accentViolet, .accentFuchsia,
+                            .accentViolet, .accentBlue,
+                        ],
+                        center: .center
                     )
                 )
+                .frame(width: 68, height: 68)
+                .blur(radius: 18)
+                .opacity(0.45)
+                .rotationEffect(.degrees(logoRotation))
 
-            Text("Clutched AI")
-                .font(.system(size: 20, weight: .semibold))
+            Circle()
+                .fill(.ultraThinMaterial)
+                .frame(width: 56, height: 56)
+                .overlay(
+                    Circle()
+                        .strokeBorder(
+                            AngularGradient(
+                                colors: [
+                                    Color.white.opacity(0.35),
+                                    Color.white.opacity(0.05),
+                                    Color.white.opacity(0.25),
+                                    Color.white.opacity(0.05),
+                                    Color.white.opacity(0.35),
+                                ],
+                                center: .center
+                            ),
+                            lineWidth: 0.5
+                        )
+                        .rotationEffect(.degrees(-logoRotation))
+                )
+                .shadow(color: Color.accentViolet.opacity(0.2), radius: 20, y: 4)
 
-            Text("Sign in to continue")
-                .font(.system(size: 13))
-                .foregroundStyle(.secondary)
+            Image(systemName: "sparkles")
+                .font(.system(size: 22, weight: .medium))
+                .foregroundStyle(.white)
+                .scaleEffect(logoBreath)
         }
-        .padding(.bottom, 24)
     }
+
+    // MARK: - Branding
+
+    private var branding: some View {
+        VStack(spacing: 6) {
+            Text("Clutched AI")
+                .font(.system(size: 22, weight: .bold, design: .rounded))
+                .foregroundStyle(.white)
+
+            Text(isSignUp ? "Create your account" : "Sign in to continue")
+                .font(.system(size: 13, weight: .medium, design: .rounded))
+                .foregroundStyle(.white.opacity(0.4))
+                .contentTransition(.interpolate)
+                .animation(.easeInOut(duration: 0.25), value: isSignUp)
+        }
+    }
+
+    // MARK: - Form
 
     private var formContent: some View {
-        VStack(spacing: 14) {
-            TextField("Email", text: $email)
-                .textFieldStyle(.plain)
-                .font(.system(size: 13))
-                .padding(10)
-                .background(Color.white.opacity(0.06))
-                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .stroke(Color.glassStroke, lineWidth: 0.5)
-                )
-                .textContentType(.emailAddress)
+        VStack(spacing: 16) {
+            VStack(spacing: 12) {
+                TextField("Email address", text: $email)
+                    .glassInput(focused: focusedField == .email)
+                    .textContentType(.emailAddress)
+                    .focused($focusedField, equals: .email)
+                    .onSubmit { focusedField = .password }
 
-            SecureField("Password", text: $password)
-                .textFieldStyle(.plain)
-                .font(.system(size: 13))
-                .padding(10)
-                .background(Color.white.opacity(0.06))
-                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .stroke(Color.glassStroke, lineWidth: 0.5)
-                )
-                .textContentType(.password)
+                SecureField(isSignUp ? "Create a password" : "Password", text: $password)
+                    .glassInput(focused: focusedField == .password)
+                    .textContentType(isSignUp ? .newPassword : .password)
+                    .focused($focusedField, equals: .password)
+                    .onSubmit { submit() }
+            }
 
             if let errorText {
-                Text(errorText)
-                    .font(.system(size: 12))
-                    .foregroundStyle(.red)
-                    .multilineTextAlignment(.center)
+                errorBanner(errorText)
+                    .transition(.move(edge: .top).combined(with: .opacity).combined(with: .scale(scale: 0.95)))
             }
 
-            Button(action: submit) {
-                Group {
-                    if isLoading {
-                        ProgressView()
-                            .controlSize(.small)
-                    } else {
-                        Text(isSignUp ? "Sign Up" : "Sign In")
-                            .font(.system(size: 14, weight: .semibold))
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .frame(height: 36)
+            GlassButton(
+                title: isSignUp ? "Create Account" : "Sign In",
+                icon: isSignUp ? "person.badge.plus" : "arrow.right",
+                isLoading: isLoading,
+                disabled: email.isEmpty || password.count < (isSignUp ? 6 : 1)
+            ) {
+                submit()
             }
-            .buttonStyle(.plain)
-            .foregroundStyle(.white)
-            .background(Color.accentBlue)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-            .disabled(isLoading || email.isEmpty || password.isEmpty)
-            .opacity(isLoading || email.isEmpty || password.isEmpty ? 0.5 : 1)
 
-            Button("Use Magic Link instead") {
-                sendMagicLink()
+            VStack(spacing: 12) {
+                magicLinkButton
+                toggleAuthMode
             }
-            .buttonStyle(.plain)
-            .font(.system(size: 12))
-            .foregroundStyle(Color.accentBlue)
-            .disabled(isLoading || email.isEmpty)
-
-            Button(action: { withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { isSignUp.toggle() } }) {
-                Text(isSignUp ? "Already have an account? Sign In" : "Don't have an account? Sign Up")
-                    .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
-            }
-            .buttonStyle(.plain)
+            .padding(.top, 4)
         }
     }
 
+    private func errorBanner(_ text: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.system(size: 11, weight: .semibold))
+            Text(text)
+                .font(.system(size: 12, weight: .medium, design: .rounded))
+                .lineLimit(2)
+        }
+        .foregroundStyle(Color.errorRed)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.errorRed.opacity(0.08))
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .stroke(Color.errorRed.opacity(0.15), lineWidth: 0.5)
+        )
+    }
+
+    private var magicLinkButton: some View {
+        Button { sendMagicLink() } label: {
+            HStack(spacing: 5) {
+                Image(systemName: "link")
+                    .font(.system(size: 10, weight: .bold))
+                Text("Use Magic Link instead")
+                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+            }
+            .foregroundStyle(
+                LinearGradient(
+                    colors: [.accentBlue, .accentViolet],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+            )
+            .opacity(email.isEmpty || isLoading ? 0.35 : 1)
+        }
+        .buttonStyle(SpringButton())
+        .disabled(isLoading || email.isEmpty)
+    }
+
+    private var toggleAuthMode: some View {
+        Button {
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+                isSignUp.toggle()
+                errorText = nil
+                password = ""
+                focusedField = .email
+            }
+        } label: {
+            Group {
+                if isSignUp {
+                    Text("Already have an account? ") + Text("Sign In").bold()
+                } else {
+                    Text("Don\u{2019}t have an account? ") + Text("Sign Up").bold()
+                }
+            }
+            .font(.system(size: 12, design: .rounded))
+            .foregroundStyle(.white.opacity(0.35))
+        }
+        .buttonStyle(SpringButton())
+    }
+
+    // MARK: - Magic Link Confirmation
+
     private var magicLinkConfirmation: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 32))
-                .foregroundStyle(.green)
+        VStack(spacing: 18) {
+            successIcon
 
-            Text("Check your email")
-                .font(.system(size: 15, weight: .medium))
+            VStack(spacing: 6) {
+                Text("Check your email")
+                    .font(.system(size: 17, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white)
 
-            Text("We sent a login link to \(email)")
-                .font(.system(size: 12))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+                Text("We sent a login link to\n**\(email)**")
+                    .font(.system(size: 12, weight: .medium, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.4))
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(2)
+            }
 
-            Button("Back to Sign In") {
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+            GlassButton(
+                title: "Back to Sign In",
+                icon: "arrow.left",
+                variant: .glass
+            ) {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
                     magicLinkSent = false
                 }
             }
-            .buttonStyle(.plain)
-            .font(.system(size: 12))
-            .foregroundStyle(Color.accentBlue)
-            .padding(.top, 8)
+            .padding(.top, 4)
+        }
+        .padding(.bottom, 8)
+    }
+
+    private var successIcon: some View {
+        ZStack {
+            Circle()
+                .fill(
+                    RadialGradient(
+                        colors: [Color.successGreen.opacity(0.2), Color.clear],
+                        center: .center,
+                        startRadius: 0,
+                        endRadius: 36
+                    )
+                )
+                .frame(width: 72, height: 72)
+
+            Circle()
+                .fill(Color.successGreen.opacity(0.12))
+                .frame(width: 52, height: 52)
+                .overlay(
+                    Circle().stroke(Color.successGreen.opacity(0.2), lineWidth: 0.5)
+                )
+
+            Image(systemName: "checkmark")
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(Color.successGreen)
         }
     }
 
+    // MARK: - Actions
+
     private func submit() {
         guard !email.isEmpty, !password.isEmpty else { return }
+        guard !isSignUp || password.count >= 6 else {
+            showError("Password must be at least 6 characters.")
+            return
+        }
         isLoading = true
         errorText = nil
+        focusedField = nil
 
         Task {
             do {
@@ -155,11 +304,11 @@ struct AuthView: View {
                 } else {
                     try await AuthManager.shared.login(email: email, password: password)
                 }
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
                     state.panelMode = .compact
                 }
             } catch {
-                errorText = error.localizedDescription
+                showError(error.localizedDescription)
             }
             isLoading = false
         }
@@ -173,13 +322,30 @@ struct AuthView: View {
         Task {
             do {
                 try await AuthManager.shared.sendMagicLink(email: email)
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
                     magicLinkSent = true
                 }
             } catch {
-                errorText = error.localizedDescription
+                showError(error.localizedDescription)
             }
             isLoading = false
         }
+    }
+
+    private func showError(_ message: String) {
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
+            errorText = message
+        }
+        shakeCount += 1
+    }
+}
+
+// MARK: - Spring Button Style (for text links)
+
+struct SpringButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
+            .animation(.spring(response: 0.2, dampingFraction: 0.7), value: configuration.isPressed)
     }
 }
