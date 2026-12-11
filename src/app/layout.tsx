@@ -7,6 +7,7 @@ import { AuthProvider } from '@/components/site/auth-provider'
 import { Sky } from '@/components/site/sky'
 import { Nav } from '@/components/site/nav'
 import { Footer } from '@/components/site/footer'
+import { SupportChat } from '@/components/site/support-chat'
 
 const nunito = localFont({
   src: '../fonts/Nunito-Variable.woff2',
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <main id="main">{children}</main>
           <Footer />
+          <SupportChat />
         </AuthProvider>
       </body>
     </html>

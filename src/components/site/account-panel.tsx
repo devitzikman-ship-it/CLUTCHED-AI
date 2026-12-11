@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { Check, KeyRound, Laptop, LogOut, Monitor } from 'lucide-react'
+import { ArrowDownToLine, Check, KeyRound, Laptop, LogOut, Mail, Monitor, Phone, User } from 'lucide-react'
 import {
   DEMO_KEY,
   MAX_DEVICES,
@@ -301,6 +301,58 @@ function DevicesCard() {
   )
 }
 
+function ProfileCard({ phone, email }: { phone?: string | null; email?: string | null }) {
+  return (
+    <section aria-labelledby="profile-title" className="glass-panel p-6 md:p-8">
+      <h2 id="profile-title" className="t-h3">Profile</h2>
+      <ul className="mt-5 grid gap-3">
+        {phone ? (
+          <li className="flex items-center gap-4 rounded-card border border-glass-border bg-glass-fill-strong p-3 sm:p-4">
+            <span className="glass-chip grid size-11 shrink-0 place-items-center rounded-full">
+              <Phone className="size-5 text-ink" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="t-caption text-ink-3">Phone</p>
+              <p className="t-label text-ink">{maskPhone(phone)}</p>
+            </div>
+          </li>
+        ) : null}
+        {email ? (
+          <li className="flex items-center gap-4 rounded-card border border-glass-border bg-glass-fill-strong p-3 sm:p-4">
+            <span className="glass-chip grid size-11 shrink-0 place-items-center rounded-full">
+              <Mail className="size-5 text-ink" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="t-caption text-ink-3">Email</p>
+              <p className="t-label text-ink">{email}</p>
+            </div>
+          </li>
+        ) : null}
+        {!phone && !email ? (
+          <li className="t-body-sm text-ink-3">No contact info on file.</li>
+        ) : null}
+      </ul>
+    </section>
+  )
+}
+
+function DownloadCta() {
+  return (
+    <section aria-labelledby="dl-title" className="glass-panel rainbow-ring p-6 text-center md:p-8">
+      <span className="mx-auto grid size-14 place-items-center rounded-full bg-glass-fill-strong">
+        <ArrowDownToLine className="size-6 text-accent" aria-hidden />
+      </span>
+      <h2 id="dl-title" className="t-h3 mt-4">Download Clutched AI</h2>
+      <p className="t-body-sm mt-2 text-ink-2">Install the app, sign in with your key, and you are ready.</p>
+      <div className="mt-5">
+        <Button asChild size="lg" variant="ring">
+          <Link href="/download">Download for Mac</Link>
+        </Button>
+      </div>
+    </section>
+  )
+}
+
 /** License key, plan, live countdown and devices. Every state is built. */
 export function AccountPanel() {
   const router = useRouter()
@@ -406,7 +458,9 @@ export function AccountPanel() {
             }}
           />
           {expired ? null : <Countdown end={state.license.expiresAt} onExpire={() => setExpired(true)} />}
+          <DownloadCta />
           <DevicesCard />
+          <ProfileCard phone={user?.phone} email={user?.email} />
         </>
       )}
     </div>
