@@ -166,20 +166,21 @@ html:not([data-ambient]) .logo-sheen::after {
   max-width: none;
   user-select: none;
   pointer-events: none;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 40%, transparent 100%);
 }
 /*
- * Dark mode: clouds become soft moonlit wisps. No blend modes on purpose. A blend only works inside
- * its stacking context, so a cloud crossing a section edge would change color on the line.
+ * Dark mode: clouds become soft moonlit wisps. Reduced contrast to avoid harsh edges.
  */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .cloud-img {
-    filter: brightness(0.55) contrast(1.5) saturate(1.2);
-    opacity: 0.4;
+    filter: brightness(0.5) contrast(1.1) saturate(1.1) blur(1px);
+    opacity: 0.35;
   }
 }
 :root[data-theme='dark'] .cloud-img {
-  filter: brightness(0.55) contrast(1.5) saturate(1.2);
-  opacity: 0.4;
+  filter: brightness(0.5) contrast(1.1) saturate(1.1) blur(1px);
+  opacity: 0.35;
 }
 
 /* Accordion height animation */

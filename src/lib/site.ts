@@ -21,7 +21,7 @@ export const nav = {
     { href: '/docs/install', label: 'Install guide', hint: 'Ready in a minute' },
     { href: '/changelog', label: 'Changelog', hint: 'What shipped' },
     { href: '/download', label: 'Download', hint: 'Get the Mac app' },
-    { href: '/credits', label: 'Buy Credits', hint: 'Pay per question' },
+    { href: '/pricing', label: 'Pricing', hint: 'Monthly plans' },
     { href: '/support', label: 'Support', hint: 'Get help fast' },
   ],
 } as const

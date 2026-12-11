@@ -89,7 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       else
         openAuth({
           title: 'Create your account',
-          description: 'Sign up to buy credits.',
+          description: 'Sign up to start your subscription.',
           onSuccess: () => void go(),
         })
     },
