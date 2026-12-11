@@ -1,8 +1,8 @@
 import Foundation
 
 enum KolaConfig {
-    static let supabaseURL = "SUPABASE_URL_PLACEHOLDER"
-    static let supabaseAnonKey = "SUPABASE_ANON_KEY_PLACEHOLDER"
+    static let supabaseURL = "https://zunnirqymzpnszhxxsld.supabase.co"
+    static let supabaseAnonKey = "sb_publishable_bVLOJ2vZQJ-7lR5vzi3SDg_EE-uM9vC"
     static let magicLinkRedirect = "clutchedai://auth/callback"
     static let siteURL = "https://clutched-ai.vercel.app"
 
