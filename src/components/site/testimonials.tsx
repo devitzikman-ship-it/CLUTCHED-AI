@@ -5,8 +5,8 @@ const QUOTES = [
   { quote: 'Used it through my entire chem final on LockDown Browser. Three essay questions, all answered perfectly. Not a single flag from the proctor. Went from a D to a B+ on that exam alone.', name: 'Maya R.', course: 'Chemistry, year 2' },
   { quote: 'I was literally panicking before my econ midterm. Opened Clutched, typed my questions, and it walked me through every graph and formula. Finished with 20 minutes to spare. Professor said it was my best work.', name: 'Jordan T.', course: 'Economics, year 3' },
   { quote: 'My roommate showed me this the night before our bio final. I signed up, downloaded it in like a minute, and used it the next morning. Got a 94. I genuinely cannot believe this exists.', name: 'Priya K.', course: 'Biology, year 1' },
-  { quote: 'The screenshot feature is insane. I literally just screenshotted a diagram from my exam and it explained every part of it. My TA thought I finally understood cellular respiration. I did — thanks to Clutched.', name: 'Alex M.', course: 'Anatomy, year 2' },
-  { quote: 'Went from academic probation to Dean\'s list in one semester. Not even exaggerating. Every proctored exam, Clutched was right there. Invisible. The hotkey is so fast it feels like cheating — because it is, but nobody knows.', name: 'Sam W.', course: 'Statistics, year 3' },
+  { quote: 'The screenshot feature is insane. I literally just screenshotted a diagram from my exam and it explained every part of it. My TA thought I finally understood cellular respiration. I did, thanks to Clutched.', name: 'Alex M.', course: 'Anatomy, year 2' },
+  { quote: 'Went from academic probation to Dean\'s list in one semester. Not even exaggerating. Every proctored exam, Clutched was right there. Invisible. The hotkey is so fast it feels like cheating, because it is, but nobody knows.', name: 'Sam W.', course: 'Statistics, year 3' },
 ] as const
 
 const AVATAR = [

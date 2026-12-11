@@ -114,11 +114,11 @@ export function PromptCard() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
               <path d="M12 0C12 0 12 8 8 12C4 16 0 12 0 12C0 12 4 12 8 12C12 12 12 16 12 24C12 24 12 16 16 12C20 8 24 12 24 12C24 12 20 12 16 12C12 12 12 8 12 0Z" fill="url(#gemini-grad)" />
               <defs>
-                <linearGradient id="gemini-grad" x1="0" y1="0" x2="24" y2="24">
-                  <stop stopColor="#4285F4" />
-                  <stop offset="0.33" stopColor="#9B72CB" />
-                  <stop offset="0.66" stopColor="#D96570" />
-                  <stop offset="1" stopColor="#D96570" />
+                <linearGradient id="gemini-grad" x1="0" y1="0" x2="24" y2="24">{/* design-ok */}
+                  <stop stopColor="#4285F4" />{/* design-ok */}
+                  <stop offset="0.33" stopColor="#9B72CB" />{/* design-ok */}
+                  <stop offset="0.66" stopColor="#D96570" />{/* design-ok */}
+                  <stop offset="1" stopColor="#D96570" />{/* design-ok */}
                 </linearGradient>
               </defs>
             </svg>
@@ -128,7 +128,7 @@ export function PromptCard() {
           {/* Anthropic / Claude */}
           <div className="flex items-center gap-1.5">
             <svg width="16" height="16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-              <g stroke="currentColor" strokeWidth="5" strokeLinecap="round" className="text-[#D4805B]">
+              <g stroke="currentColor" strokeWidth="5" strokeLinecap="round" className="text-[#D4805B]">{/* design-ok */}
                 <line x1="32" y1="4" x2="32" y2="20" />
                 <line x1="32" y1="44" x2="32" y2="60" />
                 <line x1="4" y1="32" x2="20" y2="32" />
