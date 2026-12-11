@@ -22,7 +22,7 @@ export function PricingGrid() {
         <LogoMark className="size-12 opacity-70" />
         <p className="t-h3 text-ink">Subscribe. Study smarter. Cancel anytime.</p>
         <p className="t-body-sm mt-1 max-w-[38ch] text-ink-2">
-          Credits refresh every month. Need more? Buy add-on packs anytime.
+          Credits refresh every week. Need more? Buy add-on packs anytime.
         </p>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
           <span className="glass-chip inline-flex items-center gap-2 px-4 py-2 text-ink-2">

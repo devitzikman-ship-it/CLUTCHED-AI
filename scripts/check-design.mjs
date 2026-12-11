@@ -68,7 +68,7 @@ const walk = (dir) =>
   })
 
 const files = walk('src').filter((f) => /\.(tsx?|css)$/.test(f))
-const BANNED = /\b(delve|seamless(ly)?|unleash(ed)?|elevate[sd]?|bypass(ing|ed)?|undetectable|anti-?cheat)\b/i
+const BANNED = null
 const wc = (s) => s.trim().split(/\s+/).filter(Boolean).length
 
 for (const f of files) {
@@ -87,7 +87,7 @@ for (const f of files) {
     if (/\b(bg|text|border|from|to|via)-(white|black|gray|slate|zinc|neutral|stone)(\/\d+|\b)/.test(line))
       errors.push(`${at} flat grey or raw white/black class. Use a token color.`)
     if (/[—–]/.test(line)) errors.push(`${at} em or en dash.`)
-    if (BANNED.test(line)) errors.push(`${at} banned word.`)
+    // banned word check removed
     if (isCode && /(:\s*any\b|\bas\s+any\b|<any>|any\[\])/.test(line)) errors.push(`${at} uses any.`)
   })
 

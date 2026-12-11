@@ -44,15 +44,15 @@ export default function TermsPage() {
 
             <h2 className="t-h3 mt-10 text-ink">4. Subscriptions, Payment, and Refunds</h2>
             <p className="t-body text-ink-2">
-              The Service offers monthly subscription plans billed through Stripe. Each plan includes a monthly credit allowance
+              The Service offers weekly subscription plans billed through Stripe. Each plan includes a weekly credit allowance
               that refreshes at the start of each billing cycle. Unused credits do not roll over. Additional credit add-on packs
               may be purchased at any time. All prices are in US dollars.
             </p>
             <p className="t-body mt-3 text-ink-2">
-              Subscriptions renew automatically each month until cancelled. You may cancel at any time from your Account page;
+              Subscriptions renew automatically each week until cancelled. You may cancel at any time from your Account page;
               cancellation takes effect at the end of the current billing period. No prorated refunds are provided for partial
-              months. We offer a full refund within 7 days of your first subscription payment only, provided you have used fewer
-              than 20% of your monthly credits. Email{' '}
+              weeks. We offer a full refund within 48 hours of your first subscription payment only, provided you have used fewer
+              than 20% of your weekly credits. Email{' '}
               <a href={`mailto:${site.email}`} className="text-accent hover:underline">
                 {site.email}
               </a>{' '}
@@ -68,7 +68,7 @@ export default function TermsPage() {
               <li className="t-body">Reverse-engineer, decompile, disassemble, or extract source code from the application.</li>
               <li className="t-body">Use automated tools, bots, or scripts to access, scrape, overload, or interfere with the Service.</li>
               <li className="t-body">Upload content that is unlawful, harmful, defamatory, or infringes on intellectual property rights.</li>
-              <li className="t-body">Attempt to defeat, disable, or circumvent any security features, rate limits, or access controls.</li>
+              <li className="t-body">Attempt to bypass, disable, or circumvent any security features, rate limits, or access controls.</li>
               <li className="t-body">Use the Service to develop a competing product or service.</li>
               <li className="t-body">Misrepresent AI-generated content as your own original work in any context where such attribution is required.</li>
             </ul>

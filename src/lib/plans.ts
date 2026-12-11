@@ -1,11 +1,11 @@
 /**
  * Subscription pricing - the single source of truth.
  *
- * Students subscribe monthly. Each AI question costs credits:
+ * Students subscribe weekly. Each AI question costs credits:
  *   Fast (Haiku)  = 1 credit
  *   Smart (Sonnet) = 3 credits
  *
- * Monthly plans include credits that refresh each cycle.
+ * Weekly plans include credits that refresh each cycle.
  * Need more? Buy credit add-ons anytime.
  */
 
@@ -29,18 +29,18 @@ export const packs: readonly CreditPack[] = [
     id: 'starter',
     name: 'Starter',
     blurb: 'Light study sessions and homework help.',
-    credits: 100,
-    price: 9.99,
-    anchor: 19.99,
+    credits: 40,
+    price: 6.99,
+    anchor: 12.99,
     recurring: true,
   },
   {
     id: 'exam',
     name: 'Pro',
     blurb: 'Every exam, covered. The plan most students pick.',
-    credits: 300,
-    price: 19.99,
-    anchor: 39.99,
+    credits: 150,
+    price: 12.99,
+    anchor: 24.99,
     featured: true,
     note: 'Most popular',
     recurring: true,
@@ -50,8 +50,8 @@ export const packs: readonly CreditPack[] = [
     name: 'All-In',
     blurb: 'No limits. No stress. Just answers.',
     credits: 1000,
-    price: 34.99,
-    anchor: 59.99,
+    price: 19.99,
+    anchor: 39.99,
     recurring: true,
     unlimited: true,
   },
@@ -62,7 +62,7 @@ export const DEFAULT_PACK: PackId = 'exam'
 export const included = [
   'Instant AI explanations',
   'Fast and Smart modes',
-  'Credits refresh monthly',
+  'Credits refresh weekly',
   'Works during exams',
   'Cancel anytime',
   'Priority support',

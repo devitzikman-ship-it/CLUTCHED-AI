@@ -50,15 +50,15 @@ export function PricingCard({ pack, className }: Props) {
         <p className="t-caption text-ink-3">
           Usually{' '}
           <s className="tabular" aria-label={`Usually ${money(pack.anchor)}/mo`}>
-            {money(pack.anchor)}/mo
+            {money(pack.anchor)}/wk
           </s>
         </p>
         <div className="mt-1 flex items-baseline justify-center gap-1">
           <p className="t-numeral tabular text-ink">{money(pack.price)}</p>
-          <span className="t-body-sm font-medium text-ink-3">/mo</span>
+          <span className="t-body-sm font-medium text-ink-3">/wk</span>
         </div>
         <p className="t-body-sm mt-1.5 font-medium text-ink-2">
-          {pack.unlimited ? 'Unlimited credits' : `${pack.credits} credits/month`}
+          {pack.unlimited ? 'Unlimited credits' : `${pack.credits} credits/week`}
         </p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
           <Badge tone={pack.featured ? 'accent' : 'success'}>{saving}% off</Badge>
@@ -81,7 +81,7 @@ export function PricingCard({ pack, className }: Props) {
           {pack.unlimited ? <Zap className="size-[18px]" aria-hidden /> : null}
           Start {pack.name}
         </Button>
-        <p className="t-caption text-ink-3">Cancel anytime · Billed monthly</p>
+        <p className="t-caption text-ink-3">Cancel anytime · Billed weekly</p>
       </div>
 
       <ul className="flex w-full flex-col gap-2.5 text-left">
