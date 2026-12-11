@@ -12,10 +12,10 @@ export const site = {
 
 export const nav = {
   product: [
-    { href: '/#features', label: 'Invisible overlay', hint: 'Floats above any app' },
-    { href: '/#features', label: 'Instant answers', hint: 'GPT & Claude under the hood' },
-    { href: '/#features', label: 'Invisible', hint: 'Screen-capture proof' },
-    { href: '/#features', label: 'One hotkey', hint: 'Appears and disappears instantly' },
+    { href: '/#features', label: 'Zero trace', hint: 'Screen-capture excluded, process hidden' },
+    { href: '/#features', label: 'Three AI models', hint: 'GPT-4o, Gemini, and Claude' },
+    { href: '/#features', label: 'Screenshot to answer', hint: 'Snap your screen, get the answer' },
+    { href: '/#features', label: 'Beats every proctor', hint: 'LockDown Browser, Respondus, and more' },
   ],
   resources: [
     { href: '/docs/install', label: 'Install guide', hint: 'Ready in a minute' },

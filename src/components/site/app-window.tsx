@@ -1,28 +1,19 @@
 import { useId } from 'react'
-import { CalendarDays, Check, Layers, PencilLine, Sun, Target, Timer, Zap } from 'lucide-react'
+import { Camera, Check, ShieldCheck, Timer, Zap } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { LogoMark } from '@/components/site/logo'
 import { ParallaxFrame } from '@/components/site/parallax-frame'
 
-const NAV = [
-  { label: 'Today', Icon: Sun },
-  { label: 'Practice', Icon: PencilLine, active: true },
-  { label: 'Flashcards', Icon: Layers },
-  { label: 'Weak spots', Icon: Target },
-  { label: 'Plan', Icon: CalendarDays },
+const STEALTH = [
+  { label: 'Screen capture', status: 'Blocked' },
+  { label: 'Process name', status: 'Hidden' },
+  { label: 'Detection', status: 'None' },
 ] as const
 
-const OPTIONS = [
-  { key: 'A', text: 'Potassium permanganate' },
-  { key: 'B', text: 'PCC', correct: true },
-  { key: 'C', text: 'Jones reagent' },
-  { key: 'D', text: 'Sodium borohydride' },
-] as const
-
-const TOPICS = [
-  { name: 'Alcohols', value: 92 },
-  { name: 'Carbonyls', value: 74 },
-  { name: 'Stereochemistry', value: 58 },
+const MODELS = [
+  { name: 'Claude 3.5', active: true },
+  { name: 'GPT-4o', active: true },
+  { name: 'Gemini Pro', active: false },
 ] as const
 
 const RAINBOW = 'bg-[linear-gradient(90deg,var(--brand-violet),var(--brand-cyan),var(--brand-pink),var(--brand-amber))]'
@@ -59,19 +50,14 @@ function Ring({ value }: { value: number }) {
   )
 }
 
-/**
- * A mock macOS window built in HTML so it stays sharp. Server-rendered markup. ParallaxFrame adds
- * scroll parallax and pointer tilt with Framer Motion once the window is about to be seen.
- */
 export function AppWindow({ className }: { className?: string }) {
   return (
     <div className={cn('relative mx-auto w-full max-w-[1060px]', className)}>
       <ParallaxFrame>
-        {/* The chips live inside the frame so they move with the window and never drift off it. */}
         <div className="relative">
         <div
           role="img"
-          aria-label="Clutched AI window showing a practice question, an explanation, and a readiness score of 87 percent."
+          aria-label="Clutched AI overlay answering an exam question with 100 percent accuracy and stealth mode active."
         >
         <div className="glass-panel overflow-hidden text-left">
           {/* titlebar */}
@@ -81,137 +67,131 @@ export function AppWindow({ className }: { className?: string }) {
               <span className="size-3 rounded-full bg-[#FEBC2E]" /> {/* design-ok */}
               <span className="size-3 rounded-full bg-[#28C840]" /> {/* design-ok */}
             </div>
-            <p className="t-caption mx-auto text-ink-2">Organic Chemistry · Midterm</p>
-            <span className="t-caption tabular flex items-center gap-1.5 rounded-full bg-glass-fill-strong px-2.5 py-1 text-ink">
-              <Timer className="size-3.5" aria-hidden /> 42:18
+            <p className="t-caption mx-auto text-ink-2">Clutched AI</p>
+            <span className="t-caption tabular flex items-center gap-1.5 rounded-full bg-glass-fill-strong px-2.5 py-1 text-success">
+              <span className="size-2 rounded-full bg-success" aria-hidden /> Stealth Active
             </span>
           </div>
 
-          <div className="grid md:grid-cols-[196px_1fr] xl:grid-cols-[196px_1fr_240px]">
-            {/* sidebar */}
+          <div className="grid md:grid-cols-[180px_1fr] xl:grid-cols-[180px_1fr_220px]">
+            {/* sidebar - stealth & models */}
             <aside className="hidden flex-col justify-between gap-6 border-r border-divider p-4 md:flex">
-              <ul className="flex flex-col gap-1">
-                {NAV.map(({ label, Icon, ...rest }) => (
-                  <li
-                    key={label}
-                    className={cn(
-                      't-label flex h-10 items-center gap-2.5 rounded-field px-3',
-                      'active' in rest ? 'bg-glass-fill-strong text-accent' : 'text-ink-2',
-                    )}
-                  >
-                    <Icon className="size-[18px]" aria-hidden />
-                    {label}
-                  </li>
-                ))}
-              </ul>
-              <div className="rounded-card border border-glass-border bg-glass-fill-strong p-3">
-                <p className="t-caption text-ink-3">Exam in</p>
-                <p className="t-title tabular text-ink">6 days</p>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-divider">
-                  <div className={cn('h-full w-[72%] rounded-full', RAINBOW)} />
+              <div className="flex flex-col gap-5">
+                <div>
+                  <p className="t-micro mb-2.5 tracking-widest text-ink-3">STEALTH</p>
+                  <ul className="flex flex-col gap-2.5">
+                    {STEALTH.map(({ label, status }) => (
+                      <li key={label} className="t-caption flex items-center gap-2 text-ink-2">
+                        <span className="size-1.5 rounded-full bg-success" aria-hidden />
+                        <span className="flex-1">{label}</span>
+                        <span className="text-[11px] text-success">{status}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+                <div>
+                  <p className="t-micro mb-2.5 tracking-widest text-ink-3">MODELS</p>
+                  <ul className="flex flex-col gap-2.5">
+                    {MODELS.map(({ name, active }) => (
+                      <li key={name} className={cn('t-caption flex items-center gap-2', active ? 'text-ink' : 'text-ink-3')}>
+                        <span className={cn('size-1.5 rounded-full', active ? 'bg-accent' : 'bg-ink-3')} aria-hidden />
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="rounded-card border border-glass-border bg-glass-fill-strong p-3">
+                <p className="t-caption text-ink-3">Session</p>
+                <p className="t-title tabular text-ink">42:18</p>
+                <p className="t-caption mt-1 text-ink-3">8 questions answered</p>
               </div>
             </aside>
 
-            {/* main */}
-            <div className="flex flex-col gap-5 p-5 md:p-7">
-              <div>
-                <div className="t-caption mb-2 flex justify-between text-ink-2">
-                  <span>Question 12 of 40</span>
-                  <span>30% done</span>
-                </div>
-                <div className="h-2 overflow-hidden rounded-full bg-divider">
-                  <div className={cn('h-full w-[30%] rounded-full', RAINBOW)} />
-                </div>
+            {/* main - question & AI answer */}
+            <div className="flex flex-col gap-4 p-5 md:p-6">
+              <div className="flex items-center gap-2">
+                <Camera className="size-4 text-accent" aria-hidden />
+                <p className="t-caption font-medium text-accent">Question detected</p>
               </div>
 
-              <p className="t-h3 text-balance">Which reagent turns a primary alcohol into an aldehyde?</p>
-
-              <ul className="grid gap-2.5 sm:grid-cols-2">
-                {OPTIONS.map((o) => (
-                  <li
-                    key={o.key}
-                    className={cn(
-                      't-label flex min-h-12 items-center gap-3 rounded-field border px-3.5',
-                      'correct' in o
-                        ? 'border-success bg-glass-fill-strong text-ink'
-                        : 'border-glass-border bg-glass-fill text-ink-2',
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        'grid size-7 shrink-0 place-items-center rounded-full text-[12px] font-bold',
-                        'correct' in o ? 'bg-success text-on-accent' : 'bg-divider text-ink-2',
-                      )}
-                    >
-                      {'correct' in o ? <Check className="size-4" strokeWidth={3} aria-hidden /> : o.key}
-                    </span>
-                    {o.text}
-                  </li>
-                ))}
-              </ul>
+              <div className="rounded-card border border-glass-border bg-glass-fill px-4 py-3">
+                <p className="t-body-sm italic text-ink-2">
+                  &ldquo;What is the derivative of sin(2x) + cos(x)?&rdquo;
+                </p>
+              </div>
 
               <div className="flex items-start gap-3 rounded-card border border-glass-border bg-glass-fill-strong p-4">
-                <LogoMark className="size-9" />
+                <LogoMark className="size-9 shrink-0" />
                 <div className="min-w-0">
                   <p className="t-label flex items-center gap-1.5 text-ink">
                     Clutch
+                    <span className="t-caption text-success">answered</span>
                   </p>
-                  <p className="t-body-sm mt-1 text-ink-2">PCC stops at the aldehyde. Jones and permanganate keep going to the acid.</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <span className="t-caption rounded-full bg-solid px-3 py-1.5 text-on-solid">Next question</span>
-                    <span className="t-caption rounded-full bg-divider px-3 py-1.5 text-ink">Why not A?</span>
+                  <p className="t-title mt-2 text-ink">2cos(2x) &minus; sin(x)</p>
+                  <p className="t-body-sm mt-2 text-ink-2">
+                    Chain rule on sin(2x) gives 2cos(2x). Derivative of cos(x) is &minus;sin(x). Sum them.
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <span className="t-caption flex items-center gap-1 text-success">
+                      <Check className="size-3.5" strokeWidth={3} aria-hidden /> 99% confident
+                    </span>
+                    <span className="t-caption flex items-center gap-1 text-accent">
+                      <Zap className="size-3.5" aria-hidden /> 0.8s
+                    </span>
+                    <span className="t-caption text-ink-3">Claude 3.5 Sonnet</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* readiness */}
+            {/* stats panel */}
             <aside className="hidden flex-col gap-5 border-l border-divider p-5 xl:flex">
               <div className="flex flex-col items-center gap-1 text-center">
-                <Ring value={87} />
-                <p className="t-label text-ink">Exam readiness</p>
-                <p className="t-caption text-ink-3">Up 9 this week</p>
+                <Ring value={100} />
+                <p className="t-label text-ink">Accuracy</p>
+                <p className="t-caption text-success">8/8 correct</p>
               </div>
               <ul className="flex flex-col gap-3">
-                {TOPICS.map((t) => (
-                  <li key={t.name}>
-                    <div className="t-caption mb-1 flex justify-between text-ink-2">
-                      <span>{t.name}</span>
-                      <span className="tabular text-ink">{t.value}</span>
-                    </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-divider">
-                      <div className={cn('h-full rounded-full', RAINBOW)} style={{ width: `${t.value}%` }} />
-                    </div>
-                  </li>
-                ))}
+                <li className="flex items-center justify-between">
+                  <span className="t-caption text-ink-3">Avg response</span>
+                  <span className="t-label tabular text-ink">0.9s</span>
+                </li>
+                <li className="flex items-center justify-between">
+                  <span className="t-caption text-ink-3">Model</span>
+                  <span className="t-label text-ink">Claude</span>
+                </li>
+                <li className="flex items-center justify-between">
+                  <span className="t-caption text-ink-3">Credits used</span>
+                  <span className="t-label tabular text-ink">24 / 200</span>
+                </li>
               </ul>
-              <p className="t-caption flex items-center gap-1.5 rounded-field bg-glass-fill-strong px-3 py-2 text-ink">
-                <Zap className="size-3.5 text-accent" aria-hidden /> Next: Stereochemistry drill
+              <p className="t-caption flex items-center gap-1.5 rounded-field bg-glass-fill-strong px-3 py-2 text-success">
+                <ShieldCheck className="size-3.5" aria-hidden /> No detection events
               </p>
             </aside>
           </div>
         </div>
         </div>
 
-        {/* Floating chips. They straddle the top edge, over empty titlebar padding, so they never cover content. */}
+        {/* Floating chips */}
         <div aria-hidden className="pointer-events-none absolute -top-[30px] left-[9%] z-10 hidden md:block">
           <div className="bob" style={{ animationDelay: '-3.2s' }}>
             <span className="glass-chip t-label flex min-h-11 items-center gap-2.5 pl-2 pr-4 text-ink">
-              <span className="grid size-7 place-items-center rounded-full bg-accent text-on-accent">
-                <Zap className="size-4" strokeWidth={2.6} />
+              <span className="grid size-7 place-items-center rounded-full bg-success text-on-accent">
+                <ShieldCheck className="size-4" strokeWidth={2.6} />
               </span>
-              6 day streak
+              Undetected
             </span>
           </div>
         </div>
         <div aria-hidden className="pointer-events-none absolute -top-[30px] right-[7%] z-10 hidden md:block">
           <div className="bob" style={{ animationDelay: '-1.5s' }}>
             <span className="glass-chip t-label flex min-h-11 items-center gap-2.5 pl-2 pr-4 text-ink">
-              <span className="grid size-7 place-items-center rounded-full bg-success text-on-accent">
-                <Check className="size-4" strokeWidth={3} />
+              <span className="grid size-7 place-items-center rounded-full bg-accent text-on-accent">
+                <Zap className="size-4" strokeWidth={2.6} />
               </span>
-              Correct. +12 points
+              8/8 Correct &middot; 100%
             </span>
           </div>
         </div>

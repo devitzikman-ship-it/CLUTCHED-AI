@@ -55,7 +55,7 @@ export function Hero() {
               <Link href="/pricing">See pricing</Link>
             </Button>
           </div>
-          <p className="t-caption text-ink-2">macOS 13 Ventura or later. Plans start at $4.99/day.</p>
+          <p className="t-caption text-ink-2">macOS 13 Ventura or later. Plans from $4.99/day.</p>
         </div>
       </div>
     </section>
