@@ -6,8 +6,8 @@ const SUPABASE_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ALLOWED_ORIGIN = Deno.env.get("SITE_URL") || "https://clutched-ai.vercel.app";
 
 const TIER_CONFIG: Record<string, { model: string; maxTokens: number; credits: number }> = {
-  fast: { model: "claude-haiku-4-5-20251001", maxTokens: 400, credits: 1 },
-  smart: { model: "claude-sonnet-4-20250514", maxTokens: 800, credits: 3 },
+  fast: { model: "claude-haiku-4-5-20251001", maxTokens: 1024, credits: 1 },
+  smart: { model: "claude-sonnet-4-20250514", maxTokens: 2048, credits: 3 },
 };
 
 const SYSTEM =
@@ -148,9 +148,15 @@ Deno.serve(async (req) => {
   });
 
   if (!aiRes.ok) {
-    // Refund credits atomically on AI failure
+    const errBody = await aiRes.text().catch(() => "");
+    console.error(`Anthropic ${aiRes.status}: ${errBody}`);
     await supabase.rpc("add_credits", { p_user_id: user.id, p_amount: cfg.credits });
-    return json({ error: "AI provider error" }, 502);
+    let detail = "AI provider error";
+    try {
+      const parsed = JSON.parse(errBody);
+      if (parsed?.error?.message) detail = parsed.error.message;
+    } catch { /* use default */ }
+    return json({ error: detail }, 502);
   }
 
   let inputTokens = 0;
