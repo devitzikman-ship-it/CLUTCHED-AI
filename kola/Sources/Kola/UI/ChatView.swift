@@ -96,27 +96,13 @@ struct ChatView: View {
     }
 
     private var aiBadge: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 5) {
             Circle()
                 .fill(Color.successGreen)
                 .frame(width: 5, height: 5)
-            HStack(spacing: 3) {
-                Image(systemName: "brain")
-                    .font(.system(size: 9, weight: .bold))
-                Text("Claude")
-                    .font(.system(size: 9, weight: .semibold, design: .rounded))
-            }
-            .foregroundStyle(.white.opacity(0.3))
-            Text("·")
-                .font(.system(size: 9, weight: .bold))
-                .foregroundStyle(.white.opacity(0.15))
-            HStack(spacing: 3) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 9, weight: .bold))
-                Text("GPT")
-                    .font(.system(size: 9, weight: .semibold, design: .rounded))
-            }
-            .foregroundStyle(.white.opacity(0.3))
+            Text("AI")
+                .font(.system(size: 9, weight: .bold, design: .rounded))
+                .foregroundStyle(.white.opacity(0.25))
         }
     }
 
@@ -295,26 +281,27 @@ struct ChatView: View {
 
     private var bottomBar: some View {
         HStack {
-            HStack(spacing: 4) {
-                Image(systemName: "bolt.fill")
-                    .font(.system(size: 9, weight: .bold))
-                Text("\(state.credits)")
-                    .font(.system(size: 11, weight: .bold, design: .rounded))
-                    .contentTransition(.numericText())
-                Text("credits")
-                    .font(.system(size: 11, weight: .medium, design: .rounded))
-            }
-            .foregroundStyle(.white.opacity(0.25))
-
             Spacer()
-
-            Text("\(HotkeySettings.shared.displayString) to hide")
-                .font(.system(size: 10, weight: .medium, design: .rounded))
-                .foregroundStyle(.white.opacity(0.15))
+            HStack(spacing: 4) {
+                hotkeySymbol
+                Text("Space")
+                    .font(.system(size: 10, weight: .medium, design: .rounded))
+                Text("to hide")
+                    .font(.system(size: 10, weight: .medium, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.15))
+            }
+            .foregroundStyle(.white.opacity(0.3))
+            Spacer()
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 10)
         .padding(.top, 2)
+    }
+
+    private var hotkeySymbol: some View {
+        Text("\u{2303}")
+            .font(.system(size: 13, weight: .medium))
+            .foregroundStyle(.white.opacity(0.3))
     }
 
     // MARK: - Actions

@@ -7,7 +7,7 @@ const ALLOWED_ORIGIN = Deno.env.get("SITE_URL") || "https://clutched-ai.vercel.a
 
 const TIER_CONFIG: Record<string, { model: string; maxTokens: number; credits: number }> = {
   fast: { model: "claude-haiku-4-5-20251001", maxTokens: 1024, credits: 1 },
-  smart: { model: "claude-sonnet-4-20250514", maxTokens: 2048, credits: 3 },
+  smart: { model: "claude-sonnet-5-5", maxTokens: 2048, credits: 3 },
 };
 
 const SYSTEM =
