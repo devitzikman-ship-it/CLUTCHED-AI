@@ -11,8 +11,6 @@ struct AuthView: View {
     @State private var errorText: String?
     @State private var magicLinkSent = false
     @State private var shakeCount = 0
-    @State private var logoRotation: Double = 0
-    @State private var logoBreath: CGFloat = 1.0
     @State private var showContent = false
     @FocusState private var focusedField: Field?
 
@@ -51,61 +49,13 @@ struct AuthView: View {
             withAnimation(.spring(response: 0.6, dampingFraction: 0.82)) {
                 showContent = true
             }
-            withAnimation(.linear(duration: 10).repeatForever(autoreverses: false)) {
-                logoRotation = 360
-            }
-            withAnimation(.easeInOut(duration: 3).repeatForever(autoreverses: true)) {
-                logoBreath = 1.06
-            }
         }
     }
 
     // MARK: - Animated Logo
 
     private var logo: some View {
-        ZStack {
-            Circle()
-                .fill(
-                    AngularGradient(
-                        colors: [
-                            .accentBlue, .accentViolet, .accentFuchsia,
-                            .accentViolet, .accentBlue,
-                        ],
-                        center: .center
-                    )
-                )
-                .frame(width: 68, height: 68)
-                .blur(radius: 18)
-                .opacity(0.45)
-                .rotationEffect(.degrees(logoRotation))
-
-            Circle()
-                .fill(.ultraThinMaterial)
-                .frame(width: 56, height: 56)
-                .overlay(
-                    Circle()
-                        .strokeBorder(
-                            AngularGradient(
-                                colors: [
-                                    Color.white.opacity(0.35),
-                                    Color.white.opacity(0.05),
-                                    Color.white.opacity(0.25),
-                                    Color.white.opacity(0.05),
-                                    Color.white.opacity(0.35),
-                                ],
-                                center: .center
-                            ),
-                            lineWidth: 0.5
-                        )
-                        .rotationEffect(.degrees(-logoRotation))
-                )
-                .shadow(color: Color.accentViolet.opacity(0.2), radius: 20, y: 4)
-
-            Image(systemName: "sparkles")
-                .font(.system(size: 22, weight: .medium))
-                .foregroundStyle(.white)
-                .scaleEffect(logoBreath)
-        }
+        BrandLogo(size: 56, glowRadius: 18, glowOpacity: 0.45)
     }
 
     // MARK: - Branding

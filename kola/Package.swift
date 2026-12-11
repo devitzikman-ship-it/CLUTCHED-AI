@@ -12,6 +12,9 @@ let package = Package(
         .executableTarget(
             name: "Kola",
             path: "Sources/Kola",
+            resources: [
+                .process("Resources"),
+            ],
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("Carbon"),

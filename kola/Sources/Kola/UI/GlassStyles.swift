@@ -236,6 +236,51 @@ extension View {
     func panelBackground() -> some View { modifier(PanelBackground()) }
 }
 
+// MARK: - Brand Logo
+
+struct BrandLogo: View {
+    var size: CGFloat = 44
+    var glowRadius: CGFloat = 14
+    var glowOpacity: Double = 0.4
+    var rotating: Bool = true
+
+    @State private var rotation: Double = 0
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(
+                    AngularGradient(
+                        colors: [
+                            .accentBlue, .accentViolet, .accentFuchsia,
+                            .accentViolet, .accentBlue,
+                        ],
+                        center: .center
+                    )
+                )
+                .frame(width: size * 1.2, height: size * 1.2)
+                .blur(radius: glowRadius)
+                .opacity(glowOpacity)
+                .rotationEffect(.degrees(rotation))
+
+            if let url = Bundle.module.url(forResource: "logo-128", withExtension: "png"),
+               let nsImage = NSImage(contentsOf: url) {
+                Image(nsImage: nsImage)
+                    .resizable()
+                    .interpolation(.high)
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: size, height: size)
+            }
+        }
+        .onAppear {
+            guard rotating else { return }
+            withAnimation(.linear(duration: 10).repeatForever(autoreverses: false)) {
+                rotation = 360
+            }
+        }
+    }
+}
+
 // MARK: - Staggered Appear
 
 struct StaggeredAppear: ViewModifier {

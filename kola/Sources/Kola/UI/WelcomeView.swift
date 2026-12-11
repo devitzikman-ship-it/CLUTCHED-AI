@@ -8,8 +8,6 @@ struct WelcomeView: View {
     @State private var displayedText = ""
     @State private var showSubtitle = false
     @State private var showLogo = false
-    @State private var logoRotation: Double = 0
-    @State private var breathScale: CGFloat = 1.0
     @State private var dismissed = false
 
     private var greeting: String {
@@ -34,7 +32,7 @@ struct WelcomeView: View {
             Spacer()
 
             if showLogo {
-                logo
+                BrandLogo(size: 44, glowRadius: 14, glowOpacity: 0.4)
                     .transition(.scale(scale: 0.8).combined(with: .opacity))
             }
 
@@ -61,46 +59,7 @@ struct WelcomeView: View {
         .onAppear { startSequence() }
     }
 
-    private var logo: some View {
-        ZStack {
-            Circle()
-                .fill(
-                    AngularGradient(
-                        colors: [
-                            .accentBlue, .accentViolet, .accentFuchsia,
-                            .accentViolet, .accentBlue,
-                        ],
-                        center: .center
-                    )
-                )
-                .frame(width: 52, height: 52)
-                .blur(radius: 14)
-                .opacity(0.4)
-                .rotationEffect(.degrees(logoRotation))
-
-            Circle()
-                .fill(.ultraThinMaterial)
-                .frame(width: 44, height: 44)
-                .overlay(
-                    Circle().strokeBorder(Color.white.opacity(0.15), lineWidth: 0.5)
-                )
-                .shadow(color: Color.accentViolet.opacity(0.2), radius: 16, y: 4)
-
-            Image(systemName: "sparkles")
-                .font(.system(size: 18, weight: .medium))
-                .foregroundStyle(.white)
-                .scaleEffect(breathScale)
-        }
-    }
-
     private func startSequence() {
-        withAnimation(.linear(duration: 8).repeatForever(autoreverses: false)) {
-            logoRotation = 360
-        }
-        withAnimation(.easeInOut(duration: 2.5).repeatForever(autoreverses: true)) {
-            breathScale = 1.06
-        }
-
         withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) {
             showLogo = true
         }

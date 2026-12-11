@@ -11,15 +11,7 @@ struct CompactView: View {
     var body: some View {
         Button(action: onExpand) {
             HStack(spacing: 10) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [.accentBlue, .accentViolet],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                BrandLogo(size: 24, glowRadius: 6, glowOpacity: 0.3, rotating: false)
 
                 Text("Ask anything\u{2026}")
                     .font(.system(size: 13, weight: .medium, design: .rounded))

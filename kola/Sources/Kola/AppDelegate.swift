@@ -75,6 +75,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
 
         let hc = NSHostingController(rootView: rootView)
+        hc.view.wantsLayer = true
+        hc.view.layer?.backgroundColor = .clear
         hostingController = hc
         overlay?.contentViewController = hc
     }

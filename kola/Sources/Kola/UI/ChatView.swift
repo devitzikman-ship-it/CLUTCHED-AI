@@ -118,28 +118,7 @@ struct ChatView: View {
         VStack(spacing: 12) {
             Spacer()
 
-            ZStack {
-                Circle()
-                    .fill(
-                        RadialGradient(
-                            colors: [Color.accentViolet.opacity(0.15), Color.clear],
-                            center: .center,
-                            startRadius: 0,
-                            endRadius: 40
-                        )
-                    )
-                    .frame(width: 80, height: 80)
-
-                Image(systemName: "sparkles")
-                    .font(.system(size: 28, weight: .medium))
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [.accentBlue.opacity(0.5), .accentViolet.opacity(0.4)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-            }
+            BrandLogo(size: 48, glowRadius: 20, glowOpacity: 0.3, rotating: false)
 
             Text("What do you need help with?")
                 .font(.system(size: 14, weight: .medium, design: .rounded))
