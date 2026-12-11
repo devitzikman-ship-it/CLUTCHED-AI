@@ -1,7 +1,7 @@
 'use client'
 
-import { Check } from 'lucide-react'
-import { included, money, savingFor, smartQuestions, type CreditPack } from '@/lib/plans'
+import { Check, Sparkles } from 'lucide-react'
+import { included, money, perCredit, savingFor, smartQuestions, type CreditPack } from '@/lib/plans'
 import { cn } from '@/lib/cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -16,47 +16,64 @@ export function PricingCard({ pack, className }: Props) {
   const { startCheckout } = useAuth()
   const saving = savingFor(pack)
   const smart = smartQuestions(pack)
+  const cost = perCredit(pack)
 
   return (
     <article
       aria-label={pack.name}
       data-featured={pack.featured || undefined}
       className={cn(
-        'relative flex h-full flex-col items-center gap-6 p-7 text-center md:p-8',
-        pack.featured ? 'glass-panel rainbow-ring lg:-my-3 lg:py-10' : 'glass-card lift',
+        'relative flex h-full flex-col items-center gap-5 text-center',
+        pack.featured
+          ? 'glass-panel rainbow-ring px-8 py-10 lg:-my-5 lg:px-10 lg:py-12'
+          : 'glass-card lift p-7 md:p-8',
         className,
       )}
+      style={pack.featured ? {
+        background: 'linear-gradient(170deg, color-mix(in srgb, var(--brand-violet) 8%, var(--c-glass-fill-strong)), var(--c-glass-fill-strong) 60%)',
+      } : undefined}
     >
       {pack.featured ? (
-        <p className="t-micro absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-solid px-3.5 py-1.5 text-on-solid shadow-[var(--shadow-md)]">
+        <span className="t-micro absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-1.5 text-on-accent"
+          style={{ boxShadow: '0 4px 24px -4px var(--c-accent)' }}>
           {pack.note}
-        </p>
+        </span>
       ) : null}
 
       <div>
-        <h3 className="font-display text-[1.375rem] font-extrabold tracking-tight text-ink">{pack.name}</h3>
-        <p className="t-body-sm mt-1 text-ink-2">{pack.blurb}</p>
+        <h3 className="t-h3 text-ink">{pack.name}</h3>
+        <p className="t-body-sm mt-1.5 text-ink-3">{pack.blurb}</p>
       </div>
 
       <div>
-        <p className="t-body-sm text-ink-3">
+        <p className="t-caption text-ink-3">
           Usually{' '}
           <s className="tabular" aria-label={`Usually ${money(pack.anchor)}`}>
             {money(pack.anchor)}
           </s>
         </p>
         <p className="t-numeral tabular mt-1 text-ink">{money(pack.price)}</p>
-        <p className="t-body-sm mt-1 text-ink-2">{pack.credits} credits</p>
+        <p className="t-body-sm mt-1.5 font-medium text-ink-2">{pack.credits} credits</p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
           <Badge tone={pack.featured ? 'accent' : 'success'}>{saving}% off</Badge>
           <span className="t-caption text-ink-3">~{smart} smart questions</span>
         </div>
       </div>
 
-      <Button size="lg" variant={pack.featured ? 'solid' : 'glass'} className="w-full" onClick={() => startCheckout(pack.id)}>
-        Get {pack.credits} credits
-      </Button>
-      <p className="t-caption -mt-3 text-ink-3">One-time purchase. Credits never expire.</p>
+      <div className="mt-auto w-full space-y-2.5">
+        <Button
+          size="lg"
+          variant={pack.featured ? 'ring' : 'glass'}
+          className="w-full"
+          onClick={() => startCheckout(pack.id)}
+        >
+          {pack.featured ? <Sparkles className="size-[18px]" aria-hidden /> : null}
+          Get {pack.credits} credits
+        </Button>
+        <p className="t-caption text-ink-3">
+          {money(cost)}/credit · One-time purchase
+        </p>
+      </div>
 
       <ul className="flex w-full flex-col gap-2.5 text-left">
         {included.slice(0, pack.featured ? 6 : 4).map((item) => (

@@ -18,12 +18,17 @@ export function PricingGrid() {
         ))}
       </ul>
 
-      <div className="mt-10 flex flex-col items-center gap-3 text-center">
-        <LogoMark className="size-8 opacity-60" />
-        <p className="t-title text-ink">Credits never expire. Buy more anytime.</p>
-        <p className="t-body-sm text-ink-2">
-          Fast mode uses 1 credit per question. Smart mode uses 3.
-        </p>
+      <div className="mt-14 flex flex-col items-center gap-4 text-center">
+        <LogoMark className="size-12 opacity-70" />
+        <p className="t-h3 text-ink">Credits never expire. Buy more anytime.</p>
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-4">
+          <span className="glass-chip inline-flex items-center gap-2 px-4 py-2 text-ink-2">
+            <span className="inline-block size-2 rounded-full bg-success" /> Fast mode · 1 credit
+          </span>
+          <span className="glass-chip inline-flex items-center gap-2 px-4 py-2 text-ink-2">
+            <span className="inline-block size-2 rounded-full bg-accent" /> Smart mode · 3 credits
+          </span>
+        </div>
       </div>
     </div>
   )
