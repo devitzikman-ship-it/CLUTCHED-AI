@@ -20,8 +20,11 @@ export function PricingGrid() {
 
       <div className="mt-14 flex flex-col items-center gap-4 text-center">
         <LogoMark className="size-12 opacity-70" />
-        <p className="t-h3 text-ink">Credits never expire. Buy more anytime.</p>
-        <div className="mt-1 flex flex-wrap items-center justify-center gap-4">
+        <p className="t-h3 text-ink">Subscribe. Study smarter. Cancel anytime.</p>
+        <p className="t-body-sm mt-1 max-w-[38ch] text-ink-2">
+          Credits refresh every month. Need more? Buy add-on packs anytime.
+        </p>
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
           <span className="glass-chip inline-flex items-center gap-2 px-4 py-2 text-ink-2">
             <span className="inline-block size-2 rounded-full bg-success" /> Fast mode · 1 credit
           </span>

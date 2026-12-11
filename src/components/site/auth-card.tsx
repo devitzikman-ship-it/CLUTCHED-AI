@@ -25,6 +25,8 @@ export function AuthCard({ onDone }: { onDone: (user: AuthUser) => void }) {
   const [resetSignal, setResetSignal] = useState(0)
   const [resendIn, setResendIn] = useState(0)
   const [shakeKey, setShakeKey] = useState(0)
+  const [acceptedTos, setAcceptedTos] = useState(false)
+  const [marketingOptIn, setMarketingOptIn] = useState(false)
   const doneTimer = useRef<number | null>(null)
 
   useEffect(() => {
@@ -210,7 +212,22 @@ export function AuthCard({ onDone }: { onDone: (user: AuthUser) => void }) {
         error={error}
         disabled={busy}
       />
-      <Button type="submit" size="lg" loading={busy} className="w-full">
+      <div className="flex flex-col gap-2.5">
+        <label className="flex cursor-pointer items-start gap-2.5 text-left">
+          <input type="checkbox" checked={acceptedTos} onChange={(e) => setAcceptedTos(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-[var(--c-accent)]" />
+          <span className="t-caption text-ink-3">
+            I agree to the{' '}
+            <a href="/terms" target="_blank" rel="noopener" className="text-accent hover:underline">Terms of Service</a>
+            {' '}and{' '}
+            <a href="/privacy" target="_blank" rel="noopener" className="text-accent hover:underline">Privacy Policy</a>
+          </span>
+        </label>
+        <label className="flex cursor-pointer items-start gap-2.5 text-left">
+          <input type="checkbox" checked={marketingOptIn} onChange={(e) => setMarketingOptIn(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-[var(--c-accent)]" />
+          <span className="t-caption text-ink-3">Send me study tips and product updates</span>
+        </label>
+      </div>
+      <Button type="submit" size="lg" loading={busy} disabled={!acceptedTos} className="w-full">
         Text me a code
       </Button>
       <p className="t-caption text-center text-ink-3">We text a 6 digit code. Message rates may apply.</p>

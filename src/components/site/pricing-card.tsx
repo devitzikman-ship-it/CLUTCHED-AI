@@ -1,7 +1,7 @@
 'use client'
 
-import { Check, Sparkles } from 'lucide-react'
-import { included, money, perCredit, savingFor, smartQuestions, type CreditPack } from '@/lib/plans'
+import { Check, Sparkles, Zap } from 'lucide-react'
+import { included, money, savingFor, smartQuestions, type CreditPack } from '@/lib/plans'
 import { cn } from '@/lib/cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -16,7 +16,6 @@ export function PricingCard({ pack, className }: Props) {
   const { startCheckout } = useAuth()
   const saving = savingFor(pack)
   const smart = smartQuestions(pack)
-  const cost = perCredit(pack)
 
   return (
     <article
@@ -34,8 +33,10 @@ export function PricingCard({ pack, className }: Props) {
       } : undefined}
     >
       {pack.featured ? (
-        <span className="t-micro absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-1.5 text-on-accent"
-          style={{ boxShadow: '0 4px 24px -4px var(--c-accent)' }}>
+        <span
+          className="t-micro absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-1.5 text-on-accent"
+          style={{ boxShadow: '0 4px 24px -4px var(--c-accent)' }}
+        >
           {pack.note}
         </span>
       ) : null}
@@ -48,15 +49,24 @@ export function PricingCard({ pack, className }: Props) {
       <div>
         <p className="t-caption text-ink-3">
           Usually{' '}
-          <s className="tabular" aria-label={`Usually ${money(pack.anchor)}`}>
-            {money(pack.anchor)}
+          <s className="tabular" aria-label={`Usually ${money(pack.anchor)}/mo`}>
+            {money(pack.anchor)}/mo
           </s>
         </p>
-        <p className="t-numeral tabular mt-1 text-ink">{money(pack.price)}</p>
-        <p className="t-body-sm mt-1.5 font-medium text-ink-2">{pack.credits} credits</p>
+        <div className="mt-1 flex items-baseline justify-center gap-1">
+          <p className="t-numeral tabular text-ink">{money(pack.price)}</p>
+          <span className="t-body-sm font-medium text-ink-3">/mo</span>
+        </div>
+        <p className="t-body-sm mt-1.5 font-medium text-ink-2">
+          {pack.unlimited ? 'Unlimited credits' : `${pack.credits} credits/month`}
+        </p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
           <Badge tone={pack.featured ? 'accent' : 'success'}>{saving}% off</Badge>
-          <span className="t-caption text-ink-3">~{smart} smart questions</span>
+          {pack.unlimited ? (
+            <span className="t-caption text-ink-3">Unlimited questions</span>
+          ) : (
+            <span className="t-caption text-ink-3">~{smart} smart questions</span>
+          )}
         </div>
       </div>
 
@@ -68,11 +78,10 @@ export function PricingCard({ pack, className }: Props) {
           onClick={() => startCheckout(pack.id)}
         >
           {pack.featured ? <Sparkles className="size-[18px]" aria-hidden /> : null}
-          Get {pack.credits} credits
+          {pack.unlimited ? <Zap className="size-[18px]" aria-hidden /> : null}
+          Start {pack.name}
         </Button>
-        <p className="t-caption text-ink-3">
-          {money(cost)}/credit · One-time purchase
-        </p>
+        <p className="t-caption text-ink-3">Cancel anytime · Billed monthly</p>
       </div>
 
       <ul className="flex w-full flex-col gap-2.5 text-left">

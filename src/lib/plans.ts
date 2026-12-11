@@ -1,11 +1,12 @@
 /**
- * Credit pack pricing - the single source of truth.
+ * Subscription pricing - the single source of truth.
  *
- * Students buy credit packs. Each AI question costs credits:
+ * Students subscribe monthly. Each AI question costs credits:
  *   Fast (Haiku)  = 1 credit
  *   Smart (Sonnet) = 3 credits
  *
- * No subscriptions. Credits never expire. One-time purchases only.
+ * Monthly plans include credits that refresh each cycle.
+ * Need more? Buy credit add-ons anytime.
  */
 
 export type PackId = 'starter' | 'exam' | 'semester'
@@ -19,46 +20,52 @@ export type CreditPack = {
   anchor: number
   featured?: boolean
   note?: string
+  recurring?: boolean
+  unlimited?: boolean
 }
 
 export const packs: readonly CreditPack[] = [
   {
     id: 'starter',
     name: 'Starter',
-    blurb: 'Try it out. One quiz, covered.',
-    credits: 50,
+    blurb: 'Light study sessions and homework help.',
+    credits: 100,
     price: 9.99,
     anchor: 19.99,
+    recurring: true,
   },
   {
     id: 'exam',
-    name: 'Exam Pack',
-    blurb: 'Enough for a full exam week.',
-    credits: 150,
-    price: 24.99,
-    anchor: 49.99,
+    name: 'Pro',
+    blurb: 'Every exam, covered. The plan most students pick.',
+    credits: 300,
+    price: 19.99,
+    anchor: 39.99,
     featured: true,
-    note: 'Best value',
+    note: 'Most popular',
+    recurring: true,
   },
   {
     id: 'semester',
-    name: 'Semester',
-    blurb: 'Every exam until break.',
-    credits: 500,
-    price: 59.99,
-    anchor: 119.99,
+    name: 'All-In',
+    blurb: 'No limits. No stress. Just answers.',
+    credits: 1000,
+    price: 34.99,
+    anchor: 59.99,
+    recurring: true,
+    unlimited: true,
   },
-] as const
+]
 
 export const DEFAULT_PACK: PackId = 'exam'
 
 export const included = [
   'Instant AI explanations',
   'Fast and Smart modes',
-  'Credits never expire',
+  'Credits refresh monthly',
   'Works during exams',
-  'Free app updates',
-  'Email support',
+  'Cancel anytime',
+  'Priority support',
 ] as const
 
 export function getPack(id: string | null | undefined): CreditPack {

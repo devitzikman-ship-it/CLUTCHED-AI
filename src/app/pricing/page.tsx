@@ -6,13 +6,13 @@ import { FinalCta } from '@/components/site/final-cta'
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: 'Credit packs for Clutched AI. Pay per question. Credits never expire. Starting at $9.99.',
+  description: 'Monthly plans for Clutched AI. AI study help starting at $9.99/mo. Cancel anytime.',
 }
 
 export default function PricingPage() {
   return (
     <>
-      <PageHero eyebrow="Pricing" title="Buy credits. Ask anything." lead="The bigger the pack, the less you pay per question." />
+      <PageHero eyebrow="Pricing" title="Pick a plan. Ace every exam." lead="Monthly subscriptions with credits that refresh. Cancel anytime." />
       <section aria-label="Credit packs" className="relative z-10 -mt-12 pb-8 md:-mt-16">
         <div className="wrap">
           <PricingGrid />
