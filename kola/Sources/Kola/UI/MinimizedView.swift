@@ -44,6 +44,8 @@ struct MinimizedView: View {
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isHovered)
         }
         .buttonStyle(.plain)
+        .frame(width: 44, height: 44)
+        .contentShape(Circle())
         .help("Clutched AI")
         .onHover { hovering in isHovered = hovering }
         .onAppear {

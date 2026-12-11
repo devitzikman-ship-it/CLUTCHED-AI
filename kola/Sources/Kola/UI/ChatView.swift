@@ -7,6 +7,9 @@ struct ChatView: View {
     let onDot: () -> Void
 
     @State private var inputText = ""
+    @State private var minimizeHovered = false
+    @State private var dotHovered = false
+    @State private var sendHovered = false
     @FocusState private var inputFocused: Bool
 
     var body: some View {
@@ -57,25 +60,31 @@ struct ChatView: View {
                 Button(action: onMinimize) {
                     Image(systemName: "chevron.down")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.35))
+                        .foregroundStyle(.white.opacity(minimizeHovered ? 0.6 : 0.35))
                         .frame(width: 24, height: 24)
-                        .background(Color.white.opacity(0.06))
+                        .background(Color.white.opacity(minimizeHovered ? 0.1 : 0.06))
                         .clipShape(Circle())
+                        .animation(.easeOut(duration: 0.15), value: minimizeHovered)
                 }
                 .buttonStyle(.plain)
+                .onHover { minimizeHovered = $0 }
 
                 Button(action: onDot) {
                     Circle()
                         .fill(
                             LinearGradient(
-                                colors: [.accentViolet.opacity(0.6), .accentBlue.opacity(0.4)],
+                                colors: [.accentViolet.opacity(dotHovered ? 0.9 : 0.6), .accentBlue.opacity(dotHovered ? 0.7 : 0.4)],
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             )
                         )
-                        .frame(width: 8, height: 8)
+                        .frame(width: dotHovered ? 10 : 8, height: dotHovered ? 10 : 8)
+                        .animation(.easeOut(duration: 0.15), value: dotHovered)
+                        .frame(width: 24, height: 24)
+                        .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
+                .onHover { dotHovered = $0 }
             }
         }
         .padding(.horizontal, 16)
@@ -166,12 +175,15 @@ struct ChatView: View {
                         .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(canSend ? .white : .white.opacity(0.2))
                 }
+                .scaleEffect(sendHovered && canSend ? 1.08 : 1.0)
                 .shadow(
-                    color: canSend ? Color.accentViolet.opacity(0.3) : .clear,
-                    radius: 8, y: 2
+                    color: canSend ? Color.accentViolet.opacity(sendHovered ? 0.5 : 0.3) : .clear,
+                    radius: sendHovered ? 12 : 8, y: 2
                 )
+                .animation(.easeOut(duration: 0.15), value: sendHovered)
             }
             .buttonStyle(.plain)
+            .onHover { sendHovered = $0 }
             .disabled(!canSend)
             .keyboardShortcut(.return, modifiers: .command)
             .animation(.easeOut(duration: 0.2), value: canSend)
@@ -186,6 +198,7 @@ struct ChatView: View {
                 .font(.system(size: 9, weight: .bold))
             Text("\(state.credits) credits")
                 .font(.system(size: 11, weight: .medium, design: .rounded))
+                .contentTransition(.numericText())
         }
         .foregroundStyle(.white.opacity(0.25))
         .padding(.bottom, 10)

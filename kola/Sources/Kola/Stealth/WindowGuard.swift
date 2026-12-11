@@ -13,6 +13,7 @@ enum WindowGuard {
 
     static func reassertAllWindows() {
         for window in NSApp.windows {
+            guard window is OverlayWindow else { continue }
             if window.sharingType != .none {
                 #if DEBUG
                 NSLog("Fixing sharingType on \(type(of: window))")

@@ -24,6 +24,7 @@ struct CompactView: View {
                         .font(.system(size: 9, weight: .bold))
                     Text("\(state.credits)")
                         .font(.system(size: 11, weight: .bold, design: .rounded))
+                        .contentTransition(.numericText())
                 }
                 .foregroundStyle(.white.opacity(0.9))
                 .padding(.horizontal, 10)

@@ -257,6 +257,8 @@ struct AuthView: View {
                 withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
                     state.panelMode = .compact
                 }
+            } catch let authErr as AuthError {
+                showError(authErr.userMessage)
             } catch {
                 showError(error.localizedDescription)
             }
@@ -275,6 +277,8 @@ struct AuthView: View {
                 withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
                     magicLinkSent = true
                 }
+            } catch let authErr as AuthError {
+                showError(authErr.userMessage)
             } catch {
                 showError(error.localizedDescription)
             }

@@ -56,6 +56,7 @@ struct WelcomeView: View {
         .panelBackground()
         .opacity(dismissed ? 0 : 1)
         .scaleEffect(dismissed ? 0.95 : 1)
+        .blur(radius: dismissed ? 4 : 0)
         .onAppear { startSequence() }
     }
 

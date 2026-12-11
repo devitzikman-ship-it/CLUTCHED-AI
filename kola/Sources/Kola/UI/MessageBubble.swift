@@ -45,14 +45,16 @@ struct MessageBubble: View {
                 topLeadingRadius: 16,
                 bottomLeadingRadius: 16,
                 bottomTrailingRadius: 6,
-                topTrailingRadius: 16
+                topTrailingRadius: 16,
+                style: .continuous
             )
         } else {
             UnevenRoundedRectangle(
                 topLeadingRadius: 16,
                 bottomLeadingRadius: 6,
                 bottomTrailingRadius: 16,
-                topTrailingRadius: 16
+                topTrailingRadius: 16,
+                style: .continuous
             )
         }
     }
@@ -88,7 +90,7 @@ struct MessageBubble: View {
                 case .text(let value):
                     Text(value)
                         .font(.system(size: 13.5, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.9))
+                        .foregroundStyle(.white.opacity(isUser ? 1 : 0.9))
                         .textSelection(.enabled)
                 case .code(let value):
                     CodeBlockView(code: value)

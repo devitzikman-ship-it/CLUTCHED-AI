@@ -77,6 +77,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let hc = NSHostingController(rootView: rootView)
         hc.view.wantsLayer = true
         hc.view.layer?.backgroundColor = .clear
+        hc.view.layer?.cornerRadius = 20
+        hc.view.layer?.masksToBounds = true
         hostingController = hc
         overlay?.contentViewController = hc
     }
@@ -191,7 +193,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func setupStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         guard let button = statusItem?.button else { return }
-        button.image = NSImage(systemSymbolName: "eye", accessibilityDescription: nil)
+        button.image = NSImage(systemSymbolName: "eye", accessibilityDescription: "Clutched AI")
 
         let menu = NSMenu()
         menu.addItem(withTitle: "Toggle Overlay", action: #selector(menuToggle), keyEquivalent: "")
