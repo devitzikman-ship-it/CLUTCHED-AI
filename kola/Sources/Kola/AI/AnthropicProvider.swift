@@ -32,12 +32,12 @@ struct AnthropicProvider: AnswerProvider {
             "system": "You are a concise exam study assistant. Give direct, accurate answers. No markdown formatting, no code fences. Plain text only. Keep answers focused."
         ]
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
-        let request = request
+        let builtRequest = request
 
         return AsyncThrowingStream { continuation in
             let task = Task {
                 do {
-                    let (bytes, response) = try await SecureSession.bytes(for: request)
+                    let (bytes, response) = try await SecureSession.bytes(for: builtRequest)
                     guard let http = response as? HTTPURLResponse else {
                         continuation.finish(throwing: ProviderError.badResponse(statusCode: 0, body: "No HTTP response"))
                         return

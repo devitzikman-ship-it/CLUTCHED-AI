@@ -3,7 +3,7 @@ import Foundation
 
 @MainActor
 final class GlobalHotkey {
-    private var hotkeyRef: EventHotKeyRef?
+    nonisolated(unsafe) private var hotkeyRef: EventHotKeyRef?
     private let handler: @MainActor @Sendable () -> Void
     private static var nextID: UInt32 = 1
     private let hotkeyID: UInt32
