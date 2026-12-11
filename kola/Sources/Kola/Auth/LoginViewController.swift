@@ -436,10 +436,12 @@ final class LoginViewController: NSViewController {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            guard let self else { return }
-            Task { @MainActor in
-                await CreditManager.shared.fetchBalance()
-                self.onLoginSuccess?()
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                Task {
+                    await CreditManager.shared.fetchBalance()
+                    self.onLoginSuccess?()
+                }
             }
         }
     }
