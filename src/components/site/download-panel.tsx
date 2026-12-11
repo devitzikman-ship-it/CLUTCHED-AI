@@ -107,18 +107,18 @@ export function DownloadPanel() {
         </>
       ) : (
         <>
-          <p className="t-micro text-ink-3">Detected: your Mac</p>
+          <p className="t-micro text-ink-3">Mac detected</p>
           <h2 className="t-h2 mt-2">Download Clutched AI</h2>
-          <p className="t-body mx-auto mt-3 max-w-[36ch] text-ink-2">
-            Version {site.version} · {site.dmgSize} · macOS {site.minMacOS} or newer
+          <p className="t-body mx-auto mt-3 max-w-[40ch] text-ink-2">
+            v{site.version} · {site.dmgSize} · Universal (Apple Silicon + Intel)
           </p>
           <div className="mt-8 flex justify-center">
             <Button size="lg" variant="ring" onClick={handleDownload}>
               <ArrowDownToLine className="size-5" aria-hidden />
-              Download the .dmg
+              Download for Mac
             </Button>
           </div>
-          <p className="t-caption mt-4 text-ink-3">Works on Apple silicon and Intel. Free to download.</p>
+          <p className="t-caption mt-4 text-ink-3">Requires macOS {site.minMacOS} or later. Free to download.</p>
         </>
       )}
     </div>
