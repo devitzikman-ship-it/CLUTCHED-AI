@@ -19,27 +19,9 @@ struct CompactView: View {
 
                 Spacer()
 
-                HStack(spacing: 4) {
-                    Image(systemName: "bolt.fill")
-                        .font(.system(size: 9, weight: .bold))
-                    Text("\(state.credits)")
-                        .font(.system(size: 11, weight: .bold, design: .rounded))
-                        .contentTransition(.numericText())
-                }
-                .foregroundStyle(.white.opacity(0.9))
-                .padding(.horizontal, 10)
-                .padding(.vertical, 4)
-                .background(
-                    LinearGradient(
-                        colors: [.accentViolet.opacity(0.4), .accentBlue.opacity(0.3)],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
-                .clipShape(Capsule())
-                .overlay(
-                    Capsule().stroke(Color.white.opacity(0.15), lineWidth: 0.5)
-                )
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.25))
             }
             .padding(.horizontal, 16)
             .frame(width: 240, height: 44)

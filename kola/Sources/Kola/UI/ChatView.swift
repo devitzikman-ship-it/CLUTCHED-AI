@@ -96,13 +96,27 @@ struct ChatView: View {
     }
 
     private var aiBadge: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 6) {
             Circle()
                 .fill(Color.successGreen)
                 .frame(width: 5, height: 5)
-            Text("Powered by Claude")
-                .font(.system(size: 9, weight: .semibold, design: .rounded))
-                .foregroundStyle(.white.opacity(0.3))
+            HStack(spacing: 3) {
+                Image(systemName: "brain")
+                    .font(.system(size: 9, weight: .bold))
+                Text("Claude")
+                    .font(.system(size: 9, weight: .semibold, design: .rounded))
+            }
+            .foregroundStyle(.white.opacity(0.3))
+            Text("·")
+                .font(.system(size: 9, weight: .bold))
+                .foregroundStyle(.white.opacity(0.15))
+            HStack(spacing: 3) {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 9, weight: .bold))
+                Text("GPT")
+                    .font(.system(size: 9, weight: .semibold, design: .rounded))
+            }
+            .foregroundStyle(.white.opacity(0.3))
         }
     }
 
@@ -322,13 +336,21 @@ struct ChatView: View {
     private func takeScreenshot() {
         Task {
             guard let screen = NSScreen.main else { return }
+            guard CGPreflightScreenCaptureAccess() else {
+                CGRequestScreenCaptureAccess()
+                state.errorMessage = "Grant Screen Recording permission in System Settings, then try again."
+                return
+            }
             let cgImage = CGWindowListCreateImage(
                 screen.frame,
                 .optionOnScreenBelowWindow,
                 CGWindowID(0),
                 [.boundsIgnoreFraming, .nominalResolution]
             )
-            guard let cgImage else { return }
+            guard let cgImage else {
+                state.errorMessage = "Could not capture screen."
+                return
+            }
             let text = "[Screenshot captured] Analyze this screen and help me with what you see."
             inputText = ""
             state.errorMessage = nil
