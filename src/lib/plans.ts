@@ -1,12 +1,10 @@
 /**
- * Subscription pricing - the single source of truth.
+ * Time-based plans with credit allowances.
  *
- * Students subscribe weekly. Each AI question costs credits:
+ * Each plan gives access for a time period + a credit budget.
+ * When credits run out, students buy add-on packs.
  *   Fast (Haiku)  = 1 credit
  *   Smart (Sonnet) = 3 credits
- *
- * Weekly plans include credits that refresh each cycle.
- * Need more? Buy credit add-ons anytime.
  */
 
 export type PackId = 'starter' | 'exam' | 'semester'
@@ -22,38 +20,40 @@ export type CreditPack = {
   note?: string
   recurring?: boolean
   unlimited?: boolean
+  period?: string
 }
 
 export const packs: readonly CreditPack[] = [
   {
     id: 'starter',
-    name: 'Starter',
-    blurb: 'Light study sessions and homework help.',
-    credits: 40,
-    price: 6.99,
-    anchor: 12.99,
-    recurring: true,
+    name: 'Day Pass',
+    blurb: 'Cram night before the exam.',
+    credits: 50,
+    price: 4.99,
+    anchor: 9.99,
+    period: 'day',
   },
   {
     id: 'exam',
-    name: 'Pro',
-    blurb: 'Every exam, covered. The plan most students pick.',
-    credits: 150,
-    price: 12.99,
-    anchor: 24.99,
+    name: 'Weekly',
+    blurb: 'Finals week, covered. Most students pick this.',
+    credits: 200,
+    price: 14.99,
+    anchor: 29.99,
     featured: true,
     note: 'Most popular',
     recurring: true,
+    period: 'week',
   },
   {
     id: 'semester',
-    name: 'All-In',
-    blurb: 'No limits. No stress. Just answers.',
-    credits: 1000,
-    price: 19.99,
-    anchor: 39.99,
+    name: 'Monthly',
+    blurb: 'Full semester. Best value per credit.',
+    credits: 600,
+    price: 39.99,
+    anchor: 79.99,
     recurring: true,
-    unlimited: true,
+    period: 'month',
   },
 ]
 
@@ -62,8 +62,8 @@ export const DEFAULT_PACK: PackId = 'exam'
 export const included = [
   'Instant AI explanations',
   'Fast and Smart modes',
-  'Credits refresh weekly',
   'Works during exams',
+  'Buy more credits anytime',
   'Cancel anytime',
   'Priority support',
 ] as const

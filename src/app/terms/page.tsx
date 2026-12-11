@@ -44,15 +44,15 @@ export default function TermsPage() {
 
             <h2 className="t-h3 mt-10 text-ink">4. Subscriptions, Payment, and Refunds</h2>
             <p className="t-body text-ink-2">
-              The Service offers weekly subscription plans billed through Stripe. Each plan includes a weekly credit allowance
-              that refreshes at the start of each billing cycle. Unused credits do not roll over. Additional credit add-on packs
-              may be purchased at any time. All prices are in US dollars.
+              The Service offers time-based access plans (Day, Week, or Month) billed through Stripe. Each plan includes a
+              credit allowance for the access period. Unused credits expire when the plan period ends. Additional credit add-on
+              packs may be purchased at any time during an active plan. All prices are in US dollars.
             </p>
             <p className="t-body mt-3 text-ink-2">
-              Subscriptions renew automatically each week until cancelled. You may cancel at any time from your Account page;
-              cancellation takes effect at the end of the current billing period. No prorated refunds are provided for partial
-              weeks. We offer a full refund within 48 hours of your first subscription payment only, provided you have used fewer
-              than 20% of your weekly credits. Email{' '}
+              Weekly and Monthly plans renew automatically until cancelled. Day Passes do not renew. You may cancel recurring
+              plans at any time from your Account page; cancellation takes effect at the end of the current billing period. No
+              prorated refunds are provided for partial periods. We offer a full refund within 48 hours of your first payment only,
+              provided you have used fewer than 20% of your included credits. Email{' '}
               <a href={`mailto:${site.email}`} className="text-accent hover:underline">
                 {site.email}
               </a>{' '}

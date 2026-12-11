@@ -7,6 +7,12 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/components/site/auth-provider'
 
+const PERIOD_LABEL: Record<string, string> = {
+  day: '/day',
+  week: '/wk',
+  month: '/mo',
+}
+
 type Props = {
   pack: CreditPack
   className?: string
@@ -16,6 +22,7 @@ export function PricingCard({ pack, className }: Props) {
   const { startCheckout } = useAuth()
   const saving = savingFor(pack)
   const smart = smartQuestions(pack)
+  const suffix = PERIOD_LABEL[pack.period ?? 'month'] ?? ''
 
   return (
     <article
@@ -49,24 +56,20 @@ export function PricingCard({ pack, className }: Props) {
       <div>
         <p className="t-caption text-ink-3">
           Usually{' '}
-          <s className="tabular" aria-label={`Usually ${money(pack.anchor)}/mo`}>
-            {money(pack.anchor)}/wk
+          <s className="tabular" aria-label={`Usually ${money(pack.anchor)}${suffix}`}>
+            {money(pack.anchor)}{suffix}
           </s>
         </p>
         <div className="mt-1 flex items-baseline justify-center gap-1">
           <p className="t-numeral tabular text-ink">{money(pack.price)}</p>
-          <span className="t-body-sm font-medium text-ink-3">/wk</span>
+          <span className="t-body-sm font-medium text-ink-3">{suffix}</span>
         </div>
         <p className="t-body-sm mt-1.5 font-medium text-ink-2">
-          {pack.unlimited ? 'Unlimited credits' : `${pack.credits} credits/week`}
+          {pack.credits} credits included
         </p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
           <Badge tone={pack.featured ? 'accent' : 'success'}>{saving}% off</Badge>
-          {pack.unlimited ? (
-            <span className="t-caption text-ink-3">Unlimited questions</span>
-          ) : (
-            <span className="t-caption text-ink-3">~{smart} smart questions</span>
-          )}
+          <span className="t-caption text-ink-3">~{smart} smart questions</span>
         </div>
       </div>
 
@@ -78,10 +81,12 @@ export function PricingCard({ pack, className }: Props) {
           onClick={() => startCheckout(pack.id)}
         >
           {pack.featured ? <Sparkles className="size-[18px]" aria-hidden /> : null}
-          {pack.unlimited ? <Zap className="size-[18px]" aria-hidden /> : null}
-          Start {pack.name}
+          {!pack.featured && pack.period === 'month' ? <Zap className="size-[18px]" aria-hidden /> : null}
+          Get {pack.name}
         </Button>
-        <p className="t-caption text-ink-3">Cancel anytime · Billed weekly</p>
+        <p className="t-caption text-ink-3">
+          {pack.recurring ? 'Cancel anytime' : 'One-time'} · Need more? Buy credits
+        </p>
       </div>
 
       <ul className="flex w-full flex-col gap-2.5 text-left">

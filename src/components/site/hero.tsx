@@ -55,7 +55,7 @@ export function Hero() {
               <Link href="/pricing">See pricing</Link>
             </Button>
           </div>
-          <p className="t-caption text-ink-2">macOS 13 or newer. Pay per question. Credits start at $9.99.</p>
+          <p className="t-caption text-ink-2">macOS 13 or newer. Plans start at $4.99.</p>
         </div>
       </div>
     </section>
