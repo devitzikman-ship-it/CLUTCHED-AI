@@ -96,13 +96,12 @@ struct ChatView: View {
     }
 
     private var aiBadge: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 6) {
             Circle()
                 .fill(Color.successGreen)
                 .frame(width: 5, height: 5)
-            Text("AI")
-                .font(.system(size: 9, weight: .bold, design: .rounded))
-                .foregroundStyle(.white.opacity(0.25))
+            ClaudeLogo(size: 14)
+            OpenAILogo(size: 14)
         }
     }
 
@@ -282,15 +281,14 @@ struct ChatView: View {
     private var bottomBar: some View {
         HStack {
             Spacer()
-            HStack(spacing: 4) {
-                hotkeySymbol
-                Text("Space")
-                    .font(.system(size: 10, weight: .medium, design: .rounded))
+            HStack(spacing: 3) {
+                hotkeyChip("\u{2318}")
+                hotkeyChip("Space")
                 Text("to hide")
                     .font(.system(size: 10, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(0.15))
+                    .padding(.leading, 2)
             }
-            .foregroundStyle(.white.opacity(0.3))
             Spacer()
         }
         .padding(.horizontal, 16)
@@ -298,10 +296,18 @@ struct ChatView: View {
         .padding(.top, 2)
     }
 
-    private var hotkeySymbol: some View {
-        Text("\u{2303}")
-            .font(.system(size: 13, weight: .medium))
-            .foregroundStyle(.white.opacity(0.3))
+    private func hotkeyChip(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 10, weight: .semibold, design: .rounded))
+            .foregroundStyle(.white.opacity(0.4))
+            .padding(.horizontal, 5)
+            .padding(.vertical, 2)
+            .background(Color.white.opacity(0.08))
+            .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .stroke(Color.white.opacity(0.1), lineWidth: 0.5)
+            )
     }
 
     // MARK: - Actions

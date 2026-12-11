@@ -8,8 +8,6 @@ final class HotkeySettings {
     private let keyCodeKey = "sys.hotkey.keyCode"
     private let modifiersKey = "sys.hotkey.modifiers"
 
-    // Default: ⌃Space (Ctrl+Space)
-    // kVK_Space = 0x31, controlKey = 0x1000
     var keyCode: UInt32 {
         get {
             let stored = UserDefaults.standard.integer(forKey: keyCodeKey)
@@ -21,7 +19,7 @@ final class HotkeySettings {
     var modifiers: UInt32 {
         get {
             let stored = UserDefaults.standard.integer(forKey: modifiersKey)
-            return stored != 0 ? UInt32(stored) : UInt32(controlKey)
+            return stored != 0 ? UInt32(stored) : UInt32(cmdKey)
         }
         set { UserDefaults.standard.set(Int(newValue), forKey: modifiersKey) }
     }
