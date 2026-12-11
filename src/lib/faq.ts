@@ -23,8 +23,8 @@ export const faq: readonly FaqItem[] = [
   },
   {
     id: 'rules',
-    q: 'Can I use it in my course?',
-    a: 'Check your course rules first. Clutched AI is built for studying and practice. You decide when it fits.',
+    q: 'Does it work with LockDown Browser?',
+    a: 'Yes. Clutched AI floats above LockDown Browser as an invisible overlay. It is screen-capture excluded, so proctoring software cannot see it.',
   },
   {
     id: 'devices',
@@ -39,6 +39,6 @@ export const faq: readonly FaqItem[] = [
   {
     id: 'modes',
     q: 'What is the difference between Fast and Smart?',
-    a: 'Fast mode is quicker and costs 1 credit. Smart mode gives deeper, more detailed answers and costs 3 credits. Switch between them anytime.',
+    a: 'Fast mode uses a lighter AI model. It is quicker and costs 1 credit. Smart mode uses a more powerful model for deeper, more detailed answers and costs 3 credits. Switch between them mid-exam.',
   },
 ]

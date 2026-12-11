@@ -16,7 +16,7 @@ export default function HomePage() {
 
       <section aria-labelledby="see-title" className="relative z-10 overflow-x-clip pb-10 pt-6 md:pt-12">
         <div className="wrap">
-          <SectionHead id="see-title" eyebrow="Inside the app" title="Practice that feels real." lead="Timed questions. Instant scores. Answers that explain themselves." />
+          <SectionHead id="see-title" eyebrow="Inside the app" title="Ask anything. Mid-exam." lead="Type your question. Get the answer instantly. Proctoring software sees nothing." />
         </div>
         <div className="wrap relative mt-14">
           <Cloud name="e" speed={0.04} className="-left-[12%] top-[2%] z-0 w-[min(22vw,320px)] opacity-90" drift={85} />

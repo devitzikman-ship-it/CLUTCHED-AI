@@ -7,16 +7,16 @@ import { Chip } from '@/components/ui/chip'
 import { useAuth } from '@/components/site/auth-provider'
 
 const PROMPTS = [
-  'Quiz me on organic chemistry',
-  'Build a 3 day plan for my stats final',
-  'Explain the Krebs cycle like I am 12',
-  'Find my weak spots in calculus',
+  'What is the powerhouse of the cell?',
+  'Solve: 3x² + 7x − 2 = 0',
+  'Explain supply and demand equilibrium',
+  'Compare mitosis and meiosis',
 ] as const
 
 const CHIPS = [
-  { label: 'I have a syllabus', prompt: 'Build a study plan from my syllabus' },
-  { label: 'I have notes', prompt: 'Quiz me on my notes' },
-  { label: 'Surprise me', prompt: null },
+  { label: 'Paste a question', prompt: 'Paste your exam question here' },
+  { label: 'Quick answer', prompt: 'Give me a fast, concise answer' },
+  { label: 'Explain it', prompt: 'Explain step by step so I understand' },
 ] as const
 
 /** The hero object. Rotating placeholder, round send button, suggestion chips. Submit opens signup. */
@@ -67,8 +67,8 @@ export function PromptCard() {
       return
     }
     openAuth({
-      title: 'Send it to Clutch',
-      description: 'Sign up with your phone to get your first answer.',
+      title: 'Try Clutched AI',
+      description: 'Sign up to download and get your first answers.',
       onSuccess: () => router.push('/download'),
     })
   }

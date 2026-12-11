@@ -1,8 +1,8 @@
 export const site = {
   name: 'Clutched AI',
-  tagline: 'Your AI, for exam season.',
+  tagline: 'AI that takes the exam with you.',
   description:
-    'Clutched AI is the Mac app that gets you ready for exam day. Practice exams, instant explanations and drills that find your gaps.',
+    'Clutched AI is an invisible Mac overlay powered by GPT and Claude. It floats above LockDown Browser, gives you instant answers, and is completely undetectable.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://clutched-ai.vercel.app',
   email: 'support@clutched.ai',
   version: '1.4.0',
@@ -12,10 +12,10 @@ export const site = {
 
 export const nav = {
   product: [
-    { href: '/#features', label: 'Practice exams', hint: 'Real pacing, instant scores' },
-    { href: '/#features', label: 'Explanations', hint: 'Every miss, broken down' },
-    { href: '/#features', label: 'Weak spot drills', hint: 'Fix gaps fast' },
-    { href: '/#features', label: 'Flashcards', hint: 'Built from your notes' },
+    { href: '/#features', label: 'Invisible overlay', hint: 'Floats above any app' },
+    { href: '/#features', label: 'Instant answers', hint: 'GPT & Claude under the hood' },
+    { href: '/#features', label: 'Undetectable', hint: 'Screen-capture proof' },
+    { href: '/#features', label: 'One hotkey', hint: 'Appears and disappears instantly' },
   ],
   resources: [
     { href: '/docs/install', label: 'Install guide', hint: 'Ready in a minute' },

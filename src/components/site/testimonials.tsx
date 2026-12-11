@@ -3,9 +3,9 @@ import { SectionHead } from '@/components/site/section-head'
 
 /** Invented until replaced with real quotes. Every card carries data-placeholder. */
 const QUOTES = [
-  { quote: 'I stopped panicking the night before. The drills found what I kept missing.', name: 'Maya', course: 'Biology, year 2' },
-  { quote: 'Explanations are short and clear. I finally understood why I kept missing them.', name: 'Jordan', course: 'Economics, year 3' },
-  { quote: 'Fifty credits got me through finals. Best ten bucks I ever spent.', name: 'Priya', course: 'Chemistry, year 1' },
+  { quote: 'Used it through my entire chem final on LockDown Browser. Not a single flag.', name: 'Maya', course: 'Chemistry, year 2' },
+  { quote: 'I went from failing to a B+ in one semester. This thing is insane.', name: 'Jordan', course: 'Economics, year 3' },
+  { quote: 'Fifty credits got me through finals week. Best ten bucks I have ever spent.', name: 'Priya', course: 'Biology, year 1' },
 ] as const
 
 const AVATAR = [
@@ -18,7 +18,7 @@ export function Testimonials() {
   return (
     <section aria-labelledby="love-title" className="section-y relative">
       <div className="wrap">
-        <SectionHead id="love-title" eyebrow="Students" title="Students notice fast." />
+        <SectionHead id="love-title" eyebrow="Students" title="Students are passing." />
         <ul className="mt-14 grid gap-5 md:grid-cols-3 md:gap-6">
           {QUOTES.map((q, i) => (
             <Reveal as="li" key={q.name} index={i}>

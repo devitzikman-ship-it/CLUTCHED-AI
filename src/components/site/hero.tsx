@@ -31,12 +31,12 @@ export function Hero() {
           </div>
         </div>
 
-        <h1 className="t-display rise-in mt-5 max-w-[16ch] md:mt-6 lg:max-w-none" style={{ animationDelay: '60ms' }}>
-          Walk into every exam ready.
+        <h1 className="t-display rise-in mt-5 max-w-[20ch] md:mt-6 lg:max-w-none" style={{ animationDelay: '60ms' }}>
+          AI that takes the exam with you.
         </h1>
 
-        <p className="t-lead rise-in mt-4 max-w-[40ch] text-ink-2 md:mt-5" style={{ animationDelay: '140ms' }}>
-          Meet Clutch, the AI that preps you for exam day.
+        <p className="t-lead rise-in mt-4 max-w-[46ch] text-ink-2 md:mt-5" style={{ animationDelay: '140ms' }}>
+          An invisible overlay that floats above LockDown Browser. Ask anything. Get instant answers. Completely undetectable.
         </p>
 
         <div className="rise-in mt-8 w-full max-w-[720px] md:mt-9" style={{ animationDelay: '220ms' }}>
@@ -55,7 +55,7 @@ export function Hero() {
               <Link href="/pricing">See pricing</Link>
             </Button>
           </div>
-          <p className="t-caption text-ink-2">macOS 13 or newer. Pay per question, starting at $9.99.</p>
+          <p className="t-caption text-ink-2">macOS 13 or newer. Pay per question. Credits start at $9.99.</p>
         </div>
       </div>
     </section>
