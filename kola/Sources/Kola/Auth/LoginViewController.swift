@@ -59,12 +59,6 @@ final class LoginViewController: NSViewController {
         observeAuthCallback()
     }
 
-    deinit {
-        if let observer = authObserver {
-            NotificationCenter.default.removeObserver(observer)
-        }
-    }
-
     // MARK: - Build UI
 
     private func buildUI() {

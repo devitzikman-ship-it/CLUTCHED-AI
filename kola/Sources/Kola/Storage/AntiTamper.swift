@@ -1,5 +1,8 @@
 import Foundation
 
+@_silgen_name("ptrace")
+private func sys_ptrace(_ request: CInt, _ pid: pid_t, _ addr: UnsafeMutableRawPointer?, _ data: CInt) -> CInt
+
 enum AntiTamper {
     nonisolated(unsafe) private static var periodicTimer: DispatchSourceTimer?
 
@@ -31,7 +34,7 @@ enum AntiTamper {
 
     private static func denyDebuggerAttach() {
         let PT_DENY_ATTACH: CInt = 31
-        _ = ptrace(PT_DENY_ATTACH, 0, nil, 0)
+        _ = sys_ptrace(PT_DENY_ATTACH, 0, nil, 0)
     }
 
     private static func isDebuggerAttached() -> Bool {

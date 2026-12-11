@@ -32,6 +32,7 @@ struct AnthropicProvider: AnswerProvider {
             "system": "You are a concise exam study assistant. Give direct, accurate answers. No markdown formatting, no code fences. Plain text only. Keep answers focused."
         ]
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        let request = request
 
         return AsyncThrowingStream { continuation in
             let task = Task {

@@ -31,6 +31,7 @@ struct OpenAIProvider: AnswerProvider {
             ],
         ]
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        let request = request
 
         return AsyncThrowingStream { continuation in
             let task = Task {

@@ -21,7 +21,9 @@ final class GlobalHotkey {
     }
 
     deinit {
-        unregister()
+        if let ref = hotkeyRef {
+            UnregisterEventHotKey(ref)
+        }
         GlobalHotkey.registry.removeValue(forKey: hotkeyID)
     }
 
@@ -31,7 +33,7 @@ final class GlobalHotkey {
     }
 
     private func register(keyCode: UInt32, modifiers: UInt32) {
-        var id = EventHotKeyID(signature: OSType(0x53594853), id: hotkeyID)
+        let id = EventHotKeyID(signature: OSType(0x53594853), id: hotkeyID)
         installHandlerIfNeeded()
 
         let status = RegisterEventHotKey(
