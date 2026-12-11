@@ -24,6 +24,7 @@ enum AuthError: Error, Sendable {
 
 extension Notification.Name {
     static let authLoginDidSucceed = Notification.Name("authLoginDidSucceed")
+    static let hotkeyDidChange = Notification.Name("hotkeyDidChange")
 }
 
 @MainActor
@@ -73,6 +74,7 @@ final class AuthManager {
 
         let parsed = try parseAuthResponse(data)
         storeSession(parsed)
+        NotificationCenter.default.post(name: .authLoginDidSucceed, object: nil)
     }
 
     // MARK: - Email + Password Sign Up
@@ -102,6 +104,7 @@ final class AuthManager {
 
         let parsed = try parseAuthResponse(data)
         storeSession(parsed)
+        NotificationCenter.default.post(name: .authLoginDidSucceed, object: nil)
     }
 
     // MARK: - Magic Link

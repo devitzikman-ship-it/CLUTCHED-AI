@@ -6,6 +6,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var overlay: OverlayWindow?
     private var hotkey: GlobalHotkey?
     private var statusItem: NSStatusItem?
+    private var hostingController: NSViewController?
     private let displayWatcher = DisplayWatcher()
     private let ldbWatcher = LDBWatcher()
     private let state = AppState.shared
@@ -66,8 +67,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         )
 
-        let hostingController = NSHostingController(rootView: rootView)
-        overlay?.contentViewController = hostingController
+        let hc = NSHostingController(rootView: rootView)
+        hostingController = hc
+        overlay?.contentViewController = hc
+    }
+
+    private func ensureHostingController() {
+        guard let overlay else { return }
+        if overlay.contentViewController !== hostingController {
+            overlay.contentViewController = hostingController
+        }
     }
 
     // MARK: - Panel Sizing
@@ -153,6 +162,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func toggleOverlay() {
         guard let overlay else { return }
+        ensureHostingController()
         LatencyTracer.begin(.hotkeyToVisible)
         if overlay.isVisible {
             overlay.orderOut(nil)
@@ -185,11 +195,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func menuToggle() {
         guard ModeController.shared.isArmed else { return }
+        ensureHostingController()
         toggleOverlay()
     }
 
     @objc private func menuSettings() {
         guard let overlay else { return }
+        ensureHostingController()
         state.panelMode = .expanded
         animatePanelSize(CGSize(width: 380, height: 520))
         if !overlay.isVisible {
@@ -206,6 +218,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func menuSleep() {
+        ensureHostingController()
         disarm()
         state.panelMode = .compact
         applyPanelSize(CGSize(width: 220, height: 44))

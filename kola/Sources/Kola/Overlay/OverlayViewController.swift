@@ -39,7 +39,9 @@ final class OverlayViewController: NSViewController {
         updateCreditDisplay()
 
         CreditManager.shared.onBalanceChanged = { [weak self] _ in
-            self?.updateCreditDisplay()
+            MainActor.assumeIsolated {
+                self?.updateCreditDisplay()
+            }
         }
     }
 

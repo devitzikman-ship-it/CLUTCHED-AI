@@ -10,8 +10,9 @@ final class DisplayWatcher {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            guard let self else { return }
-            self.handleDisplayChange()
+            MainActor.assumeIsolated {
+                self?.handleDisplayChange()
+            }
         }
     }
 

@@ -43,7 +43,9 @@ final class LDBWatcher {
     func start(overlay: NSWindow) {
         self.overlayWindow = overlay
         timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
-            self?.tick()
+            MainActor.assumeIsolated {
+                self?.tick()
+            }
         }
     }
 

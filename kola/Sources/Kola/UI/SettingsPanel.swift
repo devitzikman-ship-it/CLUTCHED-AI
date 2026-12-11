@@ -1,4 +1,5 @@
 import AppKit
+import Carbon
 
 @MainActor
 final class SettingsPanel: NSView {
@@ -30,7 +31,9 @@ final class SettingsPanel: NSView {
         creditLabel.textColor = .secondaryLabelColor
 
         CreditManager.shared.onBalanceChanged = { [weak creditLabel] bal in
-            creditLabel?.stringValue = "\(bal) credits remaining"
+            MainActor.assumeIsolated {
+                creditLabel?.stringValue = "\(bal) credits remaining"
+            }
         }
 
         let buyButton = NSButton(title: "Buy Credits", target: self, action: #selector(buyCredits))

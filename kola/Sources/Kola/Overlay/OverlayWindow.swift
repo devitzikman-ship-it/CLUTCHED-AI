@@ -27,8 +27,6 @@ final class OverlayWindow: NSPanel {
         isFloatingPanel = true
         becomesKeyOnlyIfNeeded = true
 
-        contentViewController = OverlayViewController()
-
         WindowGuard.assertSharingState(self)
         WindowGuard.clampOverlayHeight(self)
     }
