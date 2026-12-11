@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Camera, Check, ShieldCheck, Timer, Zap } from 'lucide-react'
+import { Camera, Check, ShieldCheck, Zap } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { LogoMark } from '@/components/site/logo'
 import { ParallaxFrame } from '@/components/site/parallax-frame'
@@ -15,8 +15,6 @@ const MODELS = [
   { name: 'GPT-4o', active: true },
   { name: 'Gemini Pro', active: false },
 ] as const
-
-const RAINBOW = 'bg-[linear-gradient(90deg,var(--brand-violet),var(--brand-cyan),var(--brand-pink),var(--brand-amber))]'
 
 function Ring({ value }: { value: number }) {
   const id = useId()

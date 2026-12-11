@@ -35,7 +35,6 @@ export function POST(request: Request) {
         setup_future_usage: 'off_session',
       },
       allow_promotion_codes: true,
-      payment_method_types: ['card', 'link'],
       phone_number_collection: { enabled: true },
       billing_address_collection: 'auto',
       success_url: `${base}/account?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
