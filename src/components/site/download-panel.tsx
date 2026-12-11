@@ -115,7 +115,7 @@ export function DownloadPanel() {
           <div className="mt-8 flex justify-center">
             <Button size="lg" variant="ring" onClick={handleDownload}>
               <ArrowDownToLine className="size-5" aria-hidden />
-              Download for Mac
+              Download
             </Button>
           </div>
           <p className="t-caption mt-4 text-ink-3">Requires macOS {site.minMacOS} or later. Free to download.</p>
