@@ -1,56 +1,10 @@
 import Foundation
 
 enum KolaConfig {
-    private static let xorKey: UInt8 = 0x5A
-
-    // XOR-encoded "https://YOUR_PROJECT_REF.supabase.co"
-    private static let encodedSupabaseURL: [UInt8] = [
-        0x32, 0x2E, 0x2E, 0x2A, 0x29, 0x60, 0x75, 0x75, 0x03, 0x15,
-        0x0F, 0x08, 0x05, 0x0A, 0x08, 0x15, 0x10, 0x1F, 0x19, 0x0E,
-        0x05, 0x08, 0x1F, 0x1C, 0x74, 0x29, 0x2F, 0x2A, 0x3B, 0x38,
-        0x3B, 0x29, 0x3F, 0x74, 0x39, 0x35,
-    ]
-
-    // XOR-encoded "YOUR_ANON_KEY"
-    private static let encodedAnonKey: [UInt8] = [
-        0x03, 0x15, 0x0F, 0x08, 0x05, 0x1B, 0x14, 0x15, 0x14, 0x05,
-        0x11, 0x1F, 0x03,
-    ]
-
-    // XOR-encoded "clutchedai://auth/callback"
-    private static let encodedMagicLinkRedirect: [UInt8] = [
-        0x39, 0x36, 0x2F, 0x2E, 0x39, 0x32, 0x3F, 0x3E, 0x3B, 0x33,
-        0x60, 0x75, 0x75, 0x3B, 0x2F, 0x2E, 0x32, 0x75, 0x39, 0x3B,
-        0x36, 0x36, 0x38, 0x3B, 0x39, 0x31,
-    ]
-
-    // XOR-encoded "https://clutched-ai.vercel.app"
-    private static let encodedSiteURL: [UInt8] = [
-        0x32, 0x2E, 0x2E, 0x2A, 0x29, 0x60, 0x75, 0x75, 0x39, 0x36,
-        0x2F, 0x2E, 0x39, 0x32, 0x3F, 0x3E, 0x77, 0x3B, 0x33, 0x74,
-        0x2C, 0x3F, 0x28, 0x39, 0x3F, 0x36, 0x74, 0x3B, 0x2A, 0x2A,
-    ]
-
-    private static func deobfuscate(_ encoded: [UInt8], key: UInt8) -> String {
-        let decoded = encoded.map { $0 ^ key }
-        return String(bytes: decoded, encoding: .utf8) ?? ""
-    }
-
-    static var supabaseURL: String {
-        deobfuscate(encodedSupabaseURL, key: xorKey)
-    }
-
-    static var supabaseAnonKey: String {
-        deobfuscate(encodedAnonKey, key: xorKey)
-    }
-
-    static var magicLinkRedirect: String {
-        deobfuscate(encodedMagicLinkRedirect, key: xorKey)
-    }
-
-    static var siteURL: String {
-        deobfuscate(encodedSiteURL, key: xorKey)
-    }
+    static let supabaseURL = "SUPABASE_URL_PLACEHOLDER"
+    static let supabaseAnonKey = "SUPABASE_ANON_KEY_PLACEHOLDER"
+    static let magicLinkRedirect = "clutchedai://auth/callback"
+    static let siteURL = "https://clutched-ai.vercel.app"
 
     static var creditsURL: String { "\(siteURL)/credits" }
     static var resetPasswordURL: String { "\(siteURL)/reset-password" }
