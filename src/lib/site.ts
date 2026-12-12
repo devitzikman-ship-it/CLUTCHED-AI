@@ -20,6 +20,7 @@ export const nav = {
   resources: [
     { href: '/auto', label: 'Clutched Auto', hint: 'Chrome extension for homework' },
     { href: '/brain', label: 'The Brain', hint: 'Our AI knowledge base' },
+    { href: '/sms', label: 'SMS Bot', hint: 'Text us your homework' },
     { href: '/compare', label: 'Compare', hint: 'See how we stack up' },
     { href: '/docs/install', label: 'Install guide', hint: 'Ready in a minute' },
     { href: '/changelog', label: 'Changelog', hint: 'What shipped' },
