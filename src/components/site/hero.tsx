@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
-import { ArrowDownToLine } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { DownloadButton } from '@/components/site/download-button'
 import { LogoMark } from '@/components/site/logo'
 import { Cloud } from '@/components/site/cloud'
 import { PromptCard } from '@/components/site/prompt-card'
@@ -45,17 +45,12 @@ export function Hero() {
 
         <div className="rise-in mt-7 flex flex-col items-center gap-3" style={{ animationDelay: '300ms' }}>
           <div className="flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg" variant="ring">
-              <Link href="/download">
-                <ArrowDownToLine className="size-5" aria-hidden />
-                Download for Mac
-              </Link>
-            </Button>
+            <DownloadButton variant="ring" />
             <Button asChild size="lg" variant="glass">
               <Link href="/pricing">See pricing</Link>
             </Button>
           </div>
-          <p className="t-caption text-ink-2">macOS 13 Ventura or later. Plans from $4.99/day.</p>
+          <p className="t-caption text-ink-2">macOS 14 Sonoma or later. Plans from $4.99/day.</p>
         </div>
       </div>
     </section>

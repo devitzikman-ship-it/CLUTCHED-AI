@@ -35,7 +35,7 @@ function findAnswer(input: string): string {
   if (/human|agent|person|real|support|help me/.test(lower)) return "I'll escalate this to our support team. They'll get back to you shortly. In the meantime, is there anything else I can help with?"
   if (/mac|device|computer/.test(lower)) return 'You can use your license on up to 3 Macs. Manage your devices from the account page.'
   if (/update|version/.test(lower)) return 'Clutched auto-updates. We push patches constantly to stay ahead of proctor updates. You can check your version in the app menu bar.'
-  if (/not work|broken|error|bug|issue|problem/.test(lower)) return "Try these: 1) Make sure you're on macOS 13+. 2) Restart the app. 3) Check your internet connection. 4) Re-enter your license key. If it still doesn't work, type 'talk to a human' and I'll connect you with support."
+  if (/not work|broken|error|bug|issue|problem/.test(lower)) return "Try these: 1) Make sure you're on macOS 14+. 2) Restart the app. 3) Check your internet connection. 4) Re-enter your license key. If it still doesn't work, type 'talk to a human' and I'll connect you with support."
   return "I'm not sure about that one. Type 'talk to a human' and I'll connect you with our support team, or try rephrasing your question."
 }
 

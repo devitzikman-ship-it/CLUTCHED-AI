@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import { ArrowDownToLine } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Cloud } from '@/components/site/cloud'
+import { DownloadButton } from '@/components/site/download-button'
 import { Reveal } from '@/components/site/reveal'
 
 /** Last section on Home. Panel glass band with clouds, headline and the dual CTA. */
@@ -23,12 +23,7 @@ export function FinalCta() {
               </h2>
               <p className="t-lead mt-5 max-w-[34ch] text-ink-2">Download Clutched. Have AI by your side on test day.</p>
               <div className="mt-9 flex flex-wrap justify-center gap-3">
-                <Button asChild size="lg" variant="solid">
-                  <Link href="/download">
-                    <ArrowDownToLine className="size-5" aria-hidden />
-                    Download for Mac
-                  </Link>
-                </Button>
+                <DownloadButton variant="solid" />
                 <Button asChild size="lg" variant="glass">
                   <Link href="/pricing">See pricing</Link>
                 </Button>
