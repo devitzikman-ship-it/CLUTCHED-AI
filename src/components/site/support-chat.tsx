@@ -18,7 +18,7 @@ const KNOWLEDGE: Record<string, string> = {
   hotkey: 'Press Shift+Space to show/hide the overlay. You can change this in Settings > Hotkey.',
   undetected: "Clutched AI is completely invisible to proctoring software. Screen capture is excluded, the process is hidden, and there's zero trace. We push updates constantly to stay ahead.",
   lockdown: 'Yes, Clutched AI works above LockDown Browser, Respondus, Examity, ProctorU, and all major proctoring software.',
-  credits: 'Fast mode (Haiku) uses 1 credit per question. Smart mode (Sonnet) uses 3 credits. You can see your balance in the app or on your account page.',
+  credits: 'Our API usage is super light — Fast mode uses just 1 credit, Smart mode uses 3. We run everything through optimized skills so you barely burn through credits. Most students get through entire exams on a single pack. Check your balance in the app or on your account page.',
   cancel: 'You can cancel anytime from the Stripe billing portal. Go to Account > Manage billing. Your credits stay active until they run out.',
   screenshot: 'Press the camera button or use Cmd+Shift+S to screenshot your exam question. The AI reads it and gives you the answer instantly.',
   models: 'We use Claude 3.5 Sonnet, GPT-4o, and Gemini Pro. The best model is picked automatically for each question type.',

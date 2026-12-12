@@ -45,65 +45,52 @@ struct ChatView: View {
     // MARK: - Top Bar
 
     private var topBar: some View {
-        HStack(spacing: 10) {
+        ZStack {
             ModeToggle(selection: Binding(
                 get: { state.selectedTier },
                 set: { state.selectedTier = $0 }
             ))
 
-            Spacer()
+            HStack {
+                Spacer()
 
-            aiBadge
+                HStack(spacing: 6) {
+                    Button(action: onMinimize) {
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(.white.opacity(minimizeHovered ? 0.6 : 0.35))
+                            .frame(width: 26, height: 26)
+                            .background(Color.white.opacity(minimizeHovered ? 0.1 : 0.06))
+                            .clipShape(Circle())
+                            .animation(.easeOut(duration: 0.15), value: minimizeHovered)
+                    }
+                    .buttonStyle(.plain)
+                    .onHover { minimizeHovered = $0 }
 
-            Spacer()
-
-            HStack(spacing: 6) {
-                Button(action: onMinimize) {
-                    Image(systemName: "chevron.down")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.white.opacity(minimizeHovered ? 0.6 : 0.35))
-                        .frame(width: 26, height: 26)
-                        .background(Color.white.opacity(minimizeHovered ? 0.1 : 0.06))
-                        .clipShape(Circle())
-                        .animation(.easeOut(duration: 0.15), value: minimizeHovered)
-                }
-                .buttonStyle(.plain)
-                .onHover { minimizeHovered = $0 }
-
-                Button(action: onDot) {
-                    Circle()
-                        .fill(
-                            LinearGradient(
-                                colors: [
-                                    .accentViolet.opacity(dotHovered ? 0.9 : 0.6),
-                                    .accentBlue.opacity(dotHovered ? 0.7 : 0.4),
-                                ],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
+                    Button(action: onDot) {
+                        Circle()
+                            .fill(
+                                LinearGradient(
+                                    colors: [
+                                        .accentViolet.opacity(dotHovered ? 0.9 : 0.6),
+                                        .accentBlue.opacity(dotHovered ? 0.7 : 0.4),
+                                    ],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
                             )
-                        )
-                        .frame(width: dotHovered ? 10 : 8, height: dotHovered ? 10 : 8)
-                        .animation(.easeOut(duration: 0.15), value: dotHovered)
-                        .frame(width: 26, height: 26)
-                        .contentShape(Circle())
+                            .frame(width: dotHovered ? 10 : 8, height: dotHovered ? 10 : 8)
+                            .animation(.easeOut(duration: 0.15), value: dotHovered)
+                            .frame(width: 26, height: 26)
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .onHover { dotHovered = $0 }
                 }
-                .buttonStyle(.plain)
-                .onHover { dotHovered = $0 }
             }
         }
         .padding(.horizontal, 14)
         .frame(height: 48)
-    }
-
-    private var aiBadge: some View {
-        HStack(spacing: 6) {
-            Circle()
-                .fill(Color.successGreen)
-                .frame(width: 5, height: 5)
-            Text("CLUTCHED AI")
-                .font(.system(size: 11, weight: .bold, design: .rounded))
-                .foregroundStyle(.white.opacity(0.7))
-        }
     }
 
     // MARK: - Chat Area
@@ -116,8 +103,12 @@ struct ChatView: View {
                 } else {
                     LazyVStack(spacing: 10) {
                         ForEach(state.messages) { message in
-                            MessageBubble(bubble: message)
-                                .id(message.id)
+                            if message.role == .assistant && message.content.isEmpty && state.isStreaming {
+                                EmptyView()
+                            } else {
+                                MessageBubble(bubble: message)
+                                    .id(message.id)
+                            }
                         }
 
                         if state.isStreaming {
@@ -141,10 +132,13 @@ struct ChatView: View {
                 scrollToBottom(proxy)
             }
             .onChange(of: state.isStreaming) { _, streaming in
-                if streaming { scrollToBottom(proxy) }
+                scrollToBottom(proxy)
             }
             .onChange(of: state.errorMessage) { _, err in
                 if err != nil { scrollToBottom(proxy) }
+            }
+            .onChange(of: state.messages.last?.content) { _, _ in
+                scrollToBottom(proxy)
             }
         }
     }
