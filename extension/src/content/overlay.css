@@ -1,0 +1,212 @@
+@keyframes clutched-fade-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes clutched-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes clutched-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes clutched-spin {
+  to { transform: rotate(360deg); }
+}
+
+#clutched-auto-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(20, 20, 22, 0.75);
+  backdrop-filter: blur(40px) saturate(1.8);
+  -webkit-backdrop-filter: blur(40px) saturate(1.8);
+  box-shadow:
+    0 0 0 0.5px rgba(255,255,255,0.06),
+    0 8px 32px rgba(0,0,0,0.5),
+    0 2px 8px rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: clutched-fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+}
+
+#clutched-auto-fab:hover {
+  transform: scale(1.08);
+  border-color: rgba(255,255,255,0.2);
+  box-shadow:
+    0 0 0 0.5px rgba(255,255,255,0.1),
+    0 12px 40px rgba(0,0,0,0.6),
+    0 4px 12px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+#clutched-auto-fab.active {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow:
+    0 0 0 0.5px rgba(59, 130, 246, 0.3),
+    0 0 20px rgba(59, 130, 246, 0.15),
+    0 8px 32px rgba(0,0,0,0.5);
+}
+
+#clutched-auto-fab svg {
+  width: 22px;
+  height: 22px;
+  color: rgba(255,255,255,0.9);
+  transition: color 0.2s;
+}
+
+#clutched-auto-fab.active svg {
+  color: #60a5fa;
+}
+
+#clutched-auto-toast {
+  position: fixed;
+  bottom: 88px;
+  right: 24px;
+  z-index: 2147483647;
+  min-width: 240px;
+  max-width: 360px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(20, 20, 22, 0.8);
+  backdrop-filter: blur(40px) saturate(1.8);
+  -webkit-backdrop-filter: blur(40px) saturate(1.8);
+  box-shadow:
+    0 0 0 0.5px rgba(255,255,255,0.05),
+    0 8px 32px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  animation: clutched-fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+#clutched-auto-toast .toast-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.95);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+#clutched-auto-toast .toast-body {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+
+#clutched-auto-toast .toast-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #34d399;
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+#clutched-auto-toast .toast-status.working {
+  color: #60a5fa;
+}
+
+#clutched-auto-toast .toast-status.error {
+  color: #f87171;
+}
+
+#clutched-auto-toast .spinner {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid rgba(96, 165, 250, 0.3);
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: clutched-spin 0.6s linear infinite;
+}
+
+#clutched-auto-progress {
+  position: fixed;
+  bottom: 88px;
+  right: 24px;
+  z-index: 2147483646;
+  width: 280px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(20, 20, 22, 0.85);
+  backdrop-filter: blur(40px) saturate(1.8);
+  -webkit-backdrop-filter: blur(40px) saturate(1.8);
+  box-shadow:
+    0 0 0 0.5px rgba(255,255,255,0.05),
+    0 8px 32px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  animation: clutched-fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#clutched-auto-progress .progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+#clutched-auto-progress .progress-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.95);
+  letter-spacing: -0.01em;
+}
+
+#clutched-auto-progress .progress-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.4);
+  font-variant-numeric: tabular-nums;
+}
+
+#clutched-auto-progress .progress-bar {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+#clutched-auto-progress .progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#clutched-auto-progress .progress-status {
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#clutched-auto-progress .progress-status .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: clutched-pulse 1.5s ease-in-out infinite;
+}

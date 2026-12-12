@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clutched Auto</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Clutched Auto</span>
+      </div>
+      <div class="badge" id="platformBadge">—</div>
+    </header>
+
+    <div class="hero" id="heroSection">
+      <div class="hero-toggle" id="mainToggle">
+        <div class="toggle-ring">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="toggle-label">
+          <span class="toggle-title" id="toggleTitle">Start Auto</span>
+          <span class="toggle-sub" id="toggleSub">Click to begin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num" id="statAnswered">0</span>
+        <span class="stat-label">Answered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statAdvanced">0</span>
+        <span class="stat-label">Advanced</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statSaved">0</span>
+        <span class="stat-label">Hrs Saved</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-row">
+        <span class="control-label">Speed</span>
+        <div class="speed-pills" id="speedPills">
+          <button class="pill" data-speed="careful">Careful</button>
+          <button class="pill active" data-speed="fast">Fast</button>
+          <button class="pill" data-speed="instant">Instant</button>
+        </div>
+      </div>
+      <div class="control-row">
+        <span class="control-label">Auto-advance</span>
+        <label class="switch">
+          <input type="checkbox" id="autoAdvance" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="control-row">
+        <span class="control-label">Auto-answer</span>
+        <label class="switch">
+          <input type="checkbox" id="autoAnswer" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-secondary" id="btnSolve">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Solve This
+      </button>
+      <button class="btn btn-secondary" id="btnSkip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        Skip Video
+      </button>
+    </div>
+
+    <!-- Auth Section -->
+    <div class="auth-section" id="authSignedOut">
+      <div class="auth-card">
+        <div class="auth-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Sign in to Clutched</span>
+        </div>
+        <input type="email" id="authEmail" placeholder="Email" class="auth-input" autocomplete="email">
+        <input type="password" id="authPass" placeholder="Password" class="auth-input" autocomplete="current-password">
+        <button class="btn btn-primary" id="btnSignIn">Sign In</button>
+        <span class="auth-error" id="authError"></span>
+      </div>
+    </div>
+
+    <div class="auth-section" id="authSignedIn" style="display:none">
+      <div class="auth-card signed-in">
+        <div class="user-row">
+          <div class="user-avatar" id="userAvatar">C</div>
+          <div class="user-info">
+            <span class="user-email" id="userEmail">—</span>
+            <span class="user-plan" id="userPlan">Free</span>
+          </div>
+          <button class="icon-btn" id="btnSignOut" title="Sign out">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <a href="https://clutched.ai" target="_blank">clutched.ai</a>
+      <span class="version">v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
