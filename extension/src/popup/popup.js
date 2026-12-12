@@ -138,6 +138,117 @@ $('#btnSignOut').addEventListener('click', async () => {
   showSignedOut()
 })
 
+// Vault
+function showVault() {
+  const section = $('#vaultSection')
+  if (section) section.style.display = 'block'
+}
+
+$('#btnAddCred')?.addEventListener('click', () => {
+  $('#vaultForm').style.display = 'flex'
+  $('#btnAddCred').style.display = 'none'
+})
+
+$('#btnCancelCred')?.addEventListener('click', () => {
+  $('#vaultForm').style.display = 'none'
+  $('#btnAddCred').style.display = 'flex'
+})
+
+$('#vaultSmartness')?.addEventListener('input', (e) => {
+  $('#smartnessVal').textContent = e.target.value
+})
+
+$('#btnSaveCred')?.addEventListener('click', async () => {
+  const platform = $('#vaultPlatform').value
+  const username = $('#vaultUsername').value.trim()
+  const password = $('#vaultPassword').value
+  const twofa = $('#vault2FA').value.trim()
+  const smartness = $('#vaultSmartness').value
+
+  if (!platform || !username || !password) return
+
+  const btn = $('#btnSaveCred')
+  btn.textContent = 'Saving...'
+  btn.disabled = true
+
+  try {
+    const { authToken } = await chrome.storage.local.get('authToken')
+    const res = await fetch('https://clutched.ai/api/auto/vault', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${authToken}`,
+      },
+      body: JSON.stringify({
+        platform,
+        username,
+        password,
+        twofa_secret: twofa || undefined,
+        smartness_level: smartness,
+      }),
+    })
+
+    if (!res.ok) throw new Error('Failed to save')
+
+    const data = await res.json()
+    addVaultCard(data.credential)
+
+    $('#vaultForm').style.display = 'none'
+    $('#btnAddCred').style.display = 'flex'
+    $('#vaultPlatform').value = ''
+    $('#vaultUsername').value = ''
+    $('#vaultPassword').value = ''
+    $('#vault2FA').value = ''
+  } catch (err) {
+    console.error('Vault save error:', err)
+  } finally {
+    btn.textContent = 'Save'
+    btn.disabled = false
+  }
+})
+
+function addVaultCard(cred) {
+  const cards = $('#vaultCards')
+  const card = document.createElement('div')
+  card.className = 'vault-card'
+  card.innerHTML = `
+    <div class="vault-card-icon">${(cred.platform || 'O')[0]}</div>
+    <div class="vault-card-info">
+      <div class="vault-card-platform">${cred.platform}</div>
+      <div class="vault-card-user">${cred.username}</div>
+    </div>
+    <button class="icon-btn vault-delete" data-id="${cred.id}" title="Remove">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  `
+  card.querySelector('.vault-delete').addEventListener('click', async () => {
+    const { authToken } = await chrome.storage.local.get('authToken')
+    await fetch('https://clutched.ai/api/auto/vault', {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${authToken}`,
+      },
+      body: JSON.stringify({ id: cred.id }),
+    })
+    card.remove()
+  })
+  cards.appendChild(card)
+}
+
+async function loadVault() {
+  try {
+    const { authToken } = await chrome.storage.local.get('authToken')
+    if (!authToken) return
+    const res = await fetch('https://clutched.ai/api/auto/vault', {
+      headers: { 'Authorization': `Bearer ${authToken}` },
+    })
+    if (!res.ok) return
+    const data = await res.json()
+    data.credentials?.forEach(addVaultCard)
+  } catch {}
+}
+
 // Live stat updates
 chrome.storage.onChanged.addListener((changes) => {
   if (changes.stats) {
