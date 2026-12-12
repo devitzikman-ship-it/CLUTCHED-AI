@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { decrypt } from '@/lib/crypto'
 
+
+export const dynamic = 'force-dynamic'
 interface CanvasCourse { id: string; name: string; course_code: string }
 interface CanvasAssignment { id: string; due_at: string; points_possible: number; html_url: string }
 interface CanvasEvent { assignment: CanvasAssignment; title: string; context_name: string }
