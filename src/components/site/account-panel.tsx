@@ -20,6 +20,7 @@ import {
 } from '@/lib/license'
 import { auth } from '@/lib/auth'
 import { getPack, getPlan, included, money, packs, plans, priceFor, type PackId, type PlanId, type PurchaseMode } from '@/lib/plans'
+import { cn } from '@/lib/cn'
 import { maskPhone } from '@/lib/countries'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
