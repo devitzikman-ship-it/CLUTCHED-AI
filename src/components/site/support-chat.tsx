@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { ArrowUp, Bot, MessageCircle, User, X } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/button'
@@ -46,6 +46,10 @@ export function SupportChat() {
   const [typing, setTyping] = useState(false)
   const bottom = useRef<HTMLDivElement>(null)
 
+  useEffect(() => {
+    bottom.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, typing])
+
   const send = useCallback(async (text: string) => {
     if (!text.trim()) return
     const userMsg: Message = { role: 'user', text: text.trim() }
@@ -58,7 +62,6 @@ export function SupportChat() {
     const answer = findAnswer(text)
     setMessages((prev) => [...prev, { role: 'assistant', text: answer }])
     setTyping(false)
-    setTimeout(() => bottom.current?.scrollIntoView({ behavior: 'smooth' }), 50)
   }, [])
 
   const handleSubmit = (e: FormEvent) => {

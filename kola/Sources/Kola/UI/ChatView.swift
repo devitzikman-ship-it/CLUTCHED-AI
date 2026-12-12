@@ -100,9 +100,9 @@ struct ChatView: View {
             Circle()
                 .fill(Color.successGreen)
                 .frame(width: 5, height: 5)
-            OpenAILogo(size: 14)
-            GeminiLogo(size: 14)
-            ClaudeLogo(size: 14)
+            Text("CLUTCHED AI")
+                .font(.system(size: 11, weight: .bold, design: .rounded))
+                .foregroundStyle(.white.opacity(0.7))
         }
     }
 
