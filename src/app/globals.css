@@ -98,6 +98,7 @@
 }
 .cloud-drift {
   animation: cloud-drift var(--dur-cloud) var(--ease-in-out-v) infinite alternate;
+  will-change: transform;
 }
 .bob {
   animation: bob 5.5s var(--ease-in-out-v) infinite;

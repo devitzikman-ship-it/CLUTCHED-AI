@@ -37,9 +37,13 @@ export function Cloud({ name, className, speed = 0, drift = 70, delay = 0, flip,
     const el = box.current
     if (!el || !speed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let frame = 0
+    let lastY = -1
     const update = () => {
       frame = 0
-      el.style.transform = `translate3d(0, ${-Math.min(window.scrollY, 900) * speed}px, 0)`
+      const y = Math.min(window.scrollY, 900)
+      if (y === lastY) return
+      lastY = y
+      el.style.transform = `translate3d(0, ${-y * speed}px, 0)`
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)

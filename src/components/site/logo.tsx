@@ -21,16 +21,17 @@ export function LogoMark({ className, large, priority }: MarkProps) {
       height={large ? 768 : 256}
       unoptimized
       priority={priority}
+      loading={priority ? undefined : 'lazy'}
       draggable={false}
       className={cn('size-11 shrink-0 select-none object-contain', className)}
     />
   )
 }
 
-export function Logo({ variant = 'full', className }: { variant?: 'full' | 'mark'; className?: string }) {
+export function Logo({ variant = 'full', className, priority }: { variant?: 'full' | 'mark'; className?: string; priority?: boolean }) {
   return (
     <span className={cn('inline-flex items-center gap-1', className)}>
-      <LogoMark priority className="size-12" />
+      <LogoMark priority={priority} className="size-12" />
       {variant === 'full' ? (
         <span className="font-display text-[30px] font-black leading-none tracking-[-0.06em] text-ink">Clutched</span>
       ) : null}

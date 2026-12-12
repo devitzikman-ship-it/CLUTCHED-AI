@@ -51,7 +51,14 @@ export function Nav() {
   const { status, openAuth } = useAuth()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    let last = false
+    const onScroll = () => {
+      const now = window.scrollY > 8
+      if (now !== last) {
+        last = now
+        setScrolled(now)
+      }
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -70,7 +77,7 @@ export function Nav() {
         />
         <Link href="/" className="press hit -ml-1 flex items-center rounded-full">
           <LogoMark priority className="size-12 lg:hidden" />
-          <Logo className="hidden lg:inline-flex" />
+          <Logo priority className="hidden lg:inline-flex" />
         </Link>
 
         <span className="pointer-events-none absolute inset-x-0 flex justify-center lg:hidden">

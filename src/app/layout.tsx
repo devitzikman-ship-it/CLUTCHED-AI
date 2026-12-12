@@ -2,12 +2,14 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
 import { site } from '@/lib/site'
+import dynamic from 'next/dynamic'
 import { Ambient } from '@/components/site/ambient'
 import { AuthProvider } from '@/components/site/auth-provider'
 import { Sky } from '@/components/site/sky'
 import { Nav } from '@/components/site/nav'
 import { Footer } from '@/components/site/footer'
-import { SupportChat } from '@/components/site/support-chat'
+
+const SupportChat = dynamic(() => import('@/components/site/support-chat').then((m) => m.SupportChat), { ssr: false })
 
 const nunito = localFont({
   src: '../fonts/Nunito-Variable.woff2',
@@ -51,6 +53,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="dark" className={`${nunito.variable} ${inter.variable}`}>
+      <head>
+        <link rel="dns-prefetch" href="https://zunnirqymzpnszhxxsld.supabase.co" />
+        <link rel="preconnect" href="https://zunnirqymzpnszhxxsld.supabase.co" />
+      </head>
       <body>
         <a href="#main" className="skip-link press glass-chip t-label inline-flex min-h-11 items-center px-5 text-ink">
           Skip to content
