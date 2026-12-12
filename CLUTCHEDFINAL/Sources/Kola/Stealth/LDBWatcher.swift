@@ -28,6 +28,19 @@ final class LDBWatcher {
          0x35, 0x2D, 0x29, 0x3F, 0x28],
     ]
 
+    // Additional proctoring process names to detect (XOR key: 0x5A)
+    private static let encodedProcessNames: [[UInt8]] = {
+        func encode(_ s: String) -> [UInt8] { Array(s.utf8).map { $0 ^ 0x5A } }
+        return [
+            encode("Proctorio"),
+            encode("Honorlock"),
+            encode("ProctorU"),
+            encode("Examity"),
+            encode("Proctortrack"),
+            encode("Meazure"),
+        ]
+    }()
+
     private let ldbBundleIDs: Set<String> = {
         let key: UInt8 = 0x5A
         var ids = Set<String>()
@@ -38,6 +51,18 @@ final class LDBWatcher {
             }
         }
         return ids
+    }()
+
+    private let proctoringProcessNames: Set<String> = {
+        let key: UInt8 = 0x5A
+        var names = Set<String>()
+        for encoded in encodedProcessNames {
+            let decoded = encoded.map { $0 ^ key }
+            if let str = String(bytes: decoded, encoding: .utf8) {
+                names.insert(str.lowercased())
+            }
+        }
+        return names
     }()
 
     func start(overlay: NSWindow) {
@@ -59,10 +84,26 @@ final class LDBWatcher {
         guard ModeController.shared.isArmed else { return }
 
         let frontApp = NSWorkspace.shared.frontmostApplication
-        let isLDBFront = ldbBundleIDs.contains(frontApp?.bundleIdentifier ?? "")
+        let frontBID = frontApp?.bundleIdentifier ?? ""
+        let frontName = (frontApp?.localizedName ?? "").lowercased()
 
-        if isLDBFront, let overlay = overlayWindow, overlay.isVisible {
+        let isProctorFront = ldbBundleIDs.contains(frontBID)
+            || proctoringProcessNames.contains(where: { frontName.contains($0) })
+
+        if isProctorFront, let overlay = overlayWindow, overlay.isVisible {
             overlay.orderFrontRegardless()
+            WindowGuard.reassertAllWindows()
+        }
+    }
+
+    var isProctoringSoftwareRunning: Bool {
+        let running = NSWorkspace.shared.runningApplications
+        return running.contains { app in
+            if let bid = app.bundleIdentifier, ldbBundleIDs.contains(bid) {
+                return true
+            }
+            let name = (app.localizedName ?? "").lowercased()
+            return proctoringProcessNames.contains(where: { name.contains($0) })
         }
     }
 }

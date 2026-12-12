@@ -15,15 +15,18 @@ enum AntiTamper {
         if hasInjectedLibraries() {
             exit(1)
         }
+        if isRunningUnderInstruments() {
+            exit(1)
+        }
         #endif
     }
 
     static func startPeriodicCheck() {
         #if !DEBUG
         let timer = DispatchSource.makeTimerSource(queue: DispatchQueue.global(qos: .utility))
-        timer.schedule(deadline: .now() + 5, repeating: 5)
+        timer.schedule(deadline: .now() + 3, repeating: 3)
         timer.setEventHandler {
-            if isDebuggerAttached() || hasInjectedLibraries() {
+            if isDebuggerAttached() || hasInjectedLibraries() || isRunningUnderInstruments() {
                 exit(1)
             }
         }
@@ -47,11 +50,23 @@ enum AntiTamper {
     }
 
     private static func hasInjectedLibraries() -> Bool {
-        if let val = ProcessInfo.processInfo.environment["DYLD_INSERT_LIBRARIES"],
-           !val.isEmpty {
+        let env = ProcessInfo.processInfo.environment
+        if let val = env["DYLD_INSERT_LIBRARIES"], !val.isEmpty {
+            return true
+        }
+        if let val = env["DYLD_FORCE_FLAT_NAMESPACE"], !val.isEmpty {
+            return true
+        }
+        if let val = env["DYLD_LIBRARY_PATH"], !val.isEmpty {
             return true
         }
         return false
+    }
+
+    private static func isRunningUnderInstruments() -> Bool {
+        let env = ProcessInfo.processInfo.environment
+        return env["INSTRUMENTS_TRACE_PATH"] != nil
+            || env["MallocStackLogging"] != nil
     }
 
     static func scrubMemory(_ data: inout Data) {

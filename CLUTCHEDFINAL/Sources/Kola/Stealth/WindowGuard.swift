@@ -15,14 +15,17 @@ enum WindowGuard {
         for window in NSApp.windows {
             guard window is OverlayWindow else { continue }
             if window.sharingType != .none {
-                #if DEBUG
-                NSLog("Fixing sharingType on \(type(of: window))")
-                #endif
                 window.sharingType = .none
             }
-            #if DEBUG
-            precondition(window.sharingType == .none)
-            #endif
+            if window.level != .screenSaver {
+                window.level = .screenSaver
+            }
+            if !window.collectionBehavior.contains(.ignoresCycle) {
+                window.collectionBehavior.insert(.ignoresCycle)
+            }
+            if !window.collectionBehavior.contains(.stationary) {
+                window.collectionBehavior.insert(.stationary)
+            }
         }
     }
 
@@ -44,5 +47,14 @@ enum WindowGuard {
         frame.origin.x = max(frame.origin.x, screen.frame.origin.x)
         frame.origin.y = max(frame.origin.y, screen.frame.origin.y)
         window.setFrame(frame, display: false)
+    }
+
+    static func hideFromMissionControl(_ window: NSWindow) {
+        window.collectionBehavior = [
+            .canJoinAllSpaces,
+            .fullScreenAuxiliary,
+            .stationary,
+            .ignoresCycle,
+        ]
     }
 }

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { ArrowDownToLine, Check, KeyRound, Laptop, LogOut, Mail, Monitor, Phone, RefreshCw, User, Zap } from 'lucide-react'
+import { ArrowDownToLine, BookOpen, Check, ChevronDown, GraduationCap, KeyRound, Laptop, LogOut, Mail, Monitor, Phone, Plus, RefreshCw, Trash2, User, Zap } from 'lucide-react'
 import {
   DEMO_KEY,
   MAX_DEVICES,
@@ -354,6 +354,169 @@ function DownloadCta() {
   )
 }
 
+function SetupGuide() {
+  const steps = [
+    { num: 1, title: 'Download the app', desc: 'Click "Download for Mac" above. The .dmg file is about 25 MB.' },
+    { num: 2, title: 'Install it', desc: 'Open the .dmg and drag the app to Applications. The app runs invisibly — no Dock icon.' },
+    { num: 3, title: 'Open & sign in', desc: 'Launch from Applications. Look for the eye icon in your menu bar. Click it and sign in with your license key.' },
+    { num: 4, title: 'Grant screen recording', desc: 'macOS will ask for Screen Recording permission. This lets the AI read your screen. Go to System Settings → Privacy → Screen Recording and enable it.' },
+    { num: 5, title: 'Arm test mode', desc: 'Click the menu bar icon → Toggle Overlay, or use your hotkey. The overlay appears at the top of your screen.' },
+    { num: 6, title: 'Use during your exam', desc: 'The overlay stays on top of everything — including LockDown Browser. Highlight a question, hit your hotkey, and get an instant answer.' },
+  ]
+
+  return (
+    <section aria-labelledby="guide-title" className="glass-panel p-6 md:p-8">
+      <div className="flex items-center gap-3">
+        <span className="glass-chip grid size-12 place-items-center rounded-full">
+          <BookOpen className="size-5 text-accent" aria-hidden />
+        </span>
+        <div>
+          <h2 id="guide-title" className="t-h3">Setup Guide</h2>
+          <p className="t-body-sm text-ink-2">Get up and running in under 2 minutes.</p>
+        </div>
+      </div>
+      <ol className="mt-6 grid gap-4">
+        {steps.map((s) => (
+          <li key={s.num} className="flex gap-4 rounded-card border border-glass-border bg-glass-fill-strong p-4">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent/10 text-accent t-label tabular">
+              {s.num}
+            </span>
+            <div className="min-w-0">
+              <p className="t-label text-ink">{s.title}</p>
+              <p className="t-body-sm mt-0.5 text-ink-2">{s.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+type ClassEntry = { id: string; name: string; professor: string; details: string }
+
+function ClassContextCard() {
+  const [classes, setClasses] = useState<ClassEntry[]>([])
+  const [expanded, setExpanded] = useState(false)
+  const [adding, setAdding] = useState(false)
+  const [form, setForm] = useState({ name: '', professor: '', details: '' })
+  const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    let alive = true
+    void fetch('/api/class-context')
+      .then((r) => r.json())
+      .then((d: ClassEntry[]) => alive && setClasses(d))
+      .catch(() => {})
+    return () => { alive = false }
+  }, [])
+
+  const save = async () => {
+    if (!form.name.trim()) return
+    setSaving(true)
+    try {
+      const res = await fetch('/api/class-context', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      if (res.ok) {
+        const entry = await res.json() as ClassEntry
+        setClasses((prev) => [...prev, entry])
+        setForm({ name: '', professor: '', details: '' })
+        setAdding(false)
+      }
+    } catch {}
+    setSaving(false)
+  }
+
+  const remove = async (id: string) => {
+    try {
+      await fetch('/api/class-context', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      })
+      setClasses((prev) => prev.filter((c) => c.id !== id))
+    } catch {}
+  }
+
+  return (
+    <section aria-labelledby="context-title" className="glass-panel p-6 md:p-8">
+      <div className="flex items-center gap-3">
+        <span className="glass-chip grid size-12 place-items-center rounded-full">
+          <GraduationCap className="size-5 text-accent" aria-hidden />
+        </span>
+        <div className="flex-1">
+          <h2 id="context-title" className="t-h3">Class Context</h2>
+          <p className="t-body-sm text-ink-2">Add your classes so the AI gives better, more relevant answers.</p>
+        </div>
+        <button
+          onClick={() => setExpanded(!expanded)}
+          className="press grid size-8 place-items-center rounded-full hover:bg-glass-fill-strong"
+          aria-label={expanded ? 'Collapse' : 'Expand'}
+        >
+          <ChevronDown className={cn('size-4 text-ink-2 transition-transform', expanded && 'rotate-180')} aria-hidden />
+        </button>
+      </div>
+
+      {expanded && (
+        <div className="mt-5 grid gap-3">
+          {classes.length === 0 && !adding ? (
+            <p className="t-body-sm text-ink-3 text-center py-4">
+              No classes added yet. Add your first class so the AI understands your coursework.
+            </p>
+          ) : null}
+
+          {classes.map((c) => (
+            <div key={c.id} className="rounded-card border border-glass-border bg-glass-fill-strong p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="t-label text-ink">{c.name}</p>
+                  {c.professor ? <p className="t-caption text-ink-3 mt-0.5">Prof. {c.professor}</p> : null}
+                  {c.details ? <p className="t-body-sm text-ink-2 mt-2">{c.details}</p> : null}
+                </div>
+                <button
+                  onClick={() => remove(c.id)}
+                  className="press grid size-8 shrink-0 place-items-center rounded-full hover:bg-danger/10"
+                  aria-label={`Remove ${c.name}`}
+                >
+                  <Trash2 className="size-4 text-ink-3 hover:text-danger" aria-hidden />
+                </button>
+              </div>
+            </div>
+          ))}
+
+          {adding ? (
+            <div className="rounded-card border border-accent/30 bg-glass-fill-strong p-4 grid gap-3">
+              <Field label="Class name" name="class-name" placeholder="e.g. BIO 201 — Genetics" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
+              <Field label="Professor (optional)" name="professor" placeholder="e.g. Dr. Smith" value={form.professor} onChange={(e) => setForm((f) => ({ ...f, professor: e.target.value }))} />
+              <div>
+                <label htmlFor="class-details" className="t-caption text-ink-3 mb-1 block">Details — topics, textbook, anything helpful</label>
+                <textarea
+                  id="class-details"
+                  rows={3}
+                  placeholder="e.g. Covers Mendelian genetics, gene expression, DNA replication. Textbook: Molecular Biology of the Gene (Watson). Exams are multiple choice + short answer."
+                  value={form.details}
+                  onChange={(e) => setForm((f) => ({ ...f, details: e.target.value }))}
+                  className="w-full rounded-field border border-glass-border bg-glass-fill px-3 py-2 t-body-sm text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none"
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button size="sm" loading={saving} onClick={save}>Save class</Button>
+                <Button size="sm" variant="ghost" onClick={() => { setAdding(false); setForm({ name: '', professor: '', details: '' }) }}>Cancel</Button>
+              </div>
+            </div>
+          ) : (
+            <Button variant="glass" onClick={() => setAdding(true)} className="mt-1">
+              <Plus className="size-4" aria-hidden /> Add a class
+            </Button>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
+
 type TopupSettings = { enabled: boolean; pack: PackId; threshold: number; hasPaymentMethod: boolean }
 
 function AutoTopupCard() {
@@ -583,6 +746,8 @@ export function AccountPanel() {
           />
           {expired ? null : <Countdown end={state.license.expiresAt} onExpire={() => setExpired(true)} />}
           <DownloadCta />
+          <SetupGuide />
+          <ClassContextCard />
           <DevicesCard />
           <ProfileCard phone={user?.phone} email={user?.email} />
           <AutoTopupCard />

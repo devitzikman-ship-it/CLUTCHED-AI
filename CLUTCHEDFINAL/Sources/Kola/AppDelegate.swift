@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var hostingController: NSViewController?
     private let displayWatcher = DisplayWatcher()
     private let ldbWatcher = LDBWatcher()
+    private let stealthManager = StealthManager.shared
     private let state = AppState.shared
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -137,6 +138,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             ldbWatcher.start(overlay: overlay)
         }
 
+        stealthManager.start()
+        stealthManager.hideStatusItem(statusItem)
         ModeController.shared.set(.test)
         WindowGuard.reassertAllWindows()
     }
@@ -144,6 +147,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func disarm() {
         hotkey = nil
         ldbWatcher.stop()
+        stealthManager.stop()
+        stealthManager.showStatusItem(statusItem)
         overlay?.orderOut(nil)
         ModeController.shared.set(.work)
     }

@@ -17,6 +17,8 @@ enum PreExamCheck {
         results.append(await checkCaptureExclusion())
         results.append(await checkServerReachable())
         results.append(checkHotkeyRegistered())
+        results.append(checkNoScreenRecording())
+        results.append(checkNoProctoring())
         return results
     }
 
@@ -103,6 +105,30 @@ enum PreExamCheck {
         } catch {
             return .fail("Server unreachable: \(error.localizedDescription)", fix: "Check your internet connection.")
         }
+    }
+
+    private static func checkNoScreenRecording() -> CheckResult {
+        let recordingApps: Set<String> = [
+            "com.apple.QuickTimePlayerX",
+            "com.apple.screencaptureui",
+        ]
+        let running = NSWorkspace.shared.runningApplications
+        let found = running.filter { app in
+            guard let bid = app.bundleIdentifier else { return false }
+            return recordingApps.contains(bid)
+        }
+        if !found.isEmpty {
+            let names = found.compactMap { $0.localizedName }.joined(separator: ", ")
+            return .fail("Screen recording detected: \(names)", fix: "Quit screen recording apps before continuing.")
+        }
+        return .pass("No screen recording detected")
+    }
+
+    private static func checkNoProctoring() -> CheckResult {
+        if LDBWatcher().isProctoringSoftwareRunning {
+            return .pass("Proctoring software detected — stealth active")
+        }
+        return .pass("No proctoring software detected")
     }
 
     private static func checkHotkeyRegistered() -> CheckResult {

@@ -26,6 +26,8 @@ final class OverlayWindow: NSPanel {
         sharingType = .none
         isFloatingPanel = true
         becomesKeyOnlyIfNeeded = true
+        animationBehavior = .none
+        isExcludedFromWindowsMenu = true
 
         WindowGuard.assertSharingState(self)
         WindowGuard.clampOverlayHeight(self)
@@ -33,4 +35,14 @@ final class OverlayWindow: NSPanel {
 
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
+
+    override func orderFrontRegardless() {
+        sharingType = .none
+        super.orderFrontRegardless()
+    }
+
+    override func makeKeyAndOrderFront(_ sender: Any?) {
+        sharingType = .none
+        super.makeKeyAndOrderFront(sender)
+    }
 }
