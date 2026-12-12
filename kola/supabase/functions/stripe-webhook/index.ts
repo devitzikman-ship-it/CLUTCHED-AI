@@ -8,17 +8,66 @@ const supabase = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
 );
 
-const PACKAGES: Record<string, number> = {
-  price_starter: 50,
-  price_pro: 200,
-  price_unlimited: 500,
+const PACK_CREDITS: Record<string, number> = {
+  starter: 50,
+  exam: 200,
+  semester: 600,
 };
+
+async function addCredits(
+  userId: string,
+  packId: string,
+  idempotencyId: string,
+  amountCents: number
+): Promise<Response> {
+  const credits = PACK_CREDITS[packId] ?? 0;
+  if (credits === 0) {
+    console.error("Unknown pack_id:", packId);
+    return new Response("Unknown package", { status: 400 });
+  }
+
+  const { data: insertedRow, error: insertErr } = await supabase
+    .from("credit_purchases")
+    .insert({
+      user_id: userId,
+      stripe_session_id: idempotencyId,
+      credits,
+      amount_cents: amountCents,
+    })
+    .select("id")
+    .single();
+
+  if (insertErr) {
+    if (insertErr.code === "23505") {
+      return new Response(JSON.stringify({ received: true, duplicate: true }), {
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    console.error("credit_purchases insert failed:", insertErr.message);
+    return new Response("Database error", { status: 500 });
+  }
+
+  if (insertedRow) {
+    const { error: creditErr } = await supabase.rpc("add_credits", {
+      p_user_id: userId,
+      p_amount: credits,
+    });
+
+    if (creditErr) {
+      console.error("add_credits failed for user:", userId, creditErr.message);
+      return new Response("Credit update failed", { status: 500 });
+    }
+  }
+
+  return new Response(JSON.stringify({ received: true, credits }), {
+    headers: { "Content-Type": "application/json" },
+  });
+}
 
 Deno.serve(async (req) => {
   const sig = req.headers.get("stripe-signature");
   if (!sig) return new Response("No signature", { status: 400 });
 
-  // --- Verify webhook signature using Stripe SDK ---
   let event: Stripe.Event;
   try {
     const body = await req.text();
@@ -31,57 +80,45 @@ Deno.serve(async (req) => {
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
     const userId = session.metadata?.user_id;
-    const priceId = session.metadata?.price_id;
-    if (!userId || !priceId) {
+    const packId = session.metadata?.pack_id;
+    if (!userId || !packId) {
       console.error("Missing metadata in checkout session:", session.id);
       return new Response("Missing metadata", { status: 400 });
     }
+    return addCredits(userId, packId, session.id, session.amount_total || 0);
+  }
 
-    const credits = PACKAGES[priceId] ?? 0;
-    if (credits === 0) {
-      console.error("Unknown price_id:", priceId);
-      return new Response("Unknown package", { status: 400 });
-    }
-
-    // --- Insert purchase record FIRST with idempotency guard ---
-    const { data: insertedRow, error: insertErr } = await supabase
-      .from("credit_purchases")
-      .insert({
-        user_id: userId,
-        stripe_session_id: session.id,
-        credits,
-        amount_cents: session.amount_total || 0,
-      })
-      .select("id")
-      .single();
-
-    if (insertErr) {
-      // Check if this is a unique constraint violation (duplicate webhook delivery)
-      if (insertErr.code === "23505") {
-        // Already processed this session - return 200 so Stripe stops retrying
-        return new Response(JSON.stringify({ received: true, duplicate: true }), {
-          headers: { "Content-Type": "application/json" },
-        });
-      }
-      // Genuine DB error - return 500 so Stripe retries
-      console.error("credit_purchases insert failed:", insertErr.message);
-      return new Response("Database error", { status: 500 });
-    }
-
-    // --- Add credits atomically only if the insert succeeded (not a duplicate) ---
-    if (insertedRow) {
-      const { data: newBalance, error: creditErr } = await supabase.rpc("add_credits", {
-        p_user_id: userId,
-        p_amount: credits,
+  if (event.type === "invoice.paid") {
+    const invoice = event.data.object as Stripe.Invoice;
+    if (invoice.billing_reason === "subscription_create") {
+      return new Response(JSON.stringify({ received: true, skipped: "initial invoice handled by checkout.session.completed" }), {
+        headers: { "Content-Type": "application/json" },
       });
-
-      if (creditErr || newBalance === null) {
-        console.error("add_credits failed for user:", userId, creditErr?.message);
-        // Return 500 so Stripe retries - the purchase record is already in,
-        // but the ON CONFLICT guard will make the next attempt skip to add_credits
-        return new Response("Credit update failed", { status: 500 });
-      }
     }
+
+    const subId = typeof invoice.subscription === "string"
+      ? invoice.subscription
+      : invoice.subscription?.id;
+    if (!subId) {
+      console.error("No subscription on invoice:", invoice.id);
+      return new Response("No subscription", { status: 400 });
+    }
+
+    const sub = await stripe.subscriptions.retrieve(subId);
+    const userId = sub.metadata?.user_id;
+    const packId = sub.metadata?.pack_id;
+    if (!userId || !packId) {
+      console.error("Missing metadata on subscription:", subId);
+      return new Response("Missing subscription metadata", { status: 400 });
+    }
+
+    return addCredits(userId, packId, invoice.id, invoice.amount_paid || 0);
+  }
+
+  if (event.type === "customer.subscription.deleted") {
+    const sub = event.data.object as Stripe.Subscription;
+    const userId = sub.metadata?.user_id;
+    console.log("Subscription cancelled:", sub.id, "user:", userId);
   }
 
   return new Response(JSON.stringify({ received: true }), {
