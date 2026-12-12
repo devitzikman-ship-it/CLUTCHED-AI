@@ -4,7 +4,7 @@ import { Cloud } from '@/components/site/cloud'
 import { SectionHead } from '@/components/site/section-head'
 import { Steps } from '@/components/site/steps'
 import { FeatureGrid } from '@/components/site/feature-grid'
-import { PricingStrip } from '@/components/site/pricing-strip'
+import { PricingGrid } from '@/components/site/pricing-grid'
 import { Testimonials } from '@/components/site/testimonials'
 import { Faq } from '@/components/site/faq'
 import { FinalCta } from '@/components/site/final-cta'
@@ -31,7 +31,12 @@ export default function HomePage() {
 
       <Steps />
       <FeatureGrid />
-      <PricingStrip />
+      <section id="pricing" aria-labelledby="pricing-title" className="section-y relative">
+        <div className="wrap">
+          <SectionHead id="pricing-title" eyebrow="Pricing" title="Subscribe. Ask anything." lead="Pick a plan that fits your semester. Cancel anytime." />
+          <PricingGrid />
+        </div>
+      </section>
       <Testimonials />
       <Faq />
       <FinalCta />

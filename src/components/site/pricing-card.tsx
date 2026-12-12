@@ -1,7 +1,7 @@
 'use client'
 
 import { Check, Sparkles, Zap } from 'lucide-react'
-import { included, money, savingFor, smartQuestions, type CreditPack } from '@/lib/plans'
+import { included, money, perCredit, savingFor, smartQuestions, type CreditPack } from '@/lib/plans'
 import { cn } from '@/lib/cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'

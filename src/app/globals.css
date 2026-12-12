@@ -33,6 +33,18 @@
   ::selection {
     background: color-mix(in srgb, var(--c-accent) 28%, transparent);
   }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--c-glass-fill-strong) inset !important;
+    -webkit-text-fill-color: var(--c-ink) !important;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: var(--c-ink);
+  }
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
   button,
   [role='button'],
   a {
