@@ -264,7 +264,7 @@ function DevicesCard() {
           description="Install the app and sign in. It will show up here."
           action={
             <Button asChild variant="glass">
-              <Link href="/download">Download for Mac</Link>
+              <a href="/api/download">Download for Mac</a>
             </Button>
           }
         />
@@ -347,7 +347,7 @@ function DownloadCta() {
       <p className="t-body-sm mt-2 text-ink-2">Install the app, sign in with your key, and you are ready.</p>
       <div className="mt-5">
         <Button asChild size="lg" variant="ring">
-          <Link href="/download">Download for Mac</Link>
+          <a href="/api/download">Download for Mac</a>
         </Button>
       </div>
     </section>

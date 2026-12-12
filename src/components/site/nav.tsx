@@ -150,7 +150,7 @@ export function Nav() {
               <div className="mt-4 grid gap-2 sm:hidden">
                 <DialogClose asChild>
                   <Button asChild size="lg" variant="ring">
-                    <Link href="/download">Download for Mac</Link>
+                    <a href="/api/download">Download for Mac</a>
                   </Button>
                 </DialogClose>
                 {status !== 'signedIn' ? (

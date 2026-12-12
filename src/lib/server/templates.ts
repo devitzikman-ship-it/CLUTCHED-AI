@@ -49,7 +49,7 @@ export function keyDelivery(args: { planId: PlanId; key: string; expiresAt: stri
     preheader: `${plan.name} is active. Here is your key.`,
     heading: 'You are in. Here is your key.',
     body: `<p style="margin:0 0 16px">Thanks for your order. Your <strong style="color:${C.ink}">${esc(plan.name)}</strong> is active.</p>${keyBox}<p style="margin:16px 0 0">${end}</p><ol style="padding-left:20px;margin:16px 0 0"><li>Download the app.</li><li>Sign in with your phone.</li><li>Paste your key.</li></ol>`,
-    cta: { label: 'Download for Mac', href: `${siteUrl()}/download` },
+    cta: { label: 'Download for Mac', href: `${siteUrl()}/api/download` },
   })
   const text = `You are in. Your ${plan.name} is active.\n\nKey: ${args.key}\n${args.renews ? 'Renews automatically. Cancel anytime in your account.' : `Access runs until ${date(args.expiresAt)}.`}\n\n1. Download the app: ${siteUrl()}/download\n2. Sign in with your phone.\n3. Paste your key.\n\nManage your plan: ${siteUrl()}/account`
   return { subject, html, text }
