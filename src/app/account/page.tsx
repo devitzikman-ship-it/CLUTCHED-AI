@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 export const metadata: Metadata = {
   title: 'Account',
-  description: 'Manage your Clutched AI key, plan and Macs.',
+  description: 'Manage your Clutched key, plan and Macs.',
   robots: { index: false },
 }
 

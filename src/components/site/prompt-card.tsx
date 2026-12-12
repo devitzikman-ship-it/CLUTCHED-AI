@@ -60,8 +60,8 @@ export function PromptCard() {
       return
     }
     openAuth({
-      title: 'Try Clutched AI',
-      description: 'Sign up to pick a plan and start using Clutched AI.',
+      title: 'Try Clutched',
+      description: 'Sign up to pick a plan and start using Clutched.',
       onSuccess: () => router.push('/pricing'),
     })
   }

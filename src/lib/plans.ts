@@ -21,6 +21,8 @@ export type CreditPack = {
   recurring?: boolean
   unlimited?: boolean
   period?: string
+  interval?: 'day' | 'week' | 'month'
+  introPrice?: number
 }
 
 export const packs: readonly CreditPack[] = [
@@ -31,7 +33,9 @@ export const packs: readonly CreditPack[] = [
     credits: 50,
     price: 4.99,
     anchor: 9.99,
+    recurring: true,
     period: 'day',
+    interval: 'day',
   },
   {
     id: 'exam',
@@ -42,18 +46,21 @@ export const packs: readonly CreditPack[] = [
     anchor: 29.99,
     recurring: true,
     period: 'week',
+    interval: 'week',
   },
   {
     id: 'semester',
     name: 'Monthly',
     blurb: 'Full semester access. Best price per credit.',
     credits: 600,
-    price: 29.99,
-    anchor: 79.99,
+    price: 99.99,
+    anchor: 199.99,
+    introPrice: 29.99,
     featured: true,
     note: 'Best value',
     recurring: true,
     period: 'month',
+    interval: 'month',
   },
 ]
 

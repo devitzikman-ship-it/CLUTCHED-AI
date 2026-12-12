@@ -1,8 +1,8 @@
 export const site = {
-  name: 'Clutched AI',
+  name: 'Clutched',
   tagline: 'AI that takes the exam with you.',
   description:
-    'Clutched AI is an invisible Mac overlay powered by GPT and Claude. It floats above LockDown Browser and gives you instant answers. No trace left behind.',
+    'Clutched is an invisible Mac overlay powered by GPT and Claude. It floats above LockDown Browser and gives you instant answers. No trace left behind.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://clutched-ai.vercel.app',
   email: 'support@clutched.ai',
   version: '1.4.0',

@@ -1,7 +1,7 @@
 import { getPack, isPackId } from '@/lib/plans'
 import { siteUrl, stripeConfigured, supabaseConfigured } from '@/lib/server/env'
 import { authRequired, getSessionUser, guard, json, notConfigured, readJson } from '@/lib/server/session'
-import { ensureCustomer, findPriceId, getStripe } from '@/lib/server/stripe'
+import { ensureCustomer, findPriceId, findCouponId, getStripe } from '@/lib/server/stripe'
 import { getStore } from '@/lib/server/store-supabase'
 
 export const dynamic = 'force-dynamic'
@@ -17,24 +17,30 @@ export function POST(request: Request) {
     if (!isPackId(packId)) return json({ error: 'bad_request' }, 400)
 
     const pack = getPack(packId)
-    const priceId = await findPriceId(packId, 'once')
+    const priceId = await findPriceId(packId)
     if (!priceId) return json({ error: 'price_missing', hint: 'Run scripts/stripe-setup.mjs' }, 501)
 
     const customer = await ensureCustomer(getStore(), user)
     const metadata = { pack_id: packId, credits: String(pack.credits), user_id: user.id }
     const base = siteUrl()
 
+    const discounts: { coupon: string }[] = []
+    if (pack.introPrice) {
+      const couponId = await findCouponId(packId)
+      if (couponId) discounts.push({ coupon: couponId })
+    }
+
     const session = await getStripe().checkout.sessions.create({
-      mode: 'payment',
+      mode: 'subscription',
       customer,
       client_reference_id: user.id,
       line_items: [{ price: priceId, quantity: 1 }],
-      metadata,
-      payment_intent_data: {
+      subscription_data: {
         metadata,
-        setup_future_usage: 'off_session',
       },
-      allow_promotion_codes: true,
+      metadata,
+      ...(discounts.length > 0 ? { discounts } : {}),
+      payment_method_collection: 'always',
       phone_number_collection: { enabled: true },
       billing_address_collection: 'auto',
       success_url: `${base}/account?checkout=success&session_id={CHECKOUT_SESSION_ID}`,

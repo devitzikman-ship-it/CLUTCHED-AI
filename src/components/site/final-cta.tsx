@@ -21,7 +21,7 @@ export function FinalCta() {
               <h2 id="final-title" className="t-display max-w-[14ch]">
                 Never fail another exam.
               </h2>
-              <p className="t-lead mt-5 max-w-[34ch] text-ink-2">Download Clutched AI. Have AI by your side on test day.</p>
+              <p className="t-lead mt-5 max-w-[34ch] text-ink-2">Download Clutched. Have AI by your side on test day.</p>
               <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <Button asChild size="lg" variant="solid">
                   <Link href="/download">

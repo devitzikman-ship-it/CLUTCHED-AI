@@ -74,7 +74,7 @@ export function Nav() {
         </Link>
 
         <span className="pointer-events-none absolute inset-x-0 flex justify-center lg:hidden">
-          <span className="font-display text-[22px] font-black leading-none tracking-[-0.06em] text-ink">Clutched AI</span>
+          <span className="font-display text-[22px] font-black leading-none tracking-[-0.06em] text-ink">Clutched</span>
         </span>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">

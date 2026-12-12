@@ -4,7 +4,7 @@ export const faq: readonly FaqItem[] = [
   {
     id: 'install',
     q: 'How do I install it?',
-    a: 'Download the .dmg and open it. Drag Clutched AI into Applications. Then launch it from there. It takes under a minute.',
+    a: 'Download the .dmg and open it. Drag Clutched into Applications. Then launch it from there. It takes under a minute.',
   },
   {
     id: 'macs',
@@ -24,7 +24,7 @@ export const faq: readonly FaqItem[] = [
   {
     id: 'rules',
     q: 'Does it work with LockDown Browser?',
-    a: 'Yes. Clutched AI floats above LockDown Browser as an invisible overlay. It is screen-capture excluded, so proctoring software cannot see it.',
+    a: 'Yes. Clutched floats above LockDown Browser as an invisible overlay. It is screen-capture excluded, so proctoring software cannot see it.',
   },
   {
     id: 'devices',

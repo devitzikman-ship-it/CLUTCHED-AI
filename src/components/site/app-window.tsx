@@ -55,7 +55,7 @@ export function AppWindow({ className }: { className?: string }) {
         <div className="relative">
         <div
           role="img"
-          aria-label="Clutched AI overlay answering an exam question with 100 percent accuracy and stealth mode active."
+          aria-label="Clutched overlay answering an exam question with 100 percent accuracy and stealth mode active."
         >
         <div className="glass-panel overflow-hidden text-left">
           {/* titlebar */}
@@ -65,7 +65,7 @@ export function AppWindow({ className }: { className?: string }) {
               <span className="size-3 rounded-full bg-[#FEBC2E]" /> {/* design-ok */}
               <span className="size-3 rounded-full bg-[#28C840]" /> {/* design-ok */}
             </div>
-            <p className="t-caption mx-auto text-ink-2">Clutched AI</p>
+            <p className="t-caption mx-auto text-ink-2">Clutched</p>
             <span className="t-caption tabular flex items-center gap-1.5 rounded-full bg-glass-fill-strong px-2.5 py-1 text-success">
               <span className="size-2 rounded-full bg-success" aria-hidden /> Stealth Active
             </span>

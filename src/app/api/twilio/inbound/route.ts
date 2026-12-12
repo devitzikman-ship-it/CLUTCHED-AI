@@ -35,10 +35,10 @@ export function POST(request: Request) {
     }
     if (command === 'start') {
       if (profile) await store.upsertProfile({ userId: profile.userId, smsOptIn: true, consentedAt: new Date().toISOString() })
-      return xml(twiml('Clutched AI: you are back on. Reply STOP to opt out.'))
+      return xml(twiml('Clutched: you are back on. Reply STOP to opt out.'))
     }
     if (command === 'help') {
-      return xml(twiml(`Clutched AI: help is at ${siteUrl().replace(/^https?:\/\//, '')}/account. Reply STOP to opt out.`))
+      return xml(twiml(`Clutched: help is at ${siteUrl().replace(/^https?:\/\//, '')}/account. Reply STOP to opt out.`))
     }
     return xml(twiml())
   })

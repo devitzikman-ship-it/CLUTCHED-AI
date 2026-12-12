@@ -342,7 +342,7 @@ function DownloadCta() {
       <span className="mx-auto grid size-14 place-items-center rounded-full bg-glass-fill-strong">
         <ArrowDownToLine className="size-6 text-accent" aria-hidden />
       </span>
-      <h2 id="dl-title" className="t-h3 mt-4">Download Clutched AI</h2>
+      <h2 id="dl-title" className="t-h3 mt-4">Download Clutched</h2>
       <p className="t-body-sm mt-2 text-ink-2">Install the app, sign in with your key, and you are ready.</p>
       <div className="mt-5">
         <Button asChild size="lg" variant="ring">

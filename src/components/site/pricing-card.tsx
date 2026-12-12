@@ -54,21 +54,42 @@ export function PricingCard({ pack, className }: Props) {
       </div>
 
       <div>
-        <p className="t-caption text-ink-3">
-          Usually{' '}
-          <s className="tabular" aria-label={`Usually ${money(pack.anchor)}${suffix}`}>
-            {money(pack.anchor)}{suffix}
-          </s>
-        </p>
-        <div className="mt-1 flex items-baseline justify-center gap-1">
-          <p className="t-numeral tabular text-ink">{money(pack.price)}</p>
-          <span className="t-body-sm font-medium text-ink-3">{suffix}</span>
-        </div>
+        {pack.introPrice ? (
+          <>
+            <p className="t-caption text-ink-3">
+              First month only
+            </p>
+            <div className="mt-1 flex items-baseline justify-center gap-1">
+              <p className="t-numeral tabular text-ink">{money(pack.introPrice)}</p>
+              <span className="t-body-sm font-medium text-ink-3">{suffix}</span>
+            </div>
+            <p className="t-caption mt-1.5 text-ink-3">
+              Then {money(pack.price)}{suffix}
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="t-caption text-ink-3">
+              Usually{' '}
+              <s className="tabular" aria-label={`Usually ${money(pack.anchor)}${suffix}`}>
+                {money(pack.anchor)}{suffix}
+              </s>
+            </p>
+            <div className="mt-1 flex items-baseline justify-center gap-1">
+              <p className="t-numeral tabular text-ink">{money(pack.price)}</p>
+              <span className="t-body-sm font-medium text-ink-3">{suffix}</span>
+            </div>
+          </>
+        )}
         <p className="t-body-sm mt-1.5 font-medium text-ink-2">
           {pack.credits} credits included
         </p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-          <Badge tone={pack.featured ? 'accent' : 'success'}>{saving}% off</Badge>
+          {pack.introPrice ? (
+            <Badge tone="accent">{Math.round(((pack.price - pack.introPrice) / pack.price) * 100)}% off first month</Badge>
+          ) : (
+            <Badge tone={pack.featured ? 'accent' : 'success'}>{saving}% off</Badge>
+          )}
           <span className="t-caption text-ink-3">~{smart} smart questions</span>
         </div>
       </div>
@@ -85,7 +106,7 @@ export function PricingCard({ pack, className }: Props) {
           Get {pack.name}
         </Button>
         <p className="t-caption text-ink-3">
-          {pack.recurring ? 'Cancel anytime' : 'One-time'} · Need more? Buy credits
+          Auto-renews · Cancel anytime
         </p>
       </div>
 

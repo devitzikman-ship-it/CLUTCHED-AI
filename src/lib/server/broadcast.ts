@@ -27,7 +27,7 @@ export async function broadcast({ store, notifier, channel, message, subject, dr
   for (const p of profiles) {
     const result =
       channel === 'email' && p.email
-        ? await notifier.email({ to: p.email, ...T.productUpdate({ subject: subject ?? 'News from Clutched AI', message }) })
+        ? await notifier.email({ to: p.email, ...T.productUpdate({ subject: subject ?? 'News from Clutched', message }) })
         : channel === 'sms' && p.phone
           ? await notifier.sms({ to: p.phone, body: T.smsUpdate(message) })
           : { ok: false }

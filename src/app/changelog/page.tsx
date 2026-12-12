@@ -4,7 +4,7 @@ import { ChangelogList } from '@/components/site/changelog-list'
 
 export const metadata: Metadata = {
   title: 'Changelog',
-  description: 'Every Clutched AI release, newest first.',
+  description: 'Every Clutched release, newest first.',
 }
 
 export default function ChangelogPage() {

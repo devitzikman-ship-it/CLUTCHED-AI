@@ -9,15 +9,15 @@ type Message = { role: 'user' | 'assistant' | 'system'; text: string }
 
 const INITIAL: Message = {
   role: 'assistant',
-  text: "Hey! I'm Clutch, the Clutched AI support bot. I can help with setup, billing, and troubleshooting. What's up?",
+  text: "Hey! I'm Clutch, the Clutched support bot. I can help with setup, billing, and troubleshooting. What's up?",
 }
 
 const KNOWLEDGE: Record<string, string> = {
-  install: 'Download the .dmg from your account page, drag Clutched AI into Applications, then open it and sign in with your license key. It takes under a minute.',
+  install: 'Download the .dmg from your account page, drag Clutched into Applications, then open it and sign in with your license key. It takes under a minute.',
   key: 'Your license key was sent to your phone/email after purchase. You can also find it on your account page. It looks like XXXX-XXXX-XXXX-XXXX.',
   hotkey: 'Press Shift+Space to show/hide the overlay. You can change this in Settings > Hotkey.',
-  undetected: "Clutched AI is completely invisible to proctoring software. Screen capture is excluded, the process is hidden, and there's zero trace. We push updates constantly to stay ahead.",
-  lockdown: 'Yes, Clutched AI works above LockDown Browser, Respondus, Examity, ProctorU, and all major proctoring software.',
+  undetected: "Clutched is completely invisible to proctoring software. Screen capture is excluded, the process is hidden, and there's zero trace. We push updates constantly to stay ahead.",
+  lockdown: 'Yes, Clutched works above LockDown Browser, Respondus, Examity, ProctorU, and all major proctoring software.',
   credits: 'Our API usage is super light — Fast mode uses just 1 credit, Smart mode uses 3. We run everything through optimized skills so you barely burn through credits. Most students get through entire exams on a single pack. Check your balance in the app or on your account page.',
   cancel: 'You can cancel anytime from the Stripe billing portal. Go to Account > Manage billing. Your credits stay active until they run out.',
   screenshot: 'Press the camera button or use Cmd+Shift+S to screenshot your exam question. The AI reads it and gives you the answer instantly.',
@@ -34,7 +34,7 @@ function findAnswer(input: string): string {
   if (/refund|money back/.test(lower)) return "Contact us for refund requests. We handle them case by case. Reply 'talk to a human' and I'll connect you with our team."
   if (/human|agent|person|real|support|help me/.test(lower)) return "I'll escalate this to our support team. They'll get back to you shortly. In the meantime, is there anything else I can help with?"
   if (/mac|device|computer/.test(lower)) return 'You can use your license on up to 3 Macs. Manage your devices from the account page.'
-  if (/update|version/.test(lower)) return 'Clutched AI auto-updates. We push patches constantly to stay ahead of proctor updates. You can check your version in the app menu bar.'
+  if (/update|version/.test(lower)) return 'Clutched auto-updates. We push patches constantly to stay ahead of proctor updates. You can check your version in the app menu bar.'
   if (/not work|broken|error|bug|issue|problem/.test(lower)) return "Try these: 1) Make sure you're on macOS 13+. 2) Restart the app. 3) Check your internet connection. 4) Re-enter your license key. If it still doesn't work, type 'talk to a human' and I'll connect you with support."
   return "I'm not sure about that one. Type 'talk to a human' and I'll connect you with our support team, or try rephrasing your question."
 }

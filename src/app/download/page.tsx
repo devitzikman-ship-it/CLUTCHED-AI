@@ -10,12 +10,12 @@ import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
   title: 'Download',
-  description: 'Download Clutched AI for Mac. Version 1.4.0. Works on Apple silicon and Intel.',
+  description: 'Download Clutched for Mac. Version 1.4.0. Works on Apple silicon and Intel.',
 }
 
 const STEPS: readonly { title: string; text: string; Icon: LucideIcon }[] = [
   { title: 'Download', text: 'Grab the .dmg above.', Icon: ArrowDownToLine },
-  { title: 'Install', text: 'Drag Clutched AI into Applications.', Icon: MousePointerClick },
+  { title: 'Install', text: 'Drag Clutched into Applications.', Icon: MousePointerClick },
   { title: 'Go', text: 'Sign in and start asking.', Icon: Zap },
 ]
 
@@ -29,7 +29,7 @@ const REQUIREMENTS: readonly { label: string; value: string; Icon: LucideIcon }[
 export default function DownloadPage() {
   return (
     <>
-      <PageHero eyebrow={`Version ${site.version}`} title="Get Clutched AI." lead="One download. Works on every Mac. Ready in under a minute." />
+      <PageHero eyebrow={`Version ${site.version}`} title="Get Clutched." lead="One download. Works on every Mac. Ready in under a minute." />
 
       <section aria-label="Download" className="relative z-10 -mt-14 pb-8 md:-mt-20">
         <div className="wrap">

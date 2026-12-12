@@ -7,7 +7,7 @@ import { SectionHead } from '@/components/site/section-head'
 
 export const metadata: Metadata = {
   title: 'Buy Credits',
-  description: 'Buy credits for Clutched AI. Pay per question with no subscription required.',
+  description: 'Buy credits for Clutched. Pay per question with no subscription required.',
 }
 
 const faqItems: readonly AccordionEntry[] = [
@@ -15,7 +15,7 @@ const faqItems: readonly AccordionEntry[] = [
     id: 'what',
     title: 'What are credits?',
     content:
-      'Credits are the currency you spend when you ask Clutched AI a question. 1 credit gets you a fast answer. 3 credits gets you a deeper, smarter answer with more detail and step-by-step explanations.',
+      'Credits are the currency you spend when you ask Clutched a question. 1 credit gets you a fast answer. 3 credits gets you a deeper, smarter answer with more detail and step-by-step explanations.',
   },
   {
     id: 'expire',

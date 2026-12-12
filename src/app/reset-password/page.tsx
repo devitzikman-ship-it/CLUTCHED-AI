@@ -4,7 +4,7 @@ import { ResetPasswordForm } from '@/components/site/reset-password-form'
 
 export const metadata: Metadata = {
   title: 'Reset Password',
-  description: 'Reset your Clutched AI password. We will send a link to your email.',
+  description: 'Reset your Clutched password. We will send a link to your email.',
   robots: { index: false },
 }
 

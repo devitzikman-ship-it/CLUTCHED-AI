@@ -6,7 +6,7 @@ import { FinalCta } from '@/components/site/final-cta'
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: 'Clutched AI plans starting at $4.99. Day, Week, or Month access with credits included.',
+  description: 'Clutched plans starting at $4.99. Day, Week, or Month access with credits included.',
 }
 
 export default function PricingPage() {

@@ -64,7 +64,7 @@ export function Footer() {
           {/* Decorative. Drawn by a pseudo element so it is not read as page text. */}
           <div aria-hidden data-word="Clutched" className="footer-word t-display pointer-events-none mt-10 select-none text-center text-[clamp(3.5rem,17vw,13rem)] leading-[0.8] text-ink/[0.07]" />
         </div>
-        <p className="t-caption mt-5 text-center text-ink-3">© 2026 Clutched AI. All rights reserved.</p>
+        <p className="t-caption mt-5 text-center text-ink-3">© 2026 Clutched. All rights reserved.</p>
       </div>
     </footer>
   )

@@ -10,14 +10,14 @@ import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
   title: 'Install guide',
-  description: 'Install Clutched AI on your Mac in six steps.',
+  description: 'Install Clutched on your Mac in six steps.',
 }
 
 const STEPS = [
   { title: 'Download the installer', text: 'Get the .dmg from the download page. It is about 86 MB.', shot: 'The download page' },
   { title: 'Open the .dmg', text: 'Double click the file in your Downloads folder.', shot: 'The disk image window' },
-  { title: 'Drag to Applications', text: 'Drag the Clutched AI icon onto the Applications folder.', shot: 'Dragging the icon' },
-  { title: 'Open the app', text: 'Open Clutched AI from Applications. If macOS asks, click Open.', shot: 'The first launch prompt' },
+  { title: 'Drag to Applications', text: 'Drag the Clutched icon onto the Applications folder.', shot: 'Dragging the icon' },
+  { title: 'Open the app', text: 'Open Clutched from Applications. If macOS asks, click Open.', shot: 'The first launch prompt' },
   { title: 'Sign in', text: 'Use the same phone number you used on the site.', shot: 'The sign in screen' },
   { title: 'Paste your key', text: 'Paste the key from your text or email. You are ready.', shot: 'The key field' },
 ] as const
@@ -26,7 +26,7 @@ const FIXES = [
   {
     id: 'blocked',
     title: 'macOS says the app cannot be opened',
-    content: 'Open System Settings, then Privacy and Security. Click Open Anyway next to Clutched AI.',
+    content: 'Open System Settings, then Privacy and Security. Click Open Anyway next to Clutched.',
   },
   {
     id: 'key',
@@ -41,7 +41,7 @@ const FIXES = [
   {
     id: 'update',
     title: 'The app says an update is ready',
-    content: 'Restart Clutched AI when it asks. Your key and progress carry over.',
+    content: 'Restart Clutched when it asks. Your key and progress carry over.',
   },
 ] as const
 

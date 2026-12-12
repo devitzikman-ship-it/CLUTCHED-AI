@@ -5,7 +5,7 @@ import { SectionHead } from '@/components/site/section-head'
 
 const STEPS: readonly { n: string; title: string; text: string; Icon: LucideIcon }[] = [
   { n: '1', title: 'Download', text: `Grab the .dmg. It is ${site.dmgSize}.`, Icon: ArrowDownToLine },
-  { n: '2', title: 'Open', text: 'Drag Clutched AI into Applications.', Icon: MousePointerClick },
+  { n: '2', title: 'Open', text: 'Drag Clutched into Applications.', Icon: MousePointerClick },
   { n: '3', title: 'Go', text: 'Hit the hotkey during your exam. Clutch appears.', Icon: Zap },
 ]
 

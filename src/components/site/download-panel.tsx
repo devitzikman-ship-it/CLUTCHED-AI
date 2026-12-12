@@ -79,7 +79,7 @@ export function DownloadPanel() {
     } else {
       openAuth({
         title: 'Create your account',
-        description: 'Sign up to pick a plan and start using Clutched AI.',
+        description: 'Sign up to pick a plan and start using Clutched.',
         onSuccess: () => {
           window.location.assign('/pricing')
         },
@@ -100,7 +100,7 @@ export function DownloadPanel() {
           <StateView
             as="h2"
             state="empty"
-            title="Clutched AI is for Mac"
+            title="Clutched is for Mac"
             description="Open this page on your Mac, or have us email you the link."
           />
           <EmailMe />
@@ -108,7 +108,7 @@ export function DownloadPanel() {
       ) : (
         <>
           <p className="t-micro text-ink-3">Mac detected</p>
-          <h2 className="t-h2 mt-2">Download Clutched AI</h2>
+          <h2 className="t-h2 mt-2">Download Clutched</h2>
           <p className="t-body mx-auto mt-3 max-w-[40ch] text-ink-2">
             v{site.version} · {site.dmgSize} · Universal (Apple Silicon + Intel)
           </p>

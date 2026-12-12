@@ -27,7 +27,7 @@ function shell({ preheader, heading, body, cta, footer }: Shell): string {
 <span style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.page}"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-<tr><td style="padding:0 8px 16px;font-size:20px;font-weight:900;letter-spacing:-0.04em"><img src="${siteUrl()}/brand/logo-128.png" width="36" height="36" alt="" style="vertical-align:middle;margin-right:6px;border:0">Clutched AI</td></tr>
+<tr><td style="padding:0 8px 16px;font-size:20px;font-weight:900;letter-spacing:-0.04em"><img src="${siteUrl()}/brand/logo-128.png" width="36" height="36" alt="" style="vertical-align:middle;margin-right:6px;border:0">Clutched</td></tr>
 <tr><td style="background:${C.card};border-radius:24px;padding:32px;border:1px solid ${C.line}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 <tr><td style="font-size:28px;line-height:1.15;font-weight:900;letter-spacing:-0.03em;padding-bottom:12px">${esc(heading)}</td></tr>
@@ -42,7 +42,7 @@ type Built = { subject: string; html: string; text: string }
 
 export function keyDelivery(args: { planId: PlanId; key: string; expiresAt: string; renews: boolean }): Built {
   const plan = getPlan(args.planId)
-  const subject = 'Your Clutched AI key is ready'
+  const subject = 'Your Clutched key is ready'
   const keyBox = `<div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:22px;font-weight:700;letter-spacing:0.06em;background:${C.page};border-radius:16px;padding:16px 20px;color:${C.ink}">${esc(args.key)}</div>`
   const end = args.renews ? `Renews automatically. Cancel anytime in your account.` : `Access runs until ${esc(date(args.expiresAt))}.`
   const html = shell({
@@ -69,7 +69,7 @@ export function renewalReceipt(args: { planId: PlanId; expiresAt: string; amount
 
 export function expiringSoon(args: { planId: PlanId; expiresAt: string }): Built {
   const plan = getPlan(args.planId)
-  const subject = 'Your Clutched AI pass ends in 24 hours'
+  const subject = 'Your Clutched pass ends in 24 hours'
   const html = shell({
     preheader: 'Renew now so you do not lose a day.',
     heading: 'Your pass ends tomorrow.',
@@ -109,8 +109,8 @@ export function productUpdate(args: { subject: string; message: string }): Built
 
 // SMS. Transactional texts need no opt-out line. Marketing texts always carry one.
 export const smsKey = (planId: PlanId, key: string) =>
-  `Clutched AI: your ${getPlan(planId).name} key is ${key}. Get the app: ${siteUrl().replace(/^https?:\/\//, '')}/download`
-export const smsRenewal = (planId: PlanId) => `Clutched AI: your ${getPlan(planId).name} renewed. Thanks for studying with us.`
+  `Clutched: your ${getPlan(planId).name} key is ${key}. Get the app: ${siteUrl().replace(/^https?:\/\//, '')}/download`
+export const smsRenewal = (planId: PlanId) => `Clutched: your ${getPlan(planId).name} renewed. Thanks for studying with us.`
 export const smsExpiring = (planId: PlanId) =>
-  `Clutched AI: your ${getPlan(planId).name} ends in 24 hours. Renew: ${siteUrl().replace(/^https?:\/\//, '')}/pricing`
-export const smsUpdate = (message: string) => `Clutched AI: ${message} ${STOP_LINE}`
+  `Clutched: your ${getPlan(planId).name} ends in 24 hours. Renew: ${siteUrl().replace(/^https?:\/\//, '')}/pricing`
+export const smsUpdate = (message: string) => `Clutched: ${message} ${STOP_LINE}`

@@ -32,7 +32,7 @@ export function Logo({ variant = 'full', className }: { variant?: 'full' | 'mark
     <span className={cn('inline-flex items-center gap-1', className)}>
       <LogoMark priority className="size-12" />
       {variant === 'full' ? (
-        <span className="font-display text-[30px] font-black leading-none tracking-[-0.06em] text-ink">Clutched AI</span>
+        <span className="font-display text-[30px] font-black leading-none tracking-[-0.06em] text-ink">Clutched</span>
       ) : null}
     </span>
   )
