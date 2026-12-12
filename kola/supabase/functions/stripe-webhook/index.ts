@@ -85,6 +85,17 @@ Deno.serve(async (req) => {
       console.error("Missing metadata in checkout session:", session.id);
       return new Response("Missing metadata", { status: 400 });
     }
+
+    const customerId = typeof session.customer === "string"
+      ? session.customer
+      : session.customer?.id;
+    if (customerId) {
+      await supabase
+        .from("profiles")
+        .update({ stripe_customer_id: customerId })
+        .eq("id", userId);
+    }
+
     return addCredits(userId, packId, session.id, session.amount_total || 0);
   }
 

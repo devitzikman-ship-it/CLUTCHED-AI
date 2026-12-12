@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { ArrowDownToLine, Check, KeyRound, Laptop, LogOut, Mail, Monitor, Phone, User } from 'lucide-react'
+import { ArrowDownToLine, Check, KeyRound, Laptop, LogOut, Mail, Monitor, Phone, RefreshCw, User, Zap } from 'lucide-react'
 import {
   DEMO_KEY,
   MAX_DEVICES,
@@ -19,7 +19,7 @@ import {
   type License,
 } from '@/lib/license'
 import { auth } from '@/lib/auth'
-import { getPlan, included, money, plans, priceFor, type PlanId, type PurchaseMode } from '@/lib/plans'
+import { getPack, getPlan, included, money, packs, plans, priceFor, type PackId, type PlanId, type PurchaseMode } from '@/lib/plans'
 import { maskPhone } from '@/lib/countries'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -353,6 +353,129 @@ function DownloadCta() {
   )
 }
 
+type TopupSettings = { enabled: boolean; pack: PackId; threshold: number; hasPaymentMethod: boolean }
+
+function AutoTopupCard() {
+  const [settings, setSettings] = useState<TopupSettings | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [saved, setSaved] = useState(false)
+
+  useEffect(() => {
+    let alive = true
+    void fetch('/api/auto-topup')
+      .then((r) => r.json())
+      .then((d: TopupSettings) => alive && setSettings(d))
+      .catch(() => {})
+    return () => { alive = false }
+  }, [])
+
+  const save = async (patch: Partial<TopupSettings>) => {
+    if (!settings) return
+    const next = { ...settings, ...patch }
+    setSettings(next)
+    setSaving(true)
+    setError(null)
+    setSaved(false)
+    try {
+      const res = await fetch('/api/auto-topup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled: next.enabled, pack: next.pack, threshold: next.threshold }),
+      })
+      if (!res.ok) throw new Error('Failed to save')
+      setSaved(true)
+      setTimeout(() => setSaved(false), 2000)
+    } catch {
+      setError('Could not save. Try again.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  if (!settings) return <Skeleton className="h-40 rounded-panel" />
+
+  return (
+    <section aria-labelledby="topup-title" className="glass-panel p-6 md:p-8">
+      <div className="flex items-center gap-3">
+        <span className="glass-chip grid size-12 place-items-center rounded-full">
+          <Zap className="size-5 text-accent" aria-hidden />
+        </span>
+        <div>
+          <h2 id="topup-title" className="t-h3">Auto Top-up</h2>
+          <p className="t-body-sm text-ink-2">Never run out mid-exam. We charge your card when credits are low.</p>
+        </div>
+      </div>
+
+      {!settings.hasPaymentMethod ? (
+        <p className="t-body-sm mt-4 text-ink-3">
+          Subscribe to a plan first. Auto top-up uses your saved payment method.
+        </p>
+      ) : (
+        <div className="mt-5 grid gap-4">
+          <label className="flex cursor-pointer items-center gap-3">
+            <input
+              type="checkbox"
+              checked={settings.enabled}
+              onChange={(e) => save({ enabled: e.target.checked })}
+              disabled={saving}
+              className="size-5 accent-[var(--accent)]"
+            />
+            <span className="t-label text-ink">{settings.enabled ? 'Enabled' : 'Disabled'}</span>
+            {saved ? <span className="t-caption text-success">Saved</span> : null}
+          </label>
+
+          {settings.enabled ? (
+            <>
+              <div>
+                <p className="t-caption text-ink-3 mb-1">Top-up pack</p>
+                <div className="flex flex-wrap gap-2">
+                  {packs.map((p) => (
+                    <button
+                      key={p.id}
+                      onClick={() => save({ pack: p.id })}
+                      disabled={saving}
+                      className={cn(
+                        'press rounded-field border px-3 py-1.5 t-body-sm transition-colors',
+                        settings.pack === p.id
+                          ? 'border-accent bg-accent/10 text-accent'
+                          : 'border-glass-border bg-glass-fill text-ink-2 hover:border-accent/50'
+                      )}
+                    >
+                      {p.name} ({p.credits} credits, {money(p.price)})
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="t-caption text-ink-3 mb-1">Charge when credits fall below</p>
+                <div className="flex items-center gap-3">
+                  <input
+                    type="range"
+                    min={5}
+                    max={50}
+                    step={5}
+                    value={settings.threshold}
+                    onChange={(e) => setSettings((s) => s ? { ...s, threshold: Number(e.target.value) } : s)}
+                    onMouseUp={() => save({ threshold: settings.threshold })}
+                    onTouchEnd={() => save({ threshold: settings.threshold })}
+                    disabled={saving}
+                    className="flex-1 accent-[var(--accent)]"
+                  />
+                  <span className="t-label tabular w-12 text-right text-ink">{settings.threshold}</span>
+                </div>
+              </div>
+            </>
+          ) : null}
+
+          {error ? <p role="alert" className="t-caption text-danger">{error}</p> : null}
+        </div>
+      )}
+    </section>
+  )
+}
+
 /** License key, plan, live countdown and devices. Every state is built. */
 export function AccountPanel() {
   const router = useRouter()
@@ -461,6 +584,7 @@ export function AccountPanel() {
           <DownloadCta />
           <DevicesCard />
           <ProfileCard phone={user?.phone} email={user?.email} />
+          <AutoTopupCard />
         </>
       )}
     </div>

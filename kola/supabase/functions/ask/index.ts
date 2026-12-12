@@ -239,6 +239,18 @@ Deno.serve(async (req) => {
         if (logErr) {
           console.error("usage_logs insert failed:", logErr.message);
         }
+
+        // Fire auto top-up if balance dropped below threshold
+        if (typeof newBalance === "number" && newBalance < 15) {
+          const topupUrl = `${SUPABASE_URL}/functions/v1/auto-topup`;
+          fetch(topupUrl, {
+            method: "POST",
+            headers: {
+              Authorization: authHeader,
+              "Content-Type": "application/json",
+            },
+          }).catch((e) => console.error("auto-topup fire failed:", e.message));
+        }
       } catch {
         controller.enqueue(enc.encode(`data: ${JSON.stringify({ error: "Stream error" })}\n\n`));
       } finally {
