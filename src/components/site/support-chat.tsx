@@ -13,7 +13,7 @@ const INITIAL: Message = {
 }
 
 const KNOWLEDGE: Record<string, string> = {
-  install: 'Download the .dmg from your account page, drag Clutched into Applications, then open it and sign in with your license key. It takes under a minute.',
+  install: 'Download the .zip from your account page, unzip it, drag Clutched AI into Applications, then open it and sign in with your license key. It takes under a minute.',
   key: 'Your license key was sent to your phone/email after purchase. You can also find it on your account page. It looks like XXXX-XXXX-XXXX-XXXX.',
   hotkey: 'Press Shift+Space to show/hide the overlay. You can change this in Settings > Hotkey.',
   undetected: "Clutched is completely invisible to proctoring software. Screen capture is excluded, the process is hidden, and there's zero trace. We push updates constantly to stay ahead.",

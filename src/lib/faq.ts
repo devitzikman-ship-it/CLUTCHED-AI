@@ -4,12 +4,12 @@ export const faq: readonly FaqItem[] = [
   {
     id: 'install',
     q: 'How do I install it?',
-    a: 'Download the .dmg and open it. Drag Clutched into Applications. Then launch it from there. It takes under a minute.',
+    a: 'Download the .zip and unzip it. Drag Clutched AI into Applications. Then launch it from there. It takes under a minute.',
   },
   {
     id: 'macs',
     q: 'Which Macs does it run on?',
-    a: 'Any Mac on macOS 13 Ventura or newer. Apple silicon and Intel both work. You need about 300 MB of free space.',
+    a: 'Any Mac on macOS 14 Sonoma or newer. Apple Silicon and Intel both work. You need about 300 MB of free space.',
   },
   {
     id: 'credits',

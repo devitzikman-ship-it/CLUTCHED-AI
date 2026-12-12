@@ -64,7 +64,7 @@ function EmailMe() {
   )
 }
 
-/** OS detection, the .dmg button, and every state around it. */
+/** OS detection, the download button, and every state around it. */
 export function DownloadPanel() {
   const [platform, setPlatform] = useState<Platform>('detecting')
   const { status, openAuth } = useAuth()

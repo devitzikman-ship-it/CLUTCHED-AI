@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 }
 
 const STEPS = [
-  { title: 'Download the installer', text: 'Get the .dmg from the download page. It is about 86 MB.', shot: 'The download page' },
-  { title: 'Open the .dmg', text: 'Double click the file in your Downloads folder.', shot: 'The disk image window' },
-  { title: 'Drag to Applications', text: 'Drag the Clutched icon onto the Applications folder.', shot: 'Dragging the icon' },
+  { title: 'Download the installer', text: 'Get the .zip from the download page. It is about 2.2 MB.', shot: 'The download page' },
+  { title: 'Unzip the file', text: 'Double click the zip in your Downloads folder.', shot: 'The unzipped app' },
+  { title: 'Drag to Applications', text: 'Drag the Clutched AI icon onto the Applications folder.', shot: 'Dragging the icon' },
   { title: 'Open the app', text: 'Open Clutched from Applications. If macOS asks, click Open.', shot: 'The first launch prompt' },
   { title: 'Sign in', text: 'Use the same phone number you used on the site.', shot: 'The sign in screen' },
   { title: 'Paste your key', text: 'Paste the key from your text or email. You are ready.', shot: 'The key field' },
