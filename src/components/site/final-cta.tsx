@@ -19,9 +19,9 @@ export function FinalCta() {
             <Cloud name="b" className="-right-[10%] -bottom-[22%] w-[min(60%,640px)]" drift={95} delay={30} />
             <div className="relative z-10 flex flex-col items-center">
               <h2 id="final-title" className="t-display max-w-[14ch]">
-                Never fail another exam.
+                Stop stressing. Start clutching.
               </h2>
-              <p className="t-lead mt-5 max-w-[34ch] text-ink-2">Download Clutched. Have AI by your side on test day.</p>
+              <p className="t-lead mt-5 max-w-[34ch] text-ink-2">Your classmates are already using it. Don&apos;t be the one studying alone.</p>
               <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <DownloadButton variant="solid" />
                 <Button asChild size="lg" variant="glass">

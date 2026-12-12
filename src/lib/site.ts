@@ -18,10 +18,12 @@ export const nav = {
     { href: '/#features', label: 'Beats every proctor', hint: 'LockDown Browser, Respondus, and more' },
   ],
   resources: [
+    { href: '/auto', label: 'Clutched Auto', hint: 'Chrome extension for homework' },
+    { href: '/compare', label: 'Compare', hint: 'See how we stack up' },
     { href: '/docs/install', label: 'Install guide', hint: 'Ready in a minute' },
     { href: '/changelog', label: 'Changelog', hint: 'What shipped' },
     { href: '/download', label: 'Download', hint: 'Get the Mac app' },
     { href: '/pricing', label: 'Pricing', hint: 'Monthly plans' },
-    { href: '/support', label: 'Support', hint: 'Get help fast' },
+    { href: '/signup', label: 'Sign up', hint: 'Create your account' },
   ],
 } as const

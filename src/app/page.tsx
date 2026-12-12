@@ -16,7 +16,7 @@ export default function HomePage() {
 
       <section aria-labelledby="see-title" className="relative z-10 overflow-x-clip pb-10 pt-6 md:pt-12">
         <div className="wrap">
-          <SectionHead id="see-title" eyebrow="Inside the app" title="Ask anything mid-exam." lead="Type your question or take a screenshot. Proctoring software sees nothing." />
+          <SectionHead id="see-title" eyebrow="Inside the app" title="Your personal cheat code." lead="Type a question, snap a screenshot — get the answer before you even finish panicking." />
         </div>
         <div className="wrap relative mt-14">
           <Cloud name="e" speed={0.04} className="-left-[12%] top-[2%] z-0 w-[min(22vw,320px)] opacity-90" drift={85} />
@@ -33,7 +33,7 @@ export default function HomePage() {
       <FeatureGrid />
       <section id="pricing" aria-labelledby="pricing-title" className="section-y relative">
         <div className="wrap">
-          <SectionHead id="pricing-title" eyebrow="Pricing" title="Subscribe. Ask anything." lead="Pick a plan that fits your semester. Cancel anytime." />
+          <SectionHead id="pricing-title" eyebrow="Pricing" title="Cheaper than failing." lead="One plan, one semester saved. Your GPA will thank you later." />
           <PricingGrid />
         </div>
       </section>
