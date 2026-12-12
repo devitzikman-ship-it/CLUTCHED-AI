@@ -30,8 +30,8 @@ export const Field = React.forwardRef<HTMLInputElement, FieldProps>(function Fie
       </label>
       <div
         className={cn(
-          'glass-field flex min-h-12 items-center gap-2 px-4 focus-within:outline-[3px] focus-within:outline-offset-[3px] focus-within:outline-accent focus-within:outline-solid',
-          error && 'border-danger!',
+          'glass-field flex min-h-12 items-center gap-2 px-4 focus-within:outline-[3px] focus-within:outline-offset-[3px] focus-within:outline-solid',
+          error ? 'border-danger! focus-within:outline-danger/40' : 'focus-within:outline-accent',
           props.disabled && 'opacity-55',
         )}
       >
