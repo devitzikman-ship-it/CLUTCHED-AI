@@ -356,12 +356,12 @@ function DownloadCta() {
 
 function SetupGuide() {
   const steps = [
-    { num: 1, title: 'Download the app', desc: 'Click "Download for Mac" above. The .dmg file is about 25 MB.' },
-    { num: 2, title: 'Install it', desc: 'Open the .dmg and drag the app to Applications. The app runs invisibly — no Dock icon.' },
-    { num: 3, title: 'Open & sign in', desc: 'Launch from Applications. Look for the eye icon in your menu bar. Click it and sign in with your license key.' },
-    { num: 4, title: 'Grant screen recording', desc: 'macOS will ask for Screen Recording permission. This lets the AI read your screen. Go to System Settings → Privacy → Screen Recording and enable it.' },
+    { num: 1, title: 'Download the app', desc: 'Click "Download for Mac" above. You\'ll get a small .dmg file.' },
+    { num: 2, title: 'Install it', desc: 'Open the .dmg and drag Clutched Co to your Applications folder.' },
+    { num: 3, title: 'Open & sign in', desc: 'Launch from Applications. Look for the eye icon in your menu bar and sign in. After first launch the app hides itself for security — it auto-starts every time you log in, so you never need to find the file again.' },
+    { num: 4, title: 'Grant screen recording', desc: 'macOS will ask for Screen Recording permission. Go to System Settings → Privacy → Screen Recording and enable it. This lets the AI read your screen.' },
     { num: 5, title: 'Arm test mode', desc: 'Click the menu bar icon → Toggle Overlay, or use your hotkey. The overlay appears at the top of your screen.' },
-    { num: 6, title: 'Use during your exam', desc: 'The overlay stays on top of everything — including LockDown Browser. Highlight a question, hit your hotkey, and get an instant answer.' },
+    { num: 6, title: 'Use during your exam', desc: 'The overlay stays on top of everything — including LockDown Browser. Highlight a question, hit your hotkey, and get an instant answer. The app is always in your menu bar — just look for the eye icon.' },
   ]
 
   return (

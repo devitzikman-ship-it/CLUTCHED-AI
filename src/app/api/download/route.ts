@@ -7,6 +7,6 @@ export const dynamic = 'force-dynamic'
  * Without it the visitor lands on /download with the error state.
  */
 export function GET(request: Request) {
-  const target = process.env.DMG_URL ?? '/ClutchedAI.zip'
+  const target = process.env.DMG_URL ?? '/ClutchedCo.dmg'
   return NextResponse.redirect(new URL(target, request.url), 302)
 }
