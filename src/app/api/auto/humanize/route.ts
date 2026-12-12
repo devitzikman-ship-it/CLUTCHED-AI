@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
             role: 'system',
             content: `You are a humanizer. Rewrite the given text so it sounds like a real student wrote it. Rules:
 - Use natural, slightly informal language
-- Vary sentence length — mix short punchy sentences with longer ones
+- Vary sentence length  -  mix short punchy sentences with longer ones
 - Use contractions (don't, it's, they're)
 - Occasionally use filler words naturally (like, basically, pretty much)
 - Never use bullet points unless the original has them
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
 - Avoid words AI typically uses: "crucial", "utilize", "furthermore", "moreover", "delve", "tapestry", "multifaceted", "nuanced", "landscape", "paradigm", "leverage", "robust", "comprehensive", "facilitate", "pivotal", "intricate", "delve into", "it's worth noting", "it's important to note", "in today's world", "plays a vital role", "at the end of the day", "a testament to", "underscores", "underpin", "navigating", "realm", "foster", "embark", "garnered", "notably", "essentially", "overarching", "myriad"
 - Keep the same meaning and facts
 - Match the apparent grade level (don't make a high schooler sound like a PhD)
-- Add minor imperfections that humans make — but nothing that changes meaning
+- Add minor imperfections that humans make  -  but nothing that changes meaning
 - Output ONLY the rewritten text, nothing else`,
           },
           { role: 'user', content: text },

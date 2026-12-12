@@ -3,7 +3,7 @@ import { PageHero } from '@/components/site/page-hero'
 import { SignupForm } from '@/components/site/signup-form'
 
 export const metadata: Metadata = {
-  title: 'Sign Up — Start Crushing School',
+  title: 'Sign Up  -  Start Crushing School',
   description: 'Create your Clutched account in 10 seconds. Get instant access to the AI exam overlay and homework automation extension.',
 }
 

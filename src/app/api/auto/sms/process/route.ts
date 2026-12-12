@@ -73,13 +73,15 @@ export async function POST(req: NextRequest) {
 
           if (sent) {
             // Log it
-            await supabase.from('sms_log').insert({
-              user_id: msg.user_id,
-              direction: 'inbound',
-              content: msg.content,
-              response,
-              provider: SMS_PROVIDER,
-            }).catch(() => {})
+            try {
+              await supabase.from('sms_log').insert({
+                user_id: msg.user_id,
+                direction: 'inbound',
+                content: msg.content,
+                response,
+                provider: SMS_PROVIDER,
+              })
+            } catch { /* log failure non-critical */ }
 
             // Mark done
             await supabase
@@ -91,14 +93,14 @@ export async function POST(req: NextRequest) {
           } else {
             throw new Error('SMS send failed')
           }
-        } catch (e: any) {
+        } catch (e: unknown) {
           // Mark failed with retry
           await supabase
             .from('sms_queue')
             .update({
               status: (msg.retry_count || 0) >= 3 ? 'failed' : 'pending',
               retry_count: (msg.retry_count || 0) + 1,
-              last_error: e.message,
+              last_error: e instanceof Error ? e.message : "Unknown error",
             })
             .eq('id', msg.id)
 
@@ -121,7 +123,7 @@ export async function POST(req: NextRequest) {
   })
 }
 
-async function processMessageContent(message: string, user: any): Promise<string> {
+async function processMessageContent(message: string, user: Record<string, unknown>): Promise<string> {
   const lower = message.toLowerCase()
 
   if (lower.includes('do my') || lower.includes('finish my') || lower.includes('complete my')) {

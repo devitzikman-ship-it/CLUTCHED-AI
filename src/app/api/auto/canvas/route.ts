@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { decrypt } from '@/lib/crypto'
 
+interface CanvasCourse { id: string; name: string; course_code: string }
+interface CanvasAssignment { id: string; due_at: string; points_possible: number; html_url: string }
+interface CanvasEvent { assignment: CanvasAssignment; title: string; context_name: string }
+interface DueItem { due: string }
+
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.SUPABASE_SERVICE_ROLE_KEY!
@@ -54,7 +59,7 @@ async function getCourses(domain: string, token: string) {
     if (!res.ok) return NextResponse.json({ error: 'Canvas API error' }, { status: res.status })
     const courses = await res.json()
     return NextResponse.json({
-      courses: courses.map((c: any) => ({
+      courses: courses.map((c: CanvasCourse) => ({
         id: c.id,
         name: c.name,
         code: c.course_code,
@@ -78,8 +83,8 @@ async function getUpcomingAssignments(domain: string, token: string) {
 
     const events = await res.json()
     const assignments = events
-      .filter((e: any) => e.assignment)
-      .map((e: any) => ({
+      .filter((e: CanvasEvent) => e.assignment)
+      .map((e: CanvasEvent) => ({
         id: e.assignment.id,
         title: e.title,
         course: e.context_name,
@@ -87,7 +92,7 @@ async function getUpcomingAssignments(domain: string, token: string) {
         points: e.assignment.points_possible,
         url: e.assignment.html_url,
       }))
-      .sort((a: any, b: any) => new Date(a.due).getTime() - new Date(b.due).getTime())
+      .sort((a: DueItem, b: DueItem) => new Date(a.due).getTime() - new Date(b.due).getTime())
 
     return NextResponse.json({ assignments })
   } catch {

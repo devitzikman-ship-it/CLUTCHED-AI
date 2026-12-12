@@ -13,16 +13,16 @@ const GREETINGS = [
 ]
 
 const KNOWLEDGE: Record<string, string> = {
-  install: "ez — download the .zip from your account, unzip, drag into Applications, sign in. literally takes 30 seconds. you got this 🫡",
-  key: "your license key was sent to your phone/email after you bought. check your account page too — it's that XXXX-XXXX-XXXX-XXXX looking thing",
+  install: "ez  -  download the .zip from your account, unzip, drag into Applications, sign in. literally takes 30 seconds. you got this 🫡",
+  key: "your license key was sent to your phone/email after you bought. check your account page too  -  it's that XXXX-XXXX-XXXX-XXXX looking thing",
   hotkey: "shift+space shows/hides the overlay. you can change it in Settings > Hotkey if that doesn't vibe with you",
   undetected: "completely invisible bestie. screen capture excluded, process hidden, zero trace. we stay ahead of every proctor update. your secret's safe 🤫",
   lockdown: "lockdown browser? respondus? examity? proctoru? yea we work above all of them. they literally cannot see us lol",
-  credits: "our API usage is super light — fast mode = 1 credit, smart mode = 3. most students get through entire exams on a single pack. you're chilling 😌",
+  credits: "our API usage is super light  -  fast mode = 1 credit, smart mode = 3. most students get through entire exams on a single pack. you're chilling 😌",
   cancel: "account > manage billing > cancel. your credits stay active til they run out tho. no hard feelings we'll be here when finals hit 😂",
   screenshot: "cmd+shift+s or hit the camera button. snap your question, ai reads it, boom answer. faster than your classmate googling it",
   models: "we run gpt-4o, gemini, and claude. the best model gets picked automatically for each question. triple threat 🧠",
-  auto: "clutched auto is the chrome extension — it auto-answers quizzes, assignments, entire courses. installs in 2 clicks. your homework does itself fr fr",
+  auto: "clutched auto is the chrome extension  -  it auto-answers quizzes, assignments, entire courses. installs in 2 clicks. your homework does itself fr fr",
   sms: "text our number and tell us to do your work. we log in, do it, text you 'done'. even works while your laptop's closed. we're built different 😤",
 }
 
@@ -32,15 +32,15 @@ function findAnswer(input: string): string {
     if (lower.includes(key)) return answer
   }
   if (/pric|cost|how much|plan/.test(lower)) return "day pass is $4.99 (50 credits), weekly is $14.99 (200 credits), monthly is $29.99 (600 credits + best value). cheaper than a redbull habit and way more useful 💀"
-  if (/refund|money back/.test(lower)) return "dm us about refunds — we handle them case by case. type 'talk to a human' and i'll grab someone from the team real quick"
+  if (/refund|money back/.test(lower)) return "dm us about refunds  -  we handle them case by case. type 'talk to a human' and i'll grab someone from the team real quick"
   if (/human|agent|person|real|support|help me/.test(lower)) return "bet, let me grab a human for you. they'll slide in shortly. anything else while we wait? 🫡"
   if (/mac|device|computer/.test(lower)) return "you can run it on up to 3 macs with one license. manage your devices from the account page"
-  if (/update|version/.test(lower)) return "we auto-update constantly to stay ahead of proctor updates. you don't gotta do anything — just keep vibing"
+  if (/update|version/.test(lower)) return "we auto-update constantly to stay ahead of proctor updates. you don't gotta do anything  -  just keep vibing"
   if (/not work|broken|error|bug|issue|problem/.test(lower)) return "ok let's fix this real quick: 1) macos 14+? 2) restart the app 3) check wifi 4) re-enter your key. still broken? type 'talk to a human' and we'll sort it out 🛠️"
   if (/hi|hey|hello|sup|yo|what's up/.test(lower)) return "yooo what's good!! how can i help you crush it today? 😎"
   if (/thanks|thank|thx|ty/.test(lower)) return "you're welcome fam!! now go get that A 🎓✨"
   if (/exam|test|final/.test(lower)) return "exams are literally what we were built for. download the mac app, fire it up during your test, and ask anything. proctors can't see us. you're golden 🥇"
-  if (/homework|assignment|coursework/.test(lower)) return "get the clutched auto chrome extension — it auto-detects and answers everything on canvas, edgenuity, blackboard, you name it. homework speedrun any% 🏃‍♂️💨"
+  if (/homework|assignment|coursework/.test(lower)) return "get the clutched auto chrome extension  -  it auto-detects and answers everything on canvas, edgenuity, blackboard, you name it. homework speedrun any% 🏃‍♂️💨"
   return "hmm not sure about that one tbh 🤔 try rephrasing or type 'talk to a human' and i'll get you someone who knows everything"
 }
 
@@ -71,7 +71,7 @@ export function SupportChat() {
       setTyping(true)
       const delay = 500 + Math.random() * 500
       const timer = setTimeout(() => {
-        const greeting = GREETINGS[Math.floor(Math.random() * GREETINGS.length)]
+        const greeting = GREETINGS[Math.floor(Math.random() * GREETINGS.length)] ?? GREETINGS[0] ?? ''
         setMessages([{ role: 'assistant', text: greeting }])
         setTyping(false)
       }, delay)
@@ -140,7 +140,7 @@ export function SupportChat() {
         <div className="flex items-center gap-2.5">
           <div className="relative">
             <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-brand-violet to-brand-cyan">
-              <Sparkles className="size-4 text-white" />
+              <Sparkles className="size-4 text-on-accent" />
             </span>
             <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-[var(--c-page)] bg-green-400" />
           </div>
@@ -168,8 +168,8 @@ export function SupportChat() {
                 : 'bg-gradient-to-br from-brand-violet to-brand-pink',
             )}>
               {m.role === 'user'
-                ? <User className="size-3.5 text-white" />
-                : <Sparkles className="size-3.5 text-white" />}
+                ? <User className="size-3.5 text-on-accent" />
+                : <Sparkles className="size-3.5 text-on-accent" />}
             </span>
             <p className={cn(
               't-body-sm max-w-[80%] rounded-2xl px-3.5 py-2.5',
@@ -184,7 +184,7 @@ export function SupportChat() {
         {typing ? (
           <div className="flex gap-2" style={{ animation: 'msg-in 250ms cubic-bezier(0.2, 0.8, 0.2, 1)' }}>
             <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-violet to-brand-pink">
-              <Sparkles className="size-3.5 text-white" />
+              <Sparkles className="size-3.5 text-on-accent" />
             </span>
             <p className="t-body-sm rounded-2xl rounded-tl-sm bg-glass-fill px-3.5 py-2.5 text-ink-3">
               typing{dots}
@@ -206,7 +206,7 @@ export function SupportChat() {
         <button
           type="submit"
           disabled={!input.trim() || typing}
-          className="press grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-r from-brand-violet to-brand-cyan text-white shadow-lg disabled:opacity-40 transition-transform hover:scale-105 active:scale-95"
+          className="press grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-r from-brand-violet to-brand-cyan text-on-accent shadow-lg disabled:opacity-40 transition-transform hover:scale-105 active:scale-95"
           aria-label="Send"
         >
           <ArrowUp className="size-4" strokeWidth={2.6} />

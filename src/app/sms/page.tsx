@@ -7,28 +7,28 @@ import { Badge } from '@/components/ui/badge'
 import { Reveal } from '@/components/site/reveal'
 
 export const metadata: Metadata = {
-  title: 'Text Us Your Homework — Clutched SMS Bot',
+  title: 'Text Us Your Homework  -  Clutched SMS Bot',
   description: 'Text our number, tell us what to do, and go to sleep. Wake up to a "done ✅" text. 24/7 AI homework assistant via SMS. No app needed.',
   openGraph: {
-    title: 'Clutched SMS — Text Us Your Homework',
+    title: 'Clutched SMS  -  Text Us Your Homework',
     description: 'Text our number and go to sleep. Wake up to "done ✅". 24/7 AI homework bot.',
   },
 }
 
 const FEATURES = [
-  { icon: '📱', title: 'Just Text Us', desc: 'No app download needed. Text our number from any phone. "Do my calc homework" — that\'s it. We handle the rest.' },
+  { icon: '📱', title: 'Just Text Us', desc: 'No app download needed. Text our number from any phone. "Do my calc homework"  -  that\'s it. We handle the rest.' },
   { icon: '🔥', title: 'Actually Does It', desc: 'We log into your account, navigate your course, complete assignments, and submit them. You get a "done ✅" text.' },
   { icon: '⏰', title: '24/7 Availability', desc: '3 AM panic about a deadline? Text us. Sunday night homework crisis? Text us. We never sleep.' },
   { icon: '🧠', title: 'AI-Powered Answers', desc: 'GPT-4o generates humanized answers. Brain cache serves instant answers for common questions. Undetectable.' },
-  { icon: '📧', title: 'Email Your Teachers', desc: '"Email my professor saying I\'m sick" — we draft it, show you, and send it on your YES. That easy.' },
-  { icon: '📋', title: 'Deadline Alerts', desc: 'We monitor your Canvas/Blackboard and text you when stuff is due. "Calc hw due in 3 hours — want me to do it?"' },
+  { icon: '📧', title: 'Email Your Teachers', desc: '"Email my professor saying I\'m sick"  -  we draft it, show you, and send it on your YES. That easy.' },
+  { icon: '📋', title: 'Deadline Alerts', desc: 'We monitor your Canvas/Blackboard and text you when stuff is due. "Calc hw due in 3 hours  -  want me to do it?"' },
   { icon: '🎯', title: 'Priority Queue', desc: 'Say "urgent" or "exam" and your message gets processed first. We know what matters when it matters.' },
   { icon: '💰', title: 'Dirt Cheap', desc: 'Included in every Clutched plan. No extra charge for texting. Unlimited messages, unlimited assignments.' },
 ]
 
 const CONVO = [
   { from: 'student', text: 'do my bio homework on canvas', time: '11:47 PM' },
-  { from: 'clutch', text: 'On it 🔥 Logging in now. I\'ll text you when it\'s done — go do literally anything else.', time: '11:47 PM' },
+  { from: 'clutch', text: 'On it 🔥 Logging in now. I\'ll text you when it\'s done  -  go do literally anything else.', time: '11:47 PM' },
   { from: 'clutch', text: 'Done ✅ 12 questions, all submitted. Got a 94% vibe on the answers. Want me to email your teacher about the late submission?', time: '12:03 AM' },
   { from: 'student', text: 'nah we good thanks', time: '12:04 AM' },
   { from: 'clutch', text: 'You\'re welcome fam! Now go sleep 😴', time: '12:04 AM' },
@@ -68,7 +68,7 @@ export default function SmsPage() {
         <div className="wrap flex justify-center">
           <div className="glass-panel w-full max-w-[400px] p-5">
             <div className="mb-4 flex items-center gap-2 border-b border-divider pb-3">
-              <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-brand-violet to-brand-cyan text-xs font-bold text-white">C</span>
+              <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-brand-violet to-brand-cyan text-xs font-bold text-on-accent">C</span>
               <div>
                 <p className="t-label text-ink">Clutched</p>
                 <p className="text-[11px] text-ink-3">iMessage</p>
@@ -97,14 +97,14 @@ export default function SmsPage() {
         <div className="wrap">
           <div className="text-center">
             <Badge tone="glass" className="mb-5">Features</Badge>
-            <h2 className="t-h1 mx-auto max-w-[20ch]">Your homework assistant lives in your texts.</h2>
+            <h2 className="t-h1 mx-auto max-w-[20ch]">Homework help via text.</h2>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map((f, i) => (
               <Reveal key={f.title} index={i}>
                 <div className="glass-card flex h-full flex-col gap-3 p-6">
                   <span className="text-2xl">{f.icon}</span>
-                  <h3 className="t-h4 text-ink">{f.title}</h3>
+                  <h3 className="t-h3 text-ink">{f.title}</h3>
                   <p className="t-body-sm text-ink-3">{f.desc}</p>
                 </div>
               </Reveal>
@@ -136,7 +136,7 @@ export default function SmsPage() {
           <div className="glass-panel mx-auto max-w-[720px] p-8 text-center md:p-12">
             <h2 className="t-h2 text-ink">Built for scale.</h2>
             <p className="t-body mt-4 text-ink-2">
-              Our SMS system handles 20,000+ concurrent users. Messages hit an async queue with priority routing —
+              Our SMS system handles 20,000+ concurrent users. Messages hit an async queue with priority routing  - 
               urgent texts (exams, deadlines) get processed first. Automatic retries, rate limiting per phone,
               dual-provider redundancy (SendBlue + Twilio fallback). Every message goes through the brain cache first
               so common questions get answered for free.

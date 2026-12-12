@@ -358,10 +358,10 @@ function SetupGuide() {
   const steps = [
     { num: 1, title: 'Download the app', desc: 'Click "Download for Mac" above. You\'ll get a small .dmg file.' },
     { num: 2, title: 'Install it', desc: 'Open the .dmg and drag Clutched Co to your Applications folder.' },
-    { num: 3, title: 'Open & sign in', desc: 'Launch from Applications. Look for the eye icon in your menu bar and sign in. After first launch the app hides itself for security — it auto-starts every time you log in, so you never need to find the file again.' },
+    { num: 3, title: 'Open & sign in', desc: 'Launch from Applications. Look for the eye icon in your menu bar and sign in. After first launch the app hides itself for security  -  it auto-starts every time you log in, so you never need to find the file again.' },
     { num: 4, title: 'Grant screen recording', desc: 'macOS will ask for Screen Recording permission. Go to System Settings → Privacy → Screen Recording and enable it. This lets the AI read your screen.' },
     { num: 5, title: 'Arm test mode', desc: 'Click the menu bar icon → Toggle Overlay, or use your hotkey. The overlay appears at the top of your screen.' },
-    { num: 6, title: 'Use during your exam', desc: 'The overlay stays on top of everything — including LockDown Browser. Highlight a question, hit your hotkey, and get an instant answer. The app is always in your menu bar — just look for the eye icon.' },
+    { num: 6, title: 'Use during your exam', desc: 'The overlay stays on top of everything  -  including LockDown Browser. Highlight a question, hit your hotkey, and get an instant answer. The app is always in your menu bar  -  just look for the eye icon.' },
   ]
 
   return (
@@ -488,10 +488,10 @@ function ClassContextCard() {
 
           {adding ? (
             <div className="rounded-card border border-accent/30 bg-glass-fill-strong p-4 grid gap-3">
-              <Field label="Class name" name="class-name" placeholder="e.g. BIO 201 — Genetics" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
+              <Field label="Class name" name="class-name" placeholder="e.g. BIO 201  -  Genetics" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
               <Field label="Professor (optional)" name="professor" placeholder="e.g. Dr. Smith" value={form.professor} onChange={(e) => setForm((f) => ({ ...f, professor: e.target.value }))} />
               <div>
-                <label htmlFor="class-details" className="t-caption text-ink-3 mb-1 block">Details — topics, textbook, anything helpful</label>
+                <label htmlFor="class-details" className="t-caption text-ink-3 mb-1 block">Details  -  topics, textbook, anything helpful</label>
                 <textarea
                   id="class-details"
                   rows={3}

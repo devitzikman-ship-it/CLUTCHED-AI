@@ -23,7 +23,7 @@ const DATA: Record<string, Competitor> = {
     tagline: 'They got caught. We didn\'t.',
     lead: 'MonsterBrowser was a proctoring bypass browser that got shut down. Here\'s why Clutched is still standing.',
     status: 'Shut Down',
-    story: 'MonsterBrowser tried to be an alternative browser that bypassed proctoring software. The problem? Running a whole separate browser is obvious. It got flagged, reported, and shut down. Clutched takes a completely different approach — an invisible overlay that works ABOVE your existing browser. No separate app to detect, no suspicious processes, no trace.',
+    story: 'MonsterBrowser tried to be an alternative browser that bypassed proctoring software. The problem? Running a whole separate browser is obvious. It got flagged, reported, and shut down. Clutched takes a completely different approach  -  an invisible overlay that works ABOVE your existing browser. No separate app to detect, no suspicious processes, no trace.',
     features: [
       { name: 'Works during proctored exams', clutched: 'yes', them: 'no' },
       { name: 'Invisible to screen capture', clutched: 'yes', them: 'no' },
@@ -36,7 +36,7 @@ const DATA: Record<string, Competitor> = {
     ],
     whySwitch: [
       'MonsterBrowser is literally gone. You can\'t use it.',
-      'It was a browser replacement — way too obvious and easy to detect.',
+      'It was a browser replacement  -  way too obvious and easy to detect.',
       'Clutched is an invisible overlay, not a separate app.',
       'We update constantly to stay ahead of every proctor.',
       'Plus we have AI answers, homework automation, and an SMS bot. MonsterBrowser had none of that.',
@@ -47,7 +47,7 @@ const DATA: Record<string, Competitor> = {
     tagline: 'One platform vs. every platform.',
     lead: 'EdgePro only works on Edgenuity. Clutched Auto works on Canvas, Blackboard, Google Classroom, and literally everything else.',
     status: 'Limited',
-    story: 'EdgePro (edgypro.net) carved out a niche doing Edgenuity auto-answers. And honestly? They do Edgenuity decently. But that\'s ALL they do. If your school uses Canvas, Blackboard, Schoology, or any other LMS — you\'re out of luck. Clutched Auto works on every platform with a universal detector. Plus our answers go through a humanizer so they\'re undetectable by AI checkers.',
+    story: 'EdgePro (edgypro.net) carved out a niche doing Edgenuity auto-answers. And honestly? They do Edgenuity decently. But that\'s ALL they do. If your school uses Canvas, Blackboard, Schoology, or any other LMS  -  you\'re out of luck. Clutched Auto works on every platform with a universal detector. Plus our answers go through a humanizer so they\'re undetectable by AI checkers.',
     features: [
       { name: 'Works on Edgenuity', clutched: 'yes', them: 'yes' },
       { name: 'Works on Canvas', clutched: 'yes', them: 'no' },
@@ -63,7 +63,7 @@ const DATA: Record<string, Competitor> = {
     whySwitch: [
       'EdgePro is Edgenuity-only. If your school switches platforms, you\'re done.',
       'Clutched Auto works on 15+ platforms and any generic LMS.',
-      'Our humanizer makes answers undetectable — EdgePro doesn\'t have one.',
+      'Our humanizer makes answers undetectable  -  EdgePro doesn\'t have one.',
       'We have an SMS bot, deadline alerts, encrypted vault, and email integration.',
       'Plus Clutched has the Mac overlay for proctored exams. EdgePro can\'t touch that.',
     ],
@@ -73,7 +73,7 @@ const DATA: Record<string, Competitor> = {
     tagline: 'Manual searching? In 2026?',
     lead: 'Brainly makes you search for answers one by one. Clutched does everything automatically while you watch Netflix.',
     status: 'Manual',
-    story: 'Brainly is basically Yahoo Answers for homework. You type a question, maybe someone answered it before, maybe not. It\'s slow, unreliable, and you still have to do all the work of finding and copying answers. Clutched Auto detects questions on your screen and answers them instantly — no searching, no copying, no effort.',
+    story: 'Brainly is basically Yahoo Answers for homework. You type a question, maybe someone answered it before, maybe not. It\'s slow, unreliable, and you still have to do all the work of finding and copying answers. Clutched Auto detects questions on your screen and answers them instantly  -  no searching, no copying, no effort.',
     features: [
       { name: 'Instant AI answers', clutched: 'yes', them: 'partial' },
       { name: 'Auto-detects questions', clutched: 'yes', them: 'no' },
@@ -86,7 +86,7 @@ const DATA: Record<string, Competitor> = {
     ],
     whySwitch: [
       'Brainly requires you to manually search for every single question.',
-      'Answers are crowd-sourced — sometimes wrong, sometimes outdated.',
+      'Answers are crowd-sourced  -  sometimes wrong, sometimes outdated.',
       'Clutched auto-detects questions and answers them with GPT-4o. No searching.',
       'Our humanizer rewrites everything so it doesn\'t get flagged.',
       'Brainly can\'t help during proctored exams. Clutched can.',
@@ -97,7 +97,7 @@ const DATA: Record<string, Competitor> = {
     tagline: 'Your professor already checks Chegg.',
     lead: 'Chegg answers get flagged constantly. Professors literally have Chegg accounts to catch students. Clutched humanizes everything.',
     status: 'Detectable',
-    story: 'Here\'s the thing about Chegg: your professor probably has an account. They search the same questions and find the exact answers students submitted. Chegg even cooperated with universities to hand over user data. Clutched is different — every answer goes through our humanizer, making it unique and undetectable. No copy-paste, no matching answers, no getting caught.',
+    story: 'Here\'s the thing about Chegg: your professor probably has an account. They search the same questions and find the exact answers students submitted. Chegg even cooperated with universities to hand over user data. Clutched is different  -  every answer goes through our humanizer, making it unique and undetectable. No copy-paste, no matching answers, no getting caught.',
     features: [
       { name: 'AI-generated answers', clutched: 'yes', them: 'partial' },
       { name: 'Answers are unique/humanized', clutched: 'yes', them: 'no' },
@@ -111,7 +111,7 @@ const DATA: Record<string, Competitor> = {
     whySwitch: [
       'Professors literally check Chegg to catch cheaters. It\'s the first place they look.',
       'Chegg has handed student data to universities before.',
-      'Every Clutched answer is unique — humanized, never copy-pasted from a database.',
+      'Every Clutched answer is unique  -  humanized, never copy-pasted from a database.',
       'We don\'t store any data that could identify you or link you to answers.',
       'Plus Clutched works during proctored exams. Chegg is just a website.',
     ],
@@ -134,7 +134,7 @@ const DATA: Record<string, Competitor> = {
     ],
     whySwitch: [
       'Course Hero is $40/month. Clutched monthly is $29.99 and does 10x more.',
-      'Their answers are from uploaded docs — professors can find the same ones.',
+      'Their answers are from uploaded docs  -  professors can find the same ones.',
       'Clutched generates unique AI answers every time. Nothing to match against.',
       'We auto-complete entire assignments. Course Hero makes you do it manually.',
       'Plus we have exam support, SMS bot, deadline alerts, and email automation.',
@@ -146,11 +146,12 @@ export function generateStaticParams() {
   return Object.keys(DATA).map(slug => ({ slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const comp = DATA[params.slug]
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const comp = DATA[slug]
   if (!comp) return {}
   return {
-    title: `Clutched vs ${comp.name} — ${comp.tagline}`,
+    title: `Clutched vs ${comp.name}  -  ${comp.tagline}`,
     description: comp.lead,
     openGraph: { title: `Clutched vs ${comp.name}`, description: comp.lead },
   }
@@ -162,8 +163,9 @@ function FeatureIcon({ status }: { status: 'yes' | 'no' | 'partial' }) {
   return <Minus className="size-5 text-warn" strokeWidth={3} />
 }
 
-export default function ComparisonPage({ params }: { params: { slug: string } }) {
-  const comp = DATA[params.slug]
+export default async function ComparisonPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const comp = DATA[slug]
   if (!comp) notFound()
 
   return (
@@ -212,7 +214,7 @@ export default function ComparisonPage({ params }: { params: { slug: string } })
           <div className="flex flex-col gap-3">
             {comp.whySwitch.map((reason, i) => (
               <div key={i} className="glass-card flex gap-3 p-4">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-violet to-brand-cyan text-xs font-bold text-white">{i + 1}</span>
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-violet to-brand-cyan text-xs font-bold text-on-accent">{i + 1}</span>
                 <p className="t-body text-ink-2">{reason}</p>
               </div>
             ))}

@@ -23,8 +23,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'jobs array required' }, { status: 400 })
     }
 
-    const results: any[] = []
-    const errors: any[] = []
+    const results: { extracted?: number; stored?: number; [k: string]: unknown }[] = []
+    const errors: { index?: number; status: string; error: string }[] = []
 
     for (let i = 0; i < jobs.length; i += concurrency) {
       const batch = jobs.slice(i, i + concurrency)
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
       const promises = batch.map(async (job, idx) => {
         try {
           let action: string
-          const body: any = { subject: job.subject, course_id: job.course_id }
+          const body: Record<string, unknown> = { subject: job.subject, course_id: job.course_id }
 
           if (job.type === 'video') {
             action = 'scan_video'
@@ -61,8 +61,8 @@ export async function POST(req: NextRequest) {
           } else {
             return { index: i + idx, status: 'error', error: data.error }
           }
-        } catch (e: any) {
-          return { index: i + idx, status: 'error', error: e.message }
+        } catch (e: unknown) {
+          return { index: i + idx, status: 'error', error: e instanceof Error ? e.message : "Unknown error" }
         }
       })
 
@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
       results,
       errors: errors.length > 0 ? errors : undefined,
     })
-  } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 })
+  } catch (e: unknown) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : "Unknown error" }, { status: 500 })
   }
 }

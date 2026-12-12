@@ -40,7 +40,7 @@ async function draftEmail(intent: string, context?: string): Promise<{ subject: 
 The student's intent: "${intent}"
 ${context ? `Additional context: ${context}` : ''}
 
-Write like a real college student — casual but respectful. Use contractions. Keep it short (2-4 sentences max). No fancy words, no "I hope this email finds you well" nonsense.
+Write like a real college student  -  casual but respectful. Use contractions. Keep it short (2-4 sentences max). No fancy words, no "I hope this email finds you well" nonsense.
 
 Respond in JSON: {"subject": "...", "body": "..."}`
 

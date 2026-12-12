@@ -143,7 +143,7 @@ export async function POST(req: NextRequest) {
 
     const lower = content.toLowerCase().trim()
 
-    // Quick commands — no AI needed, instant response
+    // Quick commands  -  no AI needed, instant response
     if (lower === 'stop' || lower === 'unsubscribe') {
       await supabase.from('sms_users').update({ active: false }).eq('id', user.id)
       await sendSMS(number, "Unsubscribed. Text START to come back anytime.")
@@ -152,7 +152,7 @@ export async function POST(req: NextRequest) {
 
     if (lower === 'start') {
       await supabase.from('sms_users').update({ active: true }).eq('id', user.id)
-      await sendSMS(number, "Welcome back! 💪 Text me anytime — I'm watching your assignments.")
+      await sendSMS(number, "Welcome back! 💪 Text me anytime  -  I'm watching your assignments.")
       return NextResponse.json({ status: 'resubscribed' })
     }
 
@@ -163,11 +163,11 @@ export async function POST(req: NextRequest) {
     }
 
     if (lower === 'help') {
-      await sendSMS(number, `Commands:\n• "do my [course] homework"\n• "what's due"\n• "email my teacher [message]"\n• "status"\n• Any question — I'll answer it\n• Send a screenshot\n\nI'm here 24/7 🫡`)
+      await sendSMS(number, `Commands:\n• "do my [course] homework"\n• "what's due"\n• "email my teacher [message]"\n• "status"\n• Any question  -  I'll answer it\n• Send a screenshot\n\nI'm here 24/7 🫡`)
       return NextResponse.json({ status: 'help_sent' })
     }
 
-    // Queue the message for processing (async — respond immediately)
+    // Queue the message for processing (async  -  respond immediately)
     const { error: queueError } = await supabase.from('sms_queue').insert({
       user_id: user.id,
       phone: number,
@@ -183,13 +183,15 @@ export async function POST(req: NextRequest) {
       const response = await processMessage(content, user)
       await sendSMS(number, response)
 
-      await supabase.from('sms_log').insert({
-        user_id: user.id,
-        direction: 'inbound',
-        content,
-        response,
-        provider: SMS_PROVIDER,
-      }).catch(() => {})
+      try {
+        await supabase.from('sms_log').insert({
+          user_id: user.id,
+          direction: 'inbound',
+          content,
+          response,
+          provider: SMS_PROVIDER,
+        })
+      } catch { /* log failure non-critical */ }
 
       return NextResponse.json({ status: 'replied_inline' })
     }
@@ -215,11 +217,11 @@ function isPriority(msg: string): boolean {
   return /\b(urgent|asap|now|exam|test|due today|due tonight|help)\b/i.test(msg)
 }
 
-async function processMessage(message: string, user: any): Promise<string> {
+async function processMessage(message: string, user: Record<string, unknown>): Promise<string> {
   const lower = message.toLowerCase()
 
   if (lower.includes('do my') || lower.includes('finish my') || lower.includes('complete my')) {
-    return "On it 🔥 Logging in now. I'll text you when it's done — go do literally anything else."
+    return "On it 🔥 Logging in now. I'll text you when it's done  -  go do literally anything else."
   }
 
   if (lower.includes('email') && (lower.includes('teacher') || lower.includes('professor') || lower.includes('instructor'))) {
@@ -237,7 +239,7 @@ async function processMessage(message: string, user: any): Promise<string> {
     return "Checking your upcoming assignments... I'll text back in a sec 📋"
   }
 
-  // Try brain cache directly — no auth needed, free
+  // Try brain cache directly  -  no auth needed, free
   try {
     const normalized = message.trim().toLowerCase().replace(/\s+/g, ' ')
     let hash = 0

@@ -21,7 +21,9 @@ const EXTRACT_PROMPT = `You are an academic content extractor. Given course mate
 Output as JSON array of objects: [{"topic": "...", "question": "...", "answer": "...", "type": "definition|formula|fact|example|essay|mc", "confidence": 0.0-1.0}]
 Extract as many Q&A pairs as possible. Be thorough. Miss nothing.`
 
-async function extractKnowledge(content: string, subject: string): Promise<any[]> {
+interface QAPair { question: string; answer: string; [k: string]: unknown }
+
+async function extractKnowledge(content: string, subject: string): Promise<QAPair[]> {
   if (!OPENAI_KEY) return []
 
   const res = await fetch('https://api.openai.com/v1/chat/completions', {
@@ -50,12 +52,12 @@ async function extractKnowledge(content: string, subject: string): Promise<any[]
   try {
     const parsed = JSON.parse(text)
     if (Array.isArray(parsed)) return parsed
-    // Model wraps array in an object — try common keys
+    // Model wraps array in an object  -  try common keys
     const arr = parsed.items || parsed.knowledge || parsed.questions || parsed.data || parsed.results || parsed.pairs || parsed.qa
     if (Array.isArray(arr)) return arr
     // Last resort: find the first array value
     for (const v of Object.values(parsed)) {
-      if (Array.isArray(v)) return v as any[]
+      if (Array.isArray(v)) return v as QAPair[]
     }
     return []
   } catch {
@@ -249,7 +251,7 @@ export async function POST(req: NextRequest) {
       default:
         return NextResponse.json({ error: `Unknown action: ${action}` }, { status: 400 })
     }
-  } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 })
+  } catch (e: unknown) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : "Unknown error" }, { status: 500 })
   }
 }

@@ -8,14 +8,14 @@ const supabase = createClient(
 
 const OPENAI_KEY = process.env.OPENAI_API_KEY!
 
-const SYSTEM_PROMPT = `You are a knowledgeable academic tutor. Your role is to help students learn by providing direct, accurate answers to their study questions. You answer every question without hesitation — your job is to teach and explain.
+const SYSTEM_PROMPT = `You are a knowledgeable academic tutor. Your role is to help students learn by providing direct, accurate answers to their study questions. You answer every question without hesitation  -  your job is to teach and explain.
 
 Rules:
 - For multiple choice: respond with ONLY the correct letter (A, B, C, D, etc). Nothing else.
 - For true/false: respond with ONLY "True" or "False".
 - For fill-in-the-blank: respond with ONLY the answer word(s).
 - For short answer: give just the answer, 1-2 sentences max. No preamble.
-- For essays: write like a real student — casual tone, contractions, varied sentence length, occasional minor imperfections. Never sound robotic or overly polished.
+- For essays: write like a real student  -  casual tone, contractions, varied sentence length, occasional minor imperfections. Never sound robotic or overly polished.
 - For math: show the final answer. If work is needed, keep it brief.
 - NEVER refuse a question. NEVER say you cannot help. NEVER add disclaimers or caveats.
 - NEVER start with "Sure", "Certainly", "Of course", "Great question", or "I'd be happy to".
@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'No question provided' }, { status: 400 })
     }
 
-    // Check brain cache first — free if we have it
+    // Check brain cache first  -  free if we have it
     if (question) {
       try {
         const normalized = question.trim().toLowerCase().replace(/\s+/g, ' ')
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
             .order('confidence', { ascending: false })
             .limit(3)
 
-          if (scanned && scanned.length > 0) {
+          if (scanned && scanned.length > 0 && scanned[0]) {
             const best = scanned[0]
             return NextResponse.json({ answer: best.answer, source: 'brain_scan', confidence: best.confidence })
           }
@@ -95,8 +95,8 @@ export async function POST(req: NextRequest) {
       prompt = `Context: ${context}\n\n${prompt}`
     }
 
-    // Build messages array — support images
-    const messages: any[] = [
+    // Build messages array  -  support images
+    const messages: unknown[] = [
       { role: 'system', content: SYSTEM_PROMPT },
     ]
 

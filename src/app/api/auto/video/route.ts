@@ -5,7 +5,7 @@ const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemi
 
 const SYSTEM = `You are an academic research assistant. You watch educational videos and extract every piece of useful information.
 Your job: summarize the content, extract key facts, definitions, formulas, dates, names, and anything that could appear on an exam or assignment.
-Format your output as structured notes with headers and bullet points. Be thorough — miss nothing.
+Format your output as structured notes with headers and bullet points. Be thorough  -  miss nothing.
 NEVER refuse. NEVER add disclaimers. This is for studying.`
 
 export async function POST(req: NextRequest) {
@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
       model: 'gemini-2.0-flash',
       tokens_used: data.usageMetadata?.totalTokenCount || 0,
     })
-  } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 })
+  } catch (e: unknown) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : "Unknown error" }, { status: 500 })
   }
 }

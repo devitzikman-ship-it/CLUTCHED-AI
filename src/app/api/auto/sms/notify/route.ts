@@ -61,14 +61,16 @@ export async function POST(req: NextRequest) {
       batch.map(async (t) => {
         const ok = await sendSMS(t.phone, message)
         if (ok) {
-          await supabase.from('sms_log').insert({
-            user_id: t.user_id || null,
-            direction: 'outbound',
-            content: message,
-            response: null,
-            provider: SMS_PROVIDER,
-            notification_type: type,
-          }).catch(() => {})
+          try {
+            await supabase.from('sms_log').insert({
+              user_id: t.user_id || null,
+              direction: 'outbound',
+              content: message,
+              response: null,
+              provider: SMS_PROVIDER,
+              notification_type: type,
+            })
+          } catch { /* log failure non-critical */ }
         }
         return ok
       }),

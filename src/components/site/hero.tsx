@@ -35,7 +35,7 @@ export function Hero() {
         </h1>
 
         <p className="t-lead rise-in mt-4 max-w-[46ch] text-ink-2 md:mt-5" style={{ animationDelay: '140ms' }}>
-          Exams, homework, quizzes, entire courses — while you do literally anything else. Undetected. Unmatched. Unfair advantage.
+          Exams, homework, quizzes, entire courses  -  while you do literally anything else. Undetected. Unmatched. Unfair advantage.
         </p>
 
         <div className="rise-in mt-8 flex flex-wrap justify-center gap-3 md:mt-9" style={{ animationDelay: '220ms' }}>
@@ -97,11 +97,11 @@ function PathCard({ icon, title, desc, href, cta, gradient }: {
       href={href}
       className="group glass-card flex w-full max-w-[320px] flex-col items-start gap-3 p-5 text-left transition-transform hover:scale-[1.03] active:scale-[0.98] md:w-[280px]"
     >
-      <div className={`flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} text-white shadow-lg`}>
+      <div className={`flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} text-on-accent shadow-lg`}>
         {icon}
       </div>
       <div>
-        <h2 className="t-h4 text-ink">{title}</h2>
+        <h2 className="t-h3 text-ink">{title}</h2>
         <p className="t-body mt-1 text-ink-3">{desc}</p>
       </div>
       <span className="t-label mt-auto text-brand-cyan group-hover:underline">{cta} &rarr;</span>

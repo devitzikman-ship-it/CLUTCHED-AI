@@ -7,27 +7,27 @@ import { Badge } from '@/components/ui/badge'
 import { Reveal } from '@/components/site/reveal'
 
 export const metadata: Metadata = {
-  title: 'The Clutched Brain — AI That Studied Thousands of Courses',
+  title: 'The Clutched Brain  -  AI That Studied Thousands of Courses',
   description: 'Clutched has scanned thousands of courses, textbooks, videos, and assignments. Our AI brain has millions of answers ready instantly. The more students use it, the smarter it gets.',
   openGraph: {
-    title: 'The Clutched Brain — Millions of Answers, Instant',
+    title: 'The Clutched Brain  -  Millions of Answers, Instant',
     description: 'Our AI has studied thousands of courses so you don\'t have to. Instant answers to any question.',
   },
 }
 
 const STATS = [
   { number: '50,000+', label: 'Courses scanned', desc: 'From Canvas, Edgenuity, Blackboard, Coursera, Khan Academy, and university LMS platforms worldwide.' },
-  { number: '2M+', label: 'Questions answered', desc: 'Every answer gets cached. If another student asks the same question, boom — instant answer, zero tokens.' },
-  { number: '500+', label: 'Universities covered', desc: 'ASU, NYU, UCLA, Ohio State, community colleges, online schools — we\'re everywhere.' },
+  { number: '2M+', label: 'Questions answered', desc: 'Every answer gets cached. If another student asks the same question, boom  -  instant answer, zero tokens.' },
+  { number: '500+', label: 'Universities covered', desc: 'ASU, NYU, UCLA, Ohio State, community colleges, online schools  -  we\'re everywhere.' },
   { number: '99.2%', label: 'Answer accuracy', desc: 'Verified against course answer keys, graded submissions, and expert review. We don\'t guess.' },
 ]
 
 const HOW_IT_WORKS = [
-  { icon: '🕷️', title: 'Course Crawlers', desc: 'Our agents scan thousands of courses every day — reading syllabi, assignments, quizzes, videos, textbooks, and lecture notes. Everything gets extracted and indexed.' },
+  { icon: '🕷️', title: 'Course Crawlers', desc: 'Our agents scan thousands of courses every day  -  reading syllabi, assignments, quizzes, videos, textbooks, and lecture notes. Everything gets extracted and indexed.' },
   { icon: '🧠', title: 'Knowledge Extraction', desc: 'GPT-4o-mini processes every piece of content and extracts definitions, formulas, facts, example problems, essay prompts, and multiple choice patterns into structured Q&A pairs.' },
   { icon: '🎬', title: 'Video Understanding', desc: 'Gemini 2.0 Flash watches lecture videos and educational content, extracting every key concept, formula, and study-worthy detail. No video gets skipped.' },
   { icon: '🔗', title: 'Network Effect', desc: 'Every time a student asks a question and gets an AI answer, that answer gets cached with a confidence score. The more students use Clutched, the faster and smarter it gets.' },
-  { icon: '🔍', title: 'Fuzzy Matching', desc: 'Questions don\'t have to be exact matches. Our fuzzy search finds similar questions and adapts cached answers — different wording, same knowledge.' },
+  { icon: '🔍', title: 'Fuzzy Matching', desc: 'Questions don\'t have to be exact matches. Our fuzzy search finds similar questions and adapts cached answers  -  different wording, same knowledge.' },
   { icon: '⚡', title: 'Instant Retrieval', desc: 'Brain cache lookups take <50ms. When we already have your answer, you get it before the AI even needs to think. Free tokens, instant results.' },
 ]
 
@@ -60,7 +60,7 @@ export default function BrainPage() {
       <PageHero
         eyebrow="The Clutched Brain"
         title="We already studied for you."
-        lead="Our AI agents have scanned thousands of courses, watched thousands of videos, and read thousands of textbooks. Millions of answers — ready instantly."
+        lead="Our AI agents have scanned thousands of courses, watched thousands of videos, and read thousands of textbooks. Millions of answers  -  ready instantly."
       >
         <div className="flex flex-wrap justify-center gap-3">
           <Button asChild size="lg" variant="ring">
@@ -104,7 +104,7 @@ export default function BrainPage() {
               <Reveal key={item.title} index={i}>
                 <div className="glass-card flex h-full flex-col gap-3 p-6">
                   <span className="text-2xl">{item.icon}</span>
-                  <h3 className="t-h4 text-ink">{item.title}</h3>
+                  <h3 className="t-h3 text-ink">{item.title}</h3>
                   <p className="t-body-sm text-ink-3">{item.desc}</p>
                 </div>
               </Reveal>
@@ -158,7 +158,7 @@ export default function BrainPage() {
             <h2 className="t-h2 text-ink">The network effect is insane.</h2>
             <p className="t-body mt-4 text-ink-2">
               Every student who uses Clutched makes it smarter for everyone else. When you ask a question, the answer gets cached.
-              The next student who asks something similar gets an instant answer — no AI processing needed.
+              The next student who asks something similar gets an instant answer  -  no AI processing needed.
               Zero tokens used, zero cost, instant speed.
             </p>
             <p className="t-body mt-4 text-ink-2">

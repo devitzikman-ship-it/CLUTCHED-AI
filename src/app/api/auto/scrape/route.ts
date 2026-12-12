@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
 
     const text = extractText(html)
     return NextResponse.json({ text, url, chars: text.length })
-  } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 })
+  } catch (e: unknown) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : "Unknown error" }, { status: 500 })
   }
 }

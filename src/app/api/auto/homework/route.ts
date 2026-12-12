@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
           .single()
 
         if (error) {
-          return NextResponse.json({ settings, note: 'Saved locally — table created on deploy' })
+          return NextResponse.json({ settings, note: 'Saved locally  -  table created on deploy' })
         }
 
         return NextResponse.json({ settings: data })
@@ -112,8 +112,8 @@ export async function POST(req: NextRequest) {
       default:
         return NextResponse.json({ error: `Unknown action: ${action}` }, { status: 400 })
     }
-  } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 })
+  } catch (e: unknown) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : "Unknown error" }, { status: 500 })
   }
 }
 

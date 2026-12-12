@@ -8,22 +8,22 @@ import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/site/reveal'
 
 export const metadata: Metadata = {
-  title: 'Clutched Auto — AI That Does Your Homework',
+  title: 'Clutched Auto  -  AI That Does Your Homework',
   description: 'Chrome extension that auto-completes Canvas, Edgenuity, Blackboard & every online course. Auto-answer quizzes, skip videos, submit assignments. Undetectable.',
   openGraph: {
-    title: 'Clutched Auto — AI That Does Your Homework',
-    description: 'Chrome extension that auto-completes any online course. Quizzes, assignments, entire semesters — done automatically.',
+    title: 'Clutched Auto  -  AI That Does Your Homework',
+    description: 'Chrome extension that auto-completes any online course. Quizzes, assignments, entire semesters  -  done automatically.',
   },
 }
 
 const FEATURES = [
-  { icon: '⚡', title: 'Auto-Answer Everything', desc: 'Quizzes, assignments, discussion posts — answered instantly with built-in humanizer so nothing sounds like AI.' },
+  { icon: '⚡', title: 'Auto-Answer Everything', desc: 'Quizzes, assignments, discussion posts  -  answered instantly with built-in humanizer so nothing sounds like AI.' },
   { icon: '🎬', title: 'Skip Videos Automatically', desc: 'Edgenuity videos? Canvas lectures? Auto-skipped. Life is too short to watch a 45-minute video on the water cycle.' },
   { icon: '🧠', title: 'Gets Smarter Over Time', desc: 'Every answer gets cached. The more students use Clutched, the faster and more accurate it gets. Network effect goes crazy.' },
-  { icon: '📱', title: 'SMS Bot — Text Us Your Work', desc: 'Text our number "do my canvas homework" and go to sleep. Wake up to a "done ✅" text. We literally do it for you.' },
+  { icon: '📱', title: 'SMS Bot  -  Text Us Your Work', desc: 'Text our number "do my canvas homework" and go to sleep. Wake up to a "done ✅" text. We literally do it for you.' },
   { icon: '🔒', title: 'Encrypted Vault', desc: 'Your school passwords stored with military-grade encryption. We never see them. Connect once, autopilot forever.' },
   { icon: '📧', title: 'Email Your Teachers', desc: '"Hey can you email my professor saying I\'m sick?" Done. AI drafts it, sends it, handles it. You\'re welcome.' },
-  { icon: '📊', title: 'Deadline Monitor', desc: 'Connects to Canvas API and texts you when assignments are due. "You have calc hw due in 3 hours — want me to do it?" Yes.' },
+  { icon: '📊', title: 'Deadline Monitor', desc: 'Connects to Canvas API and texts you when assignments are due. "You have calc hw due in 3 hours  -  want me to do it?" Yes.' },
   { icon: '🎯', title: 'Smartness Slider', desc: 'Set how smart your answers should sound. Slide it down for C-student vibes, slide it up for valedictorian mode.' },
 ]
 
@@ -58,7 +58,7 @@ export default function AutoPage() {
               <Reveal key={f.title} index={i}>
                 <div className="glass-card flex h-full flex-col gap-3 p-6">
                   <span className="text-2xl">{f.icon}</span>
-                  <h3 className="t-h4 text-ink">{f.title}</h3>
+                  <h3 className="t-h3 text-ink">{f.title}</h3>
                   <p className="t-body-sm text-ink-3">{f.desc}</p>
                 </div>
               </Reveal>
@@ -96,9 +96,9 @@ export default function AutoPage() {
                 { step: '4', title: 'Hit Start', desc: 'That\'s it. Auto answers quizzes, skips videos, advances lessons. You go do literally anything else.' },
               ].map(s => (
                 <div key={s.step} className="flex gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-violet to-brand-cyan text-sm font-bold text-white">{s.step}</span>
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-violet to-brand-cyan text-sm font-bold text-on-accent">{s.step}</span>
                   <div>
-                    <h3 className="t-h4 text-ink">{s.title}</h3>
+                    <h3 className="t-h3 text-ink">{s.title}</h3>
                     <p className="t-body-sm mt-1 text-ink-3">{s.desc}</p>
                   </div>
                 </div>

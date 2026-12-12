@@ -21,7 +21,7 @@ const STEPS: readonly { title: string; text: string; detail: string; Icon: Lucid
   {
     title: 'Download the .dmg',
     text: 'Click the download button on the site or in your account.',
-    detail: 'The file is called ClutchedCo.dmg — it\'s a small download, under 1 MB. Your browser may ask you to confirm.',
+    detail: 'The file is called ClutchedCo.dmg  -  it\'s a small download, under 1 MB. Your browser may ask you to confirm.',
     Icon: ArrowDownToLine,
   },
   {
@@ -33,7 +33,7 @@ const STEPS: readonly { title: string; text: string; detail: string; Icon: Lucid
   {
     title: 'Launch the app',
     text: 'Open Clutched Co from Applications. Look for the eye icon in your menu bar.',
-    detail: 'The app runs in the background — there\'s no Dock icon. After first launch, it moves itself to a secure location and auto-starts every time you log in. You\'ll never need to find the file again.',
+    detail: 'The app runs in the background  -  there\'s no Dock icon. After first launch, it moves itself to a secure location and auto-starts every time you log in. You\'ll never need to find the file again.',
     Icon: MousePointerClick,
   },
   {
@@ -51,7 +51,7 @@ const STEPS: readonly { title: string; text: string; detail: string; Icon: Lucid
   {
     title: 'You\'re ready',
     text: 'Toggle the overlay with the menu bar icon or your hotkey. Ask anything during your exam.',
-    detail: 'The overlay stays on top of everything — including LockDown Browser. Highlight a question, hit your hotkey, and get an instant answer. Fully invisible to screen capture and proctoring software.',
+    detail: 'The overlay stays on top of everything  -  including LockDown Browser. Highlight a question, hit your hotkey, and get an instant answer. Fully invisible to screen capture and proctoring software.',
     Icon: Sparkles,
   },
 ]
@@ -65,7 +65,7 @@ const FIXES = [
   {
     id: 'menu-bar',
     title: 'I can\'t find the app after installing',
-    content: 'Clutched Co runs in the menu bar — look for the eye icon in the top right of your screen, near the clock. The app has no Dock icon. If you don\'t see it, the app may still be loading; give it a few seconds.',
+    content: 'Clutched Co runs in the menu bar  -  look for the eye icon in the top right of your screen, near the clock. The app has no Dock icon. If you don\'t see it, the app may still be loading; give it a few seconds.',
   },
   {
     id: 'screen-recording',
@@ -75,7 +75,7 @@ const FIXES = [
   {
     id: 'restart',
     title: 'Where did the app go? I can\'t find the file',
-    content: 'That\'s by design — the app hides itself for security. It auto-starts every time you log in, so you never need to find the file. Just look for the eye icon in your menu bar. If you restarted and don\'t see it, give it 10 seconds to launch.',
+    content: 'That\'s by design  -  the app hides itself for security. It auto-starts every time you log in, so you never need to find the file. Just look for the eye icon in your menu bar. If you restarted and don\'t see it, give it 10 seconds to launch.',
   },
   {
     id: 'code',

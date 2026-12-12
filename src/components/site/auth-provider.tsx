@@ -22,6 +22,7 @@ type AuthContextValue = {
   status: Status
   user: AuthUser | null
   openAuth: (options?: OpenOptions) => void
+  signUp: (email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
   /** Signs up first if needed, then goes to Stripe Checkout, or to the demo order page when payments are off. */
   startCheckout: (packId: PackId) => void
@@ -71,6 +72,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setOpen(true)
   }, [])
 
+  const signUp = useCallback(async (email: string, password: string) => {
+    const res = await fetch('/api/auto/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password, action: 'signup' }),
+    })
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}))
+      throw new Error(data.error || 'Sign up failed')
+    }
+  }, [])
+
   const signOut = useCallback(async () => {
     await auth.signOut()
     setUser(null)
@@ -97,8 +110,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   const value = useMemo(
-    () => ({ status, user, openAuth, signOut, startCheckout }),
-    [status, user, openAuth, signOut, startCheckout],
+    () => ({ status, user, openAuth, signUp, signOut, startCheckout }),
+    [status, user, openAuth, signUp, signOut, startCheckout],
   )
 
   return (

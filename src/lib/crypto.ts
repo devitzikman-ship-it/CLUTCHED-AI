@@ -13,12 +13,12 @@ export function encrypt(plaintext: string): string {
 }
 
 export function decrypt(ciphertext: string): string {
-  const [ivHex, tagHex, encrypted] = ciphertext.split(':')
-  const iv = Buffer.from(ivHex, 'hex')
-  const tag = Buffer.from(tagHex, 'hex')
+  const parts = ciphertext.split(':')
+  const iv = Buffer.from(parts[0] ?? '', 'hex')
+  const tag = Buffer.from(parts[1] ?? '', 'hex')
   const decipher = createDecipheriv(ALGORITHM, KEY, iv)
   decipher.setAuthTag(tag)
-  let decrypted = decipher.update(encrypted, 'hex', 'utf8')
+  let decrypted = decipher.update(parts[2] ?? '', 'hex', 'utf8')
   decrypted += decipher.final('utf8')
   return decrypted
 }
