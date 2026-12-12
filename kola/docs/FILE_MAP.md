@@ -139,6 +139,8 @@
 |---|---|
 | `supabase/migrations/001_credits.sql` | DB schema: profiles (credits), usage_logs, credit_purchases. RLS policies. Auto-profile trigger. |
 | `supabase/migrations/002_atomic_credits.sql` | Atomic `deduct_credits` / `add_credits` RPCs. CHECK constraint on credits >= 0. |
+| `supabase/migrations/003_auto_topup.sql` | Auto top-up columns on profiles plus lock, get and set RPCs. |
+| `supabase/migrations/004_lock_down_rpcs.sql` | Revokes credit and auto top-up RPCs from anon and authenticated. Service role only. |
 | `supabase/functions/ask/index.ts` | AI proxy Edge Function. Atomic credit RPCs, CORS, rate limiting (10/min), input validation, SSE streaming. |
 | `supabase/functions/stripe-webhook/index.ts` | Stripe webhook with idempotency guard (unique stripe_session_id), atomic `add_credits`. |
 
