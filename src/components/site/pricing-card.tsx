@@ -72,12 +72,14 @@ export function PricingCard({ pack, className }: Props) {
           </>
         ) : (
           <>
-            <p className="t-caption text-ink-3">
-              Usually{' '}
-              <s className="tabular" aria-label={`Usually ${money(pack.anchor)}${suffix}`}>
-                {money(pack.anchor)}{suffix}
-              </s>
-            </p>
+            {pack.anchor ? (
+              <p className="t-caption text-ink-3">
+                Usually{' '}
+                <s className="tabular" aria-label={`Usually ${money(pack.anchor)}${suffix}`}>
+                  {money(pack.anchor)}{suffix}
+                </s>
+              </p>
+            ) : null}
             <div className="mt-1 flex items-baseline justify-center gap-1">
               <p className="t-numeral tabular text-ink">{money(pack.price)}</p>
               <span className="t-body-sm font-medium text-ink-3">{suffix}</span>
@@ -88,9 +90,9 @@ export function PricingCard({ pack, className }: Props) {
           {pack.credits} credits included
         </p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-          {pack.introPrice ? null : (
+          {!pack.introPrice && saving > 0 ? (
             <Badge tone={pack.featured ? 'accent' : 'success'}>{saving}% off</Badge>
-          )}
+          ) : null}
           <span className="t-caption text-ink-3">~{smart} smart questions</span>
         </div>
       </div>

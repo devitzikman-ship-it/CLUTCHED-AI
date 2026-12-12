@@ -15,7 +15,7 @@ export type CreditPack = {
   blurb: string
   credits: number
   price: number
-  anchor: number
+  anchor?: number
   featured?: boolean
   recurring?: boolean
   unlimited?: boolean
@@ -31,7 +31,6 @@ export const packs: readonly CreditPack[] = [
     blurb: 'Cram night before the exam.',
     credits: 50,
     price: 4.99,
-    anchor: 9.99,
     recurring: true,
     period: 'day',
     interval: 'day',
@@ -42,7 +41,6 @@ export const packs: readonly CreditPack[] = [
     blurb: 'Finals week, covered.',
     credits: 200,
     price: 14.99,
-    anchor: 29.99,
     recurring: true,
     period: 'week',
     interval: 'week',
@@ -86,7 +84,7 @@ export function perCredit(pack: CreditPack): number {
 }
 
 export function savingFor(pack: CreditPack): number {
-  return savePercent(pack.price, pack.anchor)
+  return pack.anchor ? savePercent(pack.price, pack.anchor) : 0
 }
 
 export function smartQuestions(pack: CreditPack): number {

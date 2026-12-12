@@ -33,9 +33,11 @@ function Segment({ id, selected, onSelect }: { id: PackId; selected: boolean; on
       <span className="t-label">{pack.name}</span>
       <span className={cn('t-caption tabular', selected ? 'text-on-solid/70' : 'text-ink-3')}>{pack.credits} credits</span>
       <span className="t-h3 tabular">{money(pack.price)}</span>
-      <Badge tone={pack.featured ? 'accent' : 'success'} className="mt-auto">
-        {savingFor(pack)}% off
-      </Badge>
+      {savingFor(pack) > 0 ? (
+        <Badge tone={pack.featured ? 'accent' : 'success'} className="mt-auto">
+          {savingFor(pack)}% off
+        </Badge>
+      ) : null}
     </button>
   )
 }

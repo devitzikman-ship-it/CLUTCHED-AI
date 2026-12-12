@@ -2,14 +2,12 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
 import { site } from '@/lib/site'
-import dynamic from 'next/dynamic'
 import { Ambient } from '@/components/site/ambient'
 import { AuthProvider } from '@/components/site/auth-provider'
 import { Sky } from '@/components/site/sky'
 import { Nav } from '@/components/site/nav'
 import { Footer } from '@/components/site/footer'
-
-const SupportChat = dynamic(() => import('@/components/site/support-chat').then((m) => m.SupportChat), { ssr: false })
+import { SupportChatLazy } from '@/components/site/support-chat-lazy'
 
 const nunito = localFont({
   src: '../fonts/Nunito-Variable.woff2',
@@ -70,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <main id="main">{children}</main>
           <Footer />
-          <SupportChat />
+          <SupportChatLazy />
         </AuthProvider>
       </body>
     </html>
