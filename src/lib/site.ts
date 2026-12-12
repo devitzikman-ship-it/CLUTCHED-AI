@@ -5,9 +5,9 @@ export const site = {
     'Clutched is an invisible Mac overlay powered by GPT and Claude. It floats above LockDown Browser and gives you instant answers. No trace left behind.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://clutched-ai.vercel.app',
   email: 'support@clutched.ai',
-  version: '1.4.0',
-  dmgSize: '86 MB',
-  minMacOS: '13 Ventura',
+  version: '1.0.0',
+  dmgSize: '2.2 MB',
+  minMacOS: '14 Sonoma',
 } as const
 
 export const nav = {

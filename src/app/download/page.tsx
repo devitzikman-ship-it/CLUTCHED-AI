@@ -10,12 +10,12 @@ import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
   title: 'Download',
-  description: 'Download Clutched for Mac. Version 1.4.0. Works on Apple silicon and Intel.',
+  description: 'Download Clutched for Mac. Version 1.0.0. Works on Apple Silicon and Intel.',
 }
 
 const STEPS: readonly { title: string; text: string; Icon: LucideIcon }[] = [
-  { title: 'Download', text: 'Grab the .dmg above.', Icon: ArrowDownToLine },
-  { title: 'Install', text: 'Drag Clutched into Applications.', Icon: MousePointerClick },
+  { title: 'Download', text: 'Grab the .zip above.', Icon: ArrowDownToLine },
+  { title: 'Install', text: 'Unzip and drag Clutched AI into Applications.', Icon: MousePointerClick },
   { title: 'Go', text: 'Sign in and start asking.', Icon: Zap },
 ]
 
