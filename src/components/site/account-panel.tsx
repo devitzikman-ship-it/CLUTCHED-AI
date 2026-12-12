@@ -502,8 +502,8 @@ function ClassContextCard() {
                 />
               </div>
               <div className="flex gap-2">
-                <Button size="sm" loading={saving} onClick={save}>Save class</Button>
-                <Button size="sm" variant="ghost" onClick={() => { setAdding(false); setForm({ name: '', professor: '', details: '' }) }}>Cancel</Button>
+                <Button size="md" loading={saving} onClick={save}>Save class</Button>
+                <Button size="md" variant="ghost" onClick={() => { setAdding(false); setForm({ name: '', professor: '', details: '' }) }}>Cancel</Button>
               </div>
             </div>
           ) : (

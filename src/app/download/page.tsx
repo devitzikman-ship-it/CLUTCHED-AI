@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 }
 
 const STEPS: readonly { title: string; text: string; Icon: LucideIcon }[] = [
-  { title: 'Download', text: 'Grab the .zip above.', Icon: ArrowDownToLine },
-  { title: 'Install', text: 'Unzip and drag Clutched AI into Applications.', Icon: MousePointerClick },
-  { title: 'Go', text: 'Sign in and start asking.', Icon: Zap },
+  { title: 'Download', text: 'Grab the .dmg above.', Icon: ArrowDownToLine },
+  { title: 'Install', text: 'Open it and drag Clutched Co to Applications.', Icon: MousePointerClick },
+  { title: 'Go', text: 'Sign in from the menu bar and start asking.', Icon: Zap },
 ]
 
 const REQUIREMENTS: readonly { label: string; value: string; Icon: LucideIcon }[] = [
