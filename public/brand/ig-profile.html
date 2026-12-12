@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clutched IG Profile</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: #08080a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(124,92,255,0.15) 0%, transparent 60%),
+      radial-gradient(circle at 35% 55%, rgba(34,211,238,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 65% 45%, rgba(236,72,153,0.06) 0%, transparent 50%);
+  }
+  .logo {
+    position: relative;
+    z-index: 2;
+    width: 620px;
+    height: 620px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 80px rgba(124,92,255,0.35)) drop-shadow(0 0 40px rgba(34,211,238,0.2));
+  }
+  .ring {
+    position: absolute;
+    width: 740px;
+    height: 740px;
+    border-radius: 50%;
+    border: 2px solid rgba(124,92,255,0.15);
+    z-index: 1;
+  }
+  .ring2 {
+    position: absolute;
+    width: 880px;
+    height: 880px;
+    border-radius: 50%;
+    border: 1px solid rgba(124,92,255,0.07);
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="ring"></div>
+  <div class="ring2"></div>
+  <img src="logo-1024.webp" class="logo" alt="Clutched">
+</body>
+</html>
