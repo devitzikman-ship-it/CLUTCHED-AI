@@ -11,6 +11,7 @@ const STATIC_ROUTES = [
   { path: '/download', priority: 0.9, freq: 'weekly' as const },
   { path: '/auto', priority: 0.9, freq: 'weekly' as const },
   { path: '/signup', priority: 0.9, freq: 'weekly' as const },
+  { path: '/brain', priority: 0.8, freq: 'weekly' as const },
   { path: '/compare', priority: 0.8, freq: 'weekly' as const },
   { path: '/changelog', priority: 0.6, freq: 'monthly' as const },
   { path: '/docs/install', priority: 0.6, freq: 'monthly' as const },

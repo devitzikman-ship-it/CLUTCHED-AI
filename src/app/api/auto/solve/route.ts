@@ -58,12 +58,24 @@ export async function POST(req: NextRequest) {
           .maybeSingle()
 
         if (cached) {
-          await supabase
-            .from('brain')
-            .update({ times_seen: supabase.rpc ? undefined : undefined })
-            .eq('question_hash', qHash)
-
           return NextResponse.json({ answer: cached.answer, source: 'brain', confidence: cached.confidence })
+        }
+
+        // Also check brain_cache (scanner knowledge base) with fuzzy keyword match
+        const keywords = normalized.split(' ').filter((w: string) => w.length > 3).slice(0, 5)
+        if (keywords.length >= 2) {
+          const { data: scanned } = await supabase
+            .from('brain_cache')
+            .select('answer, confidence, question')
+            .or(keywords.map((k: string) => `question.ilike.%${k}%`).join(','))
+            .gte('confidence', 0.75)
+            .order('confidence', { ascending: false })
+            .limit(3)
+
+          if (scanned && scanned.length > 0) {
+            const best = scanned[0]
+            return NextResponse.json({ answer: best.answer, source: 'brain_scan', confidence: best.confidence })
+          }
         }
       } catch {}
     }
