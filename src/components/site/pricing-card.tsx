@@ -32,7 +32,7 @@ export function PricingCard({ pack, className }: Props) {
       className={cn(
         'relative flex h-full flex-col items-center gap-5 text-center',
         pack.featured
-          ? 'glass-panel rainbow-ring float-slow px-8 py-10 lg:-my-5 lg:px-10 lg:py-12'
+          ? 'glass-panel rainbow-ring float-slow px-8 py-10 lg:px-10 lg:py-12'
           : 'glass-card lift p-7 md:p-8',
         className,
       )}
