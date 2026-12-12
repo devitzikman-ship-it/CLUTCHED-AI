@@ -25,18 +25,17 @@ export const webhookConfigured = () => Boolean(stripeSecret() && stripeWebhookSe
 export const supabaseConfigured = () => Boolean(supabaseUrl() && supabaseAnonKey() && supabaseServiceKey())
 export const emailConfigured = () => Boolean(read('RESEND_API_KEY') && read('EMAIL_FROM'))
 export const smsConfigured = () =>
-  Boolean(read('TWILIO_ACCOUNT_SID') && read('TWILIO_AUTH_TOKEN') && (read('TWILIO_MESSAGING_SERVICE_SID') || read('TWILIO_FROM')))
+  Boolean(read('TELNYX_API_KEY') && read('TELNYX_FROM'))
 
 export function siteUrl(): string {
   return (read('NEXT_PUBLIC_SITE_URL') || 'https://clutched-ai.vercel.app').replace(/\/$/, '')
 }
 
 export const resend = () => ({ apiKey: read('RESEND_API_KEY'), from: read('EMAIL_FROM') })
-export const twilio = () => ({
-  accountSid: read('TWILIO_ACCOUNT_SID'),
-  authToken: read('TWILIO_AUTH_TOKEN'),
-  messagingServiceSid: read('TWILIO_MESSAGING_SERVICE_SID'),
-  from: read('TWILIO_FROM'),
+export const telnyx = () => ({
+  apiKey: read('TELNYX_API_KEY'),
+  from: read('TELNYX_FROM'),
+  verifyProfileId: read('TELNYX_VERIFY_PROFILE_ID'),
 })
 
 export class NotConfiguredError extends Error {

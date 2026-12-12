@@ -1,4 +1,4 @@
-import { emailConfigured, isProduction, resend, smsConfigured, twilio } from '@/lib/server/env'
+import { emailConfigured, isProduction, resend, smsConfigured, telnyx } from '@/lib/server/env'
 
 export type SendResult = { ok: boolean; skipped?: boolean; error?: string }
 export type Email = { to: string; subject: string; html: string; text: string }
@@ -29,26 +29,23 @@ export async function sendEmail(message: Email): Promise<SendResult> {
   }
 }
 
-/** Twilio over HTTPS. Never throws. Logs instead of sending when not configured outside production. */
+/** Telnyx over HTTPS. Never throws. Logs instead of sending when not configured outside production. */
 export async function sendSms(message: Sms): Promise<SendResult> {
   if (!smsConfigured()) {
     if (!isProduction()) console.log(`[sms skipped] to=${message.to} body="${message.body}"`)
     return { ok: false, skipped: true }
   }
-  const { accountSid, authToken, messagingServiceSid, from } = twilio()
-  const form = new URLSearchParams({ To: message.to, Body: message.body })
-  if (messagingServiceSid) form.set('MessagingServiceSid', messagingServiceSid)
-  else form.set('From', from)
+  const { apiKey, from } = telnyx()
   try {
-    const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`, {
+    const res = await fetch('https://api.telnyx.com/v2/messages', {
       method: 'POST',
       headers: {
-        Authorization: `Basic ${Buffer.from(`${accountSid}:${authToken}`).toString('base64')}`,
-        'Content-Type': 'application/x-www-form-urlencoded',
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
       },
-      body: form,
+      body: JSON.stringify({ from, to: message.to, text: message.body }),
     })
-    return res.ok ? { ok: true } : { ok: false, error: `twilio ${res.status}` }
+    return res.ok ? { ok: true } : { ok: false, error: `telnyx ${res.status}` }
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : 'sms failed' }
   }
