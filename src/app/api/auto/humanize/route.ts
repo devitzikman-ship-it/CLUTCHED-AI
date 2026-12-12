@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
 - Occasionally use filler words naturally (like, basically, pretty much)
 - Never use bullet points unless the original has them
 - Never start with "In conclusion" or "To summarize"
-- Avoid words AI typically uses: "crucial", "utilize", "furthermore", "moreover", "delve", "tapestry", "multifaceted", "nuanced", "landscape", "paradigm", "leverage", "robust", "comprehensive", "facilitate"
+- Avoid words AI typically uses: "crucial", "utilize", "furthermore", "moreover", "delve", "tapestry", "multifaceted", "nuanced", "landscape", "paradigm", "leverage", "robust", "comprehensive", "facilitate", "pivotal", "intricate", "delve into", "it's worth noting", "it's important to note", "in today's world", "plays a vital role", "at the end of the day", "a testament to", "underscores", "underpin", "navigating", "realm", "foster", "embark", "garnered", "notably", "essentially", "overarching", "myriad"
 - Keep the same meaning and facts
 - Match the apparent grade level (don't make a high schooler sound like a PhD)
 - Add minor imperfections that humans make — but nothing that changes meaning

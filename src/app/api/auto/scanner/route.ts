@@ -49,7 +49,15 @@ async function extractKnowledge(content: string, subject: string): Promise<any[]
 
   try {
     const parsed = JSON.parse(text)
-    return Array.isArray(parsed) ? parsed : parsed.items || parsed.knowledge || parsed.questions || []
+    if (Array.isArray(parsed)) return parsed
+    // Model wraps array in an object — try common keys
+    const arr = parsed.items || parsed.knowledge || parsed.questions || parsed.data || parsed.results || parsed.pairs || parsed.qa
+    if (Array.isArray(arr)) return arr
+    // Last resort: find the first array value
+    for (const v of Object.values(parsed)) {
+      if (Array.isArray(v)) return v as any[]
+    }
+    return []
   } catch {
     return []
   }

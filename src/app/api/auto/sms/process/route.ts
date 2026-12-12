@@ -216,7 +216,7 @@ async function sendViaTwilio(to: string, content: string): Promise<boolean> {
     const res = await fetch(url, {
       method: 'POST',
       headers: {
-        'Authorization': `Basic ${Buffer.from(`${TWILIO_SID}:${TWILIO_TOKEN}`).toString('base64')}`,
+        'Authorization': `Basic ${btoa(`${TWILIO_SID}:${TWILIO_TOKEN}`)}`,
         'Content-Type': 'application/x-www-form-urlencoded',
       },
       body: body.toString(),

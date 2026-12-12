@@ -81,7 +81,7 @@ async function sendViaTwilio(to: string, content: string): Promise<boolean> {
     const res = await fetch(url, {
       method: 'POST',
       headers: {
-        'Authorization': `Basic ${Buffer.from(`${TWILIO_SID}:${TWILIO_TOKEN}`).toString('base64')}`,
+        'Authorization': `Basic ${btoa(`${TWILIO_SID}:${TWILIO_TOKEN}`)}`,
         'Content-Type': 'application/x-www-form-urlencoded',
       },
       body: body.toString(),
@@ -237,22 +237,40 @@ async function processMessage(message: string, user: any): Promise<string> {
     return "Checking your upcoming assignments... I'll text back in a sec 📋"
   }
 
-  // Try brain cache first — free
+  // Try brain cache directly — no auth needed, free
   try {
-    const solveRes = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/auto/solve`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${user.auth_token || ''}`,
-      },
-      body: JSON.stringify({ question: message, smartness: 5 }),
-    })
+    const normalized = message.trim().toLowerCase().replace(/\s+/g, ' ')
+    let hash = 0
+    for (let i = 0; i < normalized.length; i++) {
+      hash = ((hash << 5) - hash) + normalized.charCodeAt(i)
+      hash |= 0
+    }
+    const qHash = hash.toString(36)
 
-    if (solveRes.ok) {
-      const { answer, source } = await solveRes.json()
-      if (answer) {
-        const truncated = answer.length > 1400 ? answer.slice(0, 1400) + '...' : answer
-        return truncated
+    const { data: cached } = await supabase
+      .from('brain')
+      .select('answer')
+      .eq('question_hash', qHash)
+      .gte('confidence', 0.8)
+      .maybeSingle()
+
+    if (cached?.answer) {
+      return cached.answer.length > 1400 ? cached.answer.slice(0, 1400) + '...' : cached.answer
+    }
+
+    // Fuzzy match against brain_cache (scanner knowledge)
+    const keywords = normalized.split(' ').filter((w: string) => w.length > 3).slice(0, 5)
+    if (keywords.length >= 2) {
+      const { data: scanned } = await supabase
+        .from('brain_cache')
+        .select('answer')
+        .or(keywords.map((k: string) => `question.ilike.%${k}%`).join(','))
+        .gte('confidence', 0.75)
+        .order('confidence', { ascending: false })
+        .limit(1)
+
+      if (scanned?.[0]?.answer) {
+        return scanned[0].answer.length > 1400 ? scanned[0].answer.slice(0, 1400) + '...' : scanned[0].answer
       }
     }
   } catch {}
