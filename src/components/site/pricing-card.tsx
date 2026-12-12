@@ -23,6 +23,7 @@ export function PricingCard({ pack, className }: Props) {
   const saving = savingFor(pack)
   const smart = smartQuestions(pack)
   const suffix = PERIOD_LABEL[pack.period ?? 'month'] ?? ''
+  const introOff = pack.introPrice ? Math.round(((pack.price - pack.introPrice) / pack.price) * 100) : 0
 
   return (
     <article
@@ -31,7 +32,7 @@ export function PricingCard({ pack, className }: Props) {
       className={cn(
         'relative flex h-full flex-col items-center gap-5 text-center',
         pack.featured
-          ? 'glass-panel rainbow-ring px-8 py-10 lg:-my-5 lg:px-10 lg:py-12'
+          ? 'glass-panel rainbow-ring float-slow px-8 py-10 lg:-my-5 lg:px-10 lg:py-12'
           : 'glass-card lift p-7 md:p-8',
         className,
       )}
@@ -39,15 +40,6 @@ export function PricingCard({ pack, className }: Props) {
         background: 'linear-gradient(170deg, color-mix(in srgb, var(--brand-violet) 8%, var(--c-glass-fill-strong)), var(--c-glass-fill-strong) 60%)',
       } : undefined}
     >
-      {pack.featured ? (
-        <span
-          className="t-micro absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-1.5 text-on-accent"
-          style={{ boxShadow: '0 4px 24px -4px var(--c-accent)' }}
-        >
-          {pack.note}
-        </span>
-      ) : null}
-
       <div>
         <h3 className="t-h3 text-ink">{pack.name}</h3>
         <p className="t-body-sm mt-1.5 text-ink-3">{pack.blurb}</p>
@@ -56,15 +48,26 @@ export function PricingCard({ pack, className }: Props) {
       <div>
         {pack.introPrice ? (
           <>
-            <p className="t-caption text-ink-3">
-              First month only
+            <p
+              className="t-h2 inline-block whitespace-nowrap rounded-chip bg-accent px-5 py-1 text-on-accent"
+              style={{ boxShadow: '0 6px 32px -6px var(--c-accent)' }}
+            >
+              {introOff}% OFF
+            </p>
+            <p className="t-h2 tabular mt-4 text-ink-3">
+              <s
+                className="decoration-danger decoration-[3px]"
+                aria-label={`Regular price ${money(pack.price)}${suffix}`}
+              >
+                {money(pack.price)}
+              </s>
             </p>
             <div className="mt-1 flex items-baseline justify-center gap-1">
               <p className="t-numeral tabular text-ink">{money(pack.introPrice)}</p>
               <span className="t-body-sm font-medium text-ink-3">{suffix}</span>
             </div>
             <p className="t-caption mt-1.5 text-ink-3">
-              Then {money(pack.price)}{suffix}
+              First month only. Then {money(pack.price)}{suffix}
             </p>
           </>
         ) : (
@@ -85,9 +88,7 @@ export function PricingCard({ pack, className }: Props) {
           {pack.credits} credits included
         </p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-          {pack.introPrice ? (
-            <Badge tone="accent">{Math.round(((pack.price - pack.introPrice) / pack.price) * 100)}% off first month</Badge>
-          ) : (
+          {pack.introPrice ? null : (
             <Badge tone={pack.featured ? 'accent' : 'success'}>{saving}% off</Badge>
           )}
           <span className="t-caption text-ink-3">~{smart} smart questions</span>

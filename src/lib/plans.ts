@@ -17,7 +17,6 @@ export type CreditPack = {
   price: number
   anchor: number
   featured?: boolean
-  note?: string
   recurring?: boolean
   unlimited?: boolean
   period?: string
@@ -57,7 +56,6 @@ export const packs: readonly CreditPack[] = [
     anchor: 199.99,
     introPrice: 29.99,
     featured: true,
-    note: 'Best value',
     recurring: true,
     period: 'month',
     interval: 'month',

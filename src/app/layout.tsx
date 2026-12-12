@@ -44,16 +44,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#5B98E6' }, // design-ok
-    { media: '(prefers-color-scheme: dark)', color: '#08080A' }, // design-ok
-  ],
+  colorScheme: 'dark',
+  themeColor: '#08080A', // design-ok
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${nunito.variable} ${inter.variable}`}>
+    <html lang="en" data-theme="dark" className={`${nunito.variable} ${inter.variable}`}>
       <body>
         <a href="#main" className="skip-link press glass-chip t-label inline-flex min-h-11 items-center px-5 text-ink">
           Skip to content
