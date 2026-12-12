@@ -138,6 +138,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             ldbWatcher.start(overlay: overlay)
         }
 
+        if let overlay {
+            stealthManager.setOverlay(overlay)
+        }
         stealthManager.start()
         stealthManager.hideStatusItem(statusItem)
         ModeController.shared.set(.test)

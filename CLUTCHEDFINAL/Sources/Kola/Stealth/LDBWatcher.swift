@@ -94,6 +94,10 @@ final class LDBWatcher {
             overlay.orderFrontRegardless()
             WindowGuard.reassertAllWindows()
         }
+
+        if isProctoringSoftwareRunning {
+            WindowGuard.reassertAllWindows()
+        }
     }
 
     var isProctoringSoftwareRunning: Bool {

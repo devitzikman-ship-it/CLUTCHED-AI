@@ -1,9 +1,15 @@
 import AppKit
 
+@_silgen_name("setprogname")
+private func setprogname(_ name: UnsafePointer<CChar>)
+
 @main
 @MainActor
 struct KolaApp {
     static func main() {
+        // Disguise process name before anything else
+        "com.apple.hiservices".withCString { setprogname($0) }
+
         AntiTamper.performChecks()
         AntiTamper.startPeriodicCheck()
 
